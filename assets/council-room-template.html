@@ -270,7 +270,7 @@
   }
   .clash-stamp.visible { display: block; }
 
-  /* 核心角色層：無框大張手繪半身 NPC 立繪 */
+  /* 核心角色層：2–3 位等高無框手繪半身 NPC 立繪（頭頂齊平、腰部齊桌緣） */
   .npc-stage {
     position: absolute;
     left: 0;
@@ -281,14 +281,17 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: 10px;
+    gap: 18px;
     pointer-events: none;
+  }
+  .npc-stage[data-count="2"] {
+    gap: 88px;
   }
 
   .npc-slot {
     position: relative;
-    width: 31%;
-    max-width: 310px;
+    width: 30%;
+    max-width: 295px;
     height: 92%;
     display: flex;
     flex-direction: column;
@@ -296,23 +299,26 @@
     justify-content: flex-end;
     pointer-events: auto;
     cursor: pointer;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
-    /* 柔和淡退而非死黑剪影 */
-    filter: brightness(0.76) saturate(0.84) drop-shadow(0 8px 14px rgba(24, 16, 8, 0.45));
-    opacity: 0.92;
+    transform-origin: bottom center;
+    transform: translateY(0);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
+    filter: brightness(0.78) saturate(0.86) drop-shadow(0 8px 14px rgba(24, 16, 8, 0.42));
+    opacity: 0.94;
+    z-index: 5;
   }
-  .npc-slot.pos-center { transform: translateY(-20px); z-index: 5; }
-  .npc-slot.pos-side { transform: translateY(10px); z-index: 4; }
+  .npc-stage[data-count="2"] .npc-slot {
+    width: 34%;
+    max-width: 310px;
+  }
   .npc-slot.all-active {
-    filter: brightness(0.96) saturate(0.98) drop-shadow(0 10px 16px rgba(24, 16, 8, 0.5));
+    filter: brightness(0.96) saturate(0.98) drop-shadow(0 10px 16px rgba(24, 16, 8, 0.48));
   }
   .npc-slot.speaking {
     z-index: 7;
     opacity: 1;
-    filter: brightness(1.06) saturate(1.06) drop-shadow(0 0 16px rgba(255, 224, 148, 0.58)) drop-shadow(0 12px 18px rgba(24, 16, 8, 0.55));
+    transform: translateY(0) scale(1.035);
+    filter: brightness(1.06) saturate(1.06) drop-shadow(0 0 16px rgba(255, 224, 148, 0.58)) drop-shadow(0 12px 18px rgba(24, 16, 8, 0.52));
   }
-  .npc-slot.pos-center.speaking { transform: translateY(-28px) scale(1.05); }
-  .npc-slot.pos-side.speaking { transform: translateY(2px) scale(1.05); }
 
   .npc-sprite-wrap {
     position: relative;
@@ -402,14 +408,17 @@
     gap: 8px;
   }
 
-  /* 桌緣細緻象牙名牌列 */
+  /* 桌緣細緻象牙名牌列（自動對齊 2 位或 3 位等高席位） */
   .table-nameplates {
     width: 100%;
     display: flex;
     justify-content: center;
-    gap: 24px;
+    gap: 28px;
     margin-top: -26px;
     z-index: 10;
+  }
+  .table-nameplates[data-count="2"] {
+    gap: 120px;
   }
   .table-plaque {
     width: 184px;
@@ -935,15 +944,17 @@
   function renderNPCs(activeSpeakerId, allActive, isClash) {
     arcEl.innerHTML = "";
     plaquesEl.innerHTML = "";
+    const countStr = String(advisors.length);
+    arcEl.setAttribute("data-count", countStr);
+    plaquesEl.setAttribute("data-count", countStr);
 
-    advisors.forEach((adv, idx) => {
-      const isCenter = advisors.length === 3 && idx === 1;
+    advisors.forEach((adv) => {
       const isSpeaking = adv.id === activeSpeakerId;
       const lv = parseDirectnessLevel(adv);
       const hpPct = Math.min(100, Math.max(30, lv * 20));
 
       const slot = document.createElement("div");
-      slot.className = "npc-slot " + (isCenter ? "pos-center" : "pos-side");
+      slot.className = "npc-slot";
       if (allActive) slot.classList.add("all-active");
       if (isSpeaking) slot.classList.add("speaking");
 

@@ -24,11 +24,21 @@ from pathlib import Path
 
 DEFAULT_PALETTE = [
     "#d4a459",  # 暖黃銅金
-    "#7ca8a0",  # 沉靜松石青
+    "#5d84ab",  # 普隆德拉天藍
     "#c97a63",  # 紅木赤陶
 ]
 
-DEFAULT_PRESETS = ["strategist", "patriarch", "negotiator"]
+PRESET_ALIASES = {
+    "strategist": "m01_strategist",
+    "patriarch": "m02_patriarch",
+    "negotiator": "m03_negotiator",
+    "scientist": "m04_scientist",
+    "founder": "m05_founder",
+    "investor": "m08_investor",
+    "diplomat": "f03_diplomat",
+    "designer": "f07_designer",
+    "mentor": "f08_mentor",
+}
 
 
 def configure_stdio() -> None:
@@ -114,10 +124,24 @@ def merge_council_data(existing: dict, incoming: dict) -> dict:
     return merged
 
 
+def list_available_presets(presets_dir: Path) -> tuple[list[Path], list[Path], list[Path]]:
+    if not presets_dir.exists():
+        return [], [], []
+    all_files = sorted(
+        p for p in presets_dir.iterdir()
+        if p.is_file() and p.suffix.lower() in {".webp", ".png"}
+    )
+    males = [p for p in all_files if p.stem.startswith("m")]
+    females = [p for p in all_files if p.stem.startswith("f")]
+    return all_files, males, females
+
+
 def prepare_advisors(data: dict, base_dir: Path, assets_dir: Path | None = None) -> None:
     if assets_dir is None:
         assets_dir = Path(__file__).resolve().parent.parent / "assets"
     presets_dir = assets_dir / "presets"
+    all_presets, male_presets, female_presets = list_available_presets(presets_dir)
+    used_presets: set[Path] = set()
 
     advisors = data.get("advisors") or []
     for idx, adv in enumerate(advisors):
@@ -133,13 +157,38 @@ def prepare_advisors(data: dict, base_dir: Path, assets_dir: Path | None = None)
             if uri:
                 adv["portrait_data_uri"] = uri
 
-        # 第 2 層：內建 3 款 RO／天堂風去背手繪半身立繪
+        # 第 2 層：內建男女手繪去背等高半身立繪（優先比對 portrait_preset，次依 gender 不重複輪配）
         if not adv.get("portrait_data_uri") and not adv.get("portrait_svg"):
-            preset_name = adv.get("portrait_preset") or DEFAULT_PRESETS[idx % len(DEFAULT_PRESETS)]
-            preset_path = presets_dir / f"{preset_name}.webp"
-            uri = encode_image_file(preset_path)
-            if uri:
-                adv["portrait_data_uri"] = uri
+            chosen: Path | None = None
+            raw_preset = str(adv.get("portrait_preset") or "").strip()
+            if raw_preset:
+                mapped = PRESET_ALIASES.get(raw_preset, raw_preset)
+                for ext in (".webp", ".png"):
+                    cand = presets_dir / f"{mapped}{ext}"
+                    if cand.exists():
+                        chosen = cand
+                        break
+
+            if chosen is None:
+                gender = str(adv.get("gender") or "").strip().lower()
+                if gender in {"f", "female", "女", "女性"} or raw_preset.startswith("f"):
+                    pool = female_presets or all_presets
+                elif gender in {"m", "male", "男", "男性"} or raw_preset.startswith("m"):
+                    pool = male_presets or all_presets
+                else:
+                    pool = all_presets
+                for cand in pool:
+                    if cand not in used_presets:
+                        chosen = cand
+                        break
+                if chosen is None and pool:
+                    chosen = pool[idx % len(pool)]
+
+            if chosen:
+                used_presets.add(chosen)
+                uri = encode_image_file(chosen)
+                if uri:
+                    adv["portrait_data_uri"] = uri
 
         # 第 3 層：最終備援 SVG 立繪
         if not adv.get("portrait_data_uri") and not adv.get("portrait_svg"):

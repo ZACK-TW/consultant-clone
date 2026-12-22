@@ -36,26 +36,29 @@
 
 ### Step 3：暖暗書房風 HTML 互動會議室與手繪半身形象（使用者確認後執行）
 
-#### 畫面版面配置（經典 MMORPG · RO／天堂質感公會議事廳 · 16:9）
-- **實景底圖**：內建手繪 2.5D 公會大廳實景（`assets/guild-hall-bg.webp`：石拱門、彩繪窗月光、紅金掛旗、壁掛火把與燭火餘燼微粒），自動 Base64 內嵌離線不破圖。
+#### 畫面版面配置（經典 RO 仙境傳說清透陽光公會廳 · 16:9）
+- **實景底圖**：內建提亮版手繪 2.5D 公會大廳實景（`assets/guild-hall-bg.webp`），自動 Base64 內嵌離線不破圖。
 - **左主舞台（70%）**：
-  - 上方：直接浮現於實景大廳與前景實木圓桌後方的 **2–3 位無框大張手繪半身 NPC 立繪**（非網頁圓形頭像框！發言者亮起往前、頭頂跳出 RO 情緒泡泡 `💬 / ⚔ !!`，非發言席沉入暖暗陰影；桌緣釘上金屬名牌與 `LV.1–5` 氣勢條）。
-  - 中央桌面：鋪在前景弧形實木桌緣上的 **經典硬邊斜角羊皮紙戰術捲軸**（支援 `flow`、`clash`、`bars`、`bullets`）。
-  - 下方：**經典 RO／天堂硬邊斜角 NPC 任務對話視窗（人名：發言字幕）**，支援浮動名牌頁籤、打字機字幕、點擊推進與 `[▼ 繼續]` 按鈕，並內建可切換 Web Audio 合成 RPG 音效。
-- **右側面板（30%）**：停靠於大廳石牆上的 **經典 MMORPG HUD 視窗群（使用者文字區）**——`◆ 委託書（使用者現狀）`、`◆ 戰場狀態（可點擊發光的方形 Buff 技能槽＋軍師陣營建議）`、`◆ 指令快捷列（[F1] 質詢／[F2] 反例／[F3] 第一步 熱鍵與追問輸入框）`；16:9 劇院／影片模式自動收斂為乾淨提問現狀與議會總結。
+  - 上方：**2–3 位完全等高對齊（`420×560` 頭頂齊平、腰部齊桌緣）的無框手繪半身 NPC 立繪**，支援 2 位雙人對談與 3 位三人圓桌自動對稱佈局；發言席亮起並跳出 RO 頭頂泡泡（`💬 / ⚔ !!`），桌緣配置清透象牙名牌與 `LV.1–5` 氣勢條。
+  - 中央桌面：鋪在前景弧形蜂蜜橡木桌緣上的 **細緻雙線金框羊皮紙戰術捲軸**（支援 `flow`、`clash`、`bars`、`bullets`）。
+  - 下方：**RO 清透米白 NPC 對話視窗（人名：發言字幕）**，支援天藍浮動名牌、打字機字幕、點擊推進與可切換 Web Audio 合成 RPG 音效。
+- **右側面板（30%）**：**RO 清透停靠視窗群（使用者文字區）**——`◆ 委託書（使用者現狀）`、`◆ 戰場狀態（可點擊 Buff 技能槽＋軍師陣營建議）`、`◆ 指令快捷列（[F1] 質詢／[F2] 反例／[F3] 第一步 熱鍵與追問輸入框）`。
 
-#### 手繪半身形象三層策略
+#### 手繪半身形象三層策略（支援性別與角色原型自動匹配）
 1. **優先層｜客製 RO／天堂風手繪去背半身立繪（`<顧問Skill目錄>/references/assets/portrait.png` 或 `.webp`）**：
-   - 若環境支援影像生成工具且使用者同意生成客製立繪，使用以下統一風格 Prompt（綠幕去背以呈現無框立繪）：
+   - 若環境支援影像生成工具且使用者同意生成客製立繪，使用以下統一綠幕 Prompt 後執行 `python scripts/prepare_portrait.py <raw.jpg> <output.webp>` 一鍵去背並等高標準化為 `420×560`：
      ```text
      Classic Ragnarok Online / Lineage style hand-drawn anime-fantasy RPG NPC half-body bust portrait (waist-up),
      fine ink outlines, rich cel-watercolor shading, isolated on a completely flat solid pure green (#00FF00) chroma-key background,
      crisp clean silhouette edges, zero green glow or spill, zero text, zero border or frame, zero background shadow.
      Subject: [角色氣質／服飾／標誌特徵描述].
      ```
-   - `scripts/render_council.py` 會自動將 `portrait_path` 轉為 Base64 內嵌；使用者亦可在畫面中**雙擊任一 NPC 立繪**即時更換本機手繪去背圖檔。
-2. **內建遊戲資產層｜3 款內建 RO／天堂風去背手繪立繪（零額外生圖即用）**：
-   - 內建 `assets/presets/` 三款高品質手繪去背立繪，可在 JSON 中以 `portrait_preset` 指定（`strategist` 軍師／`patriarch` 宗師長老／`negotiator` 談判使節），未指定時自動依席位分配。
+   - `scripts/render_council.py` 會自動轉為 Base64 內嵌；使用者亦可在畫面中**雙擊任一 NPC 立繪**即時更換本機去背圖檔。
+2. **內建遊戲資產層｜內建 RO／天堂風等高去背手繪立繪庫（`assets/presets/`）**：
+   - 支援在 JSON 中以 `portrait_preset` 指定角色，或僅填 `gender`（`"male"` / `"female"`）自動不重複輪配：
+     - **男性預設**：`m01_strategist`（軍師指揮官）、`m02_patriarch`（亞洲宗師長老）、`m03_negotiator`（談判使節）、`m04_scientist`（理科學者）、`m05_founder`（遠見開拓者）、`m08_investor`（沉穩財經導師）
+     - **女性預設**：`f03_diplomat`（談判外交官）、`f04_scientist`（女科學家學者）、`f07_designer`（美學設計總監）、`f08_mentor`（溫潤心智導師）
+   - 隨時可使用 `scripts/prepare_portrait.py` 擴充放入 `assets/presets/`（如 `m06`、`m07`、`m09`、`m10`、`f01`、`f02`、`f05`、`f06`、`f09`、`f10`），腳本會自動偵測納入輪配清單。
 3. **最終備援層**：若內建資產缺失，自動改以原創手繪 SVG 半身立繪補位。
 
 #### 圓桌 JSON 格式與渲染指令

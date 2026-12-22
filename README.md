@@ -32,13 +32,10 @@ consultant-clone/
 ├── SKILL.md                              # 核心工作流指令（四大入口與漸進式載入）
 ├── README.md                             # 本說明文件
 ├── LICENSE                               # MIT 授權條款
-├── assets/                               # 經典 MMORPG 圓桌視覺化資源（離線自動內嵌）
-│   ├── council-room-template.html        # RO／天堂質感 16:9 公會議會廳互動模板（零 CDN 依賴）
-│   ├── guild-hall-bg.webp                # 手繪 2.5D 公會大廳實景底圖
-│   └── presets/                          # 內建 3 款 RO／天堂風手繪去背半身立繪
-│       ├── strategist.webp               # 軍師指揮官立繪
-│       ├── patriarch.webp                # 宗師長老立繪
-│       └── negotiator.webp               # 談判使節立繪
+├── assets/                               # 經典 RO 質感圓桌視覺化資源（離線自動內嵌）
+│   ├── council-room-template.html        # RO 清透米白 16:9 公會議會廳互動模板（2–3 位等高佈局）
+│   ├── guild-hall-bg.webp                # 陽光提亮版手繪 2.5D 公會大廳實景底圖
+│   └── presets/                          # 內建 RO／天堂風 420x560 等高去背手繪立繪庫（6男4女，可持續擴充）
 ├── references/                           # 按階段載入的參考文件
 │   ├── diagnosis-and-scenarios.md        # 雙路線開場、四光譜選角卡與 5 種特殊場景
 │   ├── research-protocol.md              # 6 面向 Prompt、跨區來源、YouTube 採集與 Holdout 預留
@@ -50,7 +47,8 @@ consultant-clone/
 └── scripts/                              # 跨平台輔助程式腳本（Python 3.10+）
     ├── check_env.py                      # 前置環境唯讀檢測與安裝影響報告
     ├── list_clones.py                    # 跨三大平台掃描既有顧問分身與過期提醒（>180天）
-    ├── render_council.py                 # 圓桌 JSON → 暖暗書房 HTML（內嵌手繪圖／SVG 立繪＋多回合增量）
+    ├── render_council.py                 # 圓桌 JSON → RO 清透互動 HTML（等高立繪內嵌＋多回合增量）
+    ├── prepare_portrait.py               # 綠幕半身立繪一鍵去背與 420x560 等高標準化工具
     ├── export_council_video.py           # 16:9（1920x1080）圓桌 MP4 影片匯出（Playwright + ffmpeg）
     ├── download_subtitles.py             # 下載 YouTube／影片字幕（需 yt-dlp）並支援自動清洗與時間碼
     ├── download_subtitles.sh             # Bash 相容包裝腳本
