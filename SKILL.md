@@ -1,17 +1,18 @@
 ---
 name: consultant-clone
 description: >-
-  顧問分身（Consultant Clone v2.1）：將真實人物或專業領域方法論蒸餾為可執行的雙層思維顧問 Skill，
+  顧問分身（Consultant Clone v2.2）：將真實人物或專業領域方法論蒸餾為可執行的雙層思維顧問 Skill，
   完整相容 Codex、Claude Code 與 Antigravity。內建智慧雙路線開場：(1) 指定對象路線（明確人名／主題
   → 跨區與 YouTube 深度研究 → 雙層輸出熱區 SKILL.md＋冷區 dossier.md → Holdout 盲測）；
   (2) 現實情境找人路線（描述卡關現狀 → 盤點既有分身 → 四光譜選角卡與開口第一問預告 → 單選或組團蒸餾）；
-  亦支援多顧問圓桌辯論（Council Mode）、增量更新與實戰漂移校準（Calibration）。
+  亦支援多顧問圓桌辯論（可按需生成暖暗書房風 16:9 HTML 互動圓桌、手繪半身形象與 16:9 影片輸出）、
+  增量更新與實戰漂移校準（Calibration）。
   當使用者提到「造 skill」「蒸餾 XX」「顧問分身」「啟動顧問分身」「做個 XX 視角」「XX 的思維方式」
-  「更新 XX 的 skill」「校準 XX 分身」「找幾位顧問開圓桌」或描述現實困境、不知道該找誰協助決策時啟用。
+  「更新 XX 的 skill」「校準 XX 分身」「找幾位顧問開圓桌」「視覺化圓桌」「輸出圓桌影片」或描述現實困境、不知道該找誰協助決策時啟用。
   注意：若使用者是要單純向已存在的某單一 `*-perspective` 顧問提問，請直接啟用該顧問 Skill，而非本技能。
 ---
 
-# 顧問分身 · Skill 分身術（v2.1）
+# 顧問分身 · Skill 分身術（v2.2）
 
 > 「你卡住的地方，是你還沒被複製的地方；而你已經完成的部分，其實早就足夠被看見。」
 
@@ -36,7 +37,7 @@ Phase 0 (智慧雙路線開場與入口分流)
   ├── 泛泛啟動（未指明人物亦未述困境）──► 呈現極簡「路線 A 指定對象 ／ 路線 B 情境找人」選單
   ├── 路線 A：明確人名／主題 ──────────► 智慧靜默略過選單 → Phase 0A (需求澄清)
   ├── 路線 B：現實困境／不知找誰 ──────► Phase 0B (現狀對焦 + 四光譜選角卡) ──► scripts/list_clones.py + references/diagnosis-and-scenarios.md
-  ├── 多顧問圓桌辯論 ──────────────────► Council Mode ────────────────────────► references/council-and-calibration.md
+  ├── 多顧問圓桌辯論 ──────────────────► Council Mode（按需生成暖暗書房 HTML ＋ 16:9 影片）► references/council-and-calibration.md
   └── 更新／漂移校準 ──────────────────► 增量更新 / 實戰校準 ─────────────────► references/council-and-calibration.md
         ▼
 Phase 0.5 (環境檢測與安裝確認 + 建立雙層目錄 + 可研究性快篩) ──► scripts/check_env.py
@@ -86,7 +87,8 @@ Phase 5 (8維度雙視角精煉，標準後置工序) ────────�
 4. **僅從官方或可信渠道安裝**：經同意後僅限使用官方套件管理器或官方發行頁：
    - **Python 3.10+**：[python.org](https://www.python.org/downloads/)、`winget install Python.Python.3.12`、`brew install python`
    - **`yt-dlp`**（可選，YouTube 字幕下載）：[github.com/yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp)、`pip install -U yt-dlp`、`winget install yt-dlp.yt-dlp`、`brew install yt-dlp`
-   - **`ffmpeg`**（可選，本機影音處理）：[ffmpeg.org](https://ffmpeg.org/)、`winget install Gyan.FFmpeg`、`brew install ffmpeg`
+   - **`ffmpeg`**（可選，影音處理／16:9 MP4 合成）：[ffmpeg.org](https://ffmpeg.org/)、`winget install Gyan.FFmpeg`、`brew install ffmpeg`
+   - **`playwright`**（可選，16:9 MP4 自動無頭擷取）：[github.com/microsoft/playwright-python](https://github.com/microsoft/playwright-python)、`pip install playwright` 後執行 `playwright install chromium`
 5. **安裝後複檢或順暢降級**：安裝完重跑 `check_env.py` 確認；若使用者選擇不安裝，立即切換至替代方案繼續流程。
 
 ---

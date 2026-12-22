@@ -1,6 +1,6 @@
 <div align="center">
 
-# 顧問分身 · Skill 分身術 (`consultant-clone` v2.1)
+# 顧問分身 · Skill 分身術 (`consultant-clone` v2.2)
 
 **將全球頂尖人物的思維框架或專業領域的方法論，蒸餾為可執行的雙層 AI 顧問 Skill，並支援多顧問圓桌辯論與實戰漂移校準。**
 
@@ -20,7 +20,7 @@
 - **反討好校準與前提審計（Premise Audit）**：為每個分身標定 1–5 級直率／挑剔強度，並在 Agentic Protocol 加入 Step 1.5 前提檢查——遇錯誤假設先拆前提再給解方，杜絕萬用客服腔。
 - **Holdout A/B 盲測 ＋ 對抗壓力測試**：Phase 1 刻意留出 2 個真實案例不寫進 `SKILL.md`，Phase 4 進行「裸模型 vs 新 Skill」增益盲測與反模式誘惑測試，確保分身真材實料。
 - **跨區域＋YouTube 時間碼溯源**：全面涵蓋**台灣繁體中文、香港、英語系與國際權威、中國大陸深度媒體**，並把 **YouTube 深度訪談、公開演講與完整授課** 納入一手語料；支援 `--keep-timestamps` 保留 `[MM:SS]` 影片分秒定位，且由 `quality_check.py` 自動核驗跨檔案溯源防止幻覺引用。
-- **多顧問圓桌辯論 ＋ 實戰漂移校準**：內建 `Council Mode` 一句話召喚 2–3 位顧問結構化交鋒，並支援「校準模式」微調跑偏語氣與權重（附 `CHANGELOG.md` 紀錄）。
+- **多顧問圓桌辯論 ＋ 暖暗書房風 16:9 視覺化會議室與影片匯出**：內建 `Council Mode` 一句話召喚 2–3 位顧問結構化交鋒；經使用者確認需要後，可一鍵渲染**私人董事會書房風 16:9 HTML 互動圓桌**（上方半圓木桌坐著**手繪半身形象**顧問、桌面中央呈現發言思路與圖表、下方電影字幕條、右側常駐使用者現狀與互動條件決策器），並支援免安裝瀏覽器錄製或 `export_council_video.py` 匯出 `1920×1080` 16:9 MP4 影片。亦支援「校準模式」微調跑偏語氣與權重（附 `CHANGELOG.md` 紀錄）。
 - **先檢測、經同意再安裝**：內建 `scripts/check_env.py` 唯讀檢測環境；若缺漏選用工具，必先說明安裝效益與替代方案，經使用者明確同意才由官方可信渠道安裝。
 
 ---
@@ -32,17 +32,21 @@ consultant-clone/
 ├── SKILL.md                              # 核心工作流指令（四大入口與漸進式載入）
 ├── README.md                             # 本說明文件
 ├── LICENSE                               # MIT 授權條款
+├── assets/                               # 視覺化會議室靜態資源
+│   └── council-room-template.html        # 私人董事會暖暗書房風 16:9 互動圓桌模板（零 CDN 依賴）
 ├── references/                           # 按階段載入的參考文件
-│   ├── diagnosis-and-scenarios.md        # 需求診斷矩陣、互補雙視角推薦與 5 種特殊場景
+│   ├── diagnosis-and-scenarios.md        # 雙路線開場、四光譜選角卡與 5 種特殊場景
 │   ├── research-protocol.md              # 6 面向 Prompt、跨區來源、YouTube 採集與 Holdout 預留
 │   ├── extraction-framework.md           # 三重驗證、表達 DNA 與直率強度 1–5 級校準
 │   ├── skill-template.md                 # 人物分身雙層模板（熱區 SKILL.md + 冷區 dossier.md）
 │   ├── topic-skill-template.md           # 主題框架雙層模板（熱區 SKILL.md + 冷區 dossier.md）
 │   ├── refinement-rubric.md              # Phase 5 雙視角精煉 8 維度評分表
-│   └── council-and-calibration.md        # 多顧問圓桌辯論協議、增量更新與實戰漂移校準
-└── scripts/                              # 跨平台輔助程式腳本（Python 3.10+，零第三方依賴）
+│   └── council-and-calibration.md        # 圓桌辯論、手繪立繪 Prompt、視覺化 HTML／16:9 影片與校準協議
+└── scripts/                              # 跨平台輔助程式腳本（Python 3.10+）
     ├── check_env.py                      # 前置環境唯讀檢測與安裝影響報告
     ├── list_clones.py                    # 跨三大平台掃描既有顧問分身與過期提醒（>180天）
+    ├── render_council.py                 # 圓桌 JSON → 暖暗書房 HTML（內嵌手繪圖／SVG 立繪＋多回合增量）
+    ├── export_council_video.py           # 16:9（1920x1080）圓桌 MP4 影片匯出（Playwright + ffmpeg）
     ├── download_subtitles.py             # 下載 YouTube／影片字幕（需 yt-dlp）並支援自動清洗與時間碼
     ├── download_subtitles.sh             # Bash 相容包裝腳本
     ├── srt_to_transcript.py              # SRT/VTT 轉純文字（中英智慧拼接、滾動去重、--keep-timestamps）
@@ -105,4 +109,5 @@ git clone https://github.com/ZACK-TW/consultant-clone.git ~/.claude/skills/consu
 |---|---|---|---|---|
 | **Python 3.10+** | 建議（標準函式庫即可執行） | 執行環境檢測、分身盤點、字幕清洗、研究彙整與 11 項品質溯源檢核 | 不安裝仍可運作，改由 AI 手動彙整與人工自檢 | [python.org](https://www.python.org/downloads/) |
 | **`yt-dlp`** | 可選 | 自動下載 YouTube 訪談／演講／授課字幕（可保留時間碼） | 不安裝時無法一鍵抓取字幕，改由網頁搜尋公開逐字稿或手動提供字幕檔 | [github.com/yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) |
-| **`ffmpeg`** | 可選 | 處理本機影音檔與擷取音軌 | 僅影響本機無字幕影音檔的前處理，一般文字與字幕流程不受影響 | [ffmpeg.org](https://ffmpeg.org/) |
+| **`ffmpeg`** | 可選 | 合成 16:9（1920×1080）圓桌 MP4 影片或處理本機影音檔 | 不安裝仍可直接開啟 HTML 會議室使用瀏覽器「16:9 劇院錄製」功能 | [ffmpeg.org](https://ffmpeg.org/) |
+| **`playwright`** | 可選 | 以無頭瀏覽器精準擷取 16:9 圓桌各幕搭配 `ffmpeg` 一鍵輸出 MP4 | 不安裝仍可完整使用互動圓桌 HTML 與瀏覽器原生 16:9 錄製 | [github.com/microsoft/playwright-python](https://github.com/microsoft/playwright-python) |

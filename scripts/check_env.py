@@ -9,6 +9,8 @@
 """
 
 import argparse
+import importlib.metadata
+import importlib.util
 import json
 import platform
 import shutil
@@ -34,6 +36,16 @@ def get_cmd_version(cmd: list[str]) -> str | None:
         return "已安裝"
 
 
+def check_playwright() -> tuple[bool, str]:
+    if importlib.util.find_spec("playwright") is None:
+        return False, "未安裝"
+    try:
+        ver = importlib.metadata.version("playwright")
+        return True, f"playwright {ver}"
+    except Exception:
+        return True, "已安裝"
+
+
 def official_install_hint(tool: str, os_name: str) -> str:
     hints = {
         "python": {
@@ -51,6 +63,11 @@ def official_install_hint(tool: str, os_name: str) -> str:
             "Darwin": "brew install ffmpeg（官方網站: https://ffmpeg.org/）",
             "Linux": "系統官方套件庫（如 sudo apt install ffmpeg）或 https://ffmpeg.org/",
         },
+        "playwright": {
+            "Windows": "pip install playwright 後執行 playwright install chromium（官方 GitHub: https://github.com/microsoft/playwright-python）",
+            "Darwin": "pip install playwright 後執行 playwright install chromium（官方 GitHub: https://github.com/microsoft/playwright-python）",
+            "Linux": "pip install playwright 後執行 playwright install chromium（官方 GitHub: https://github.com/microsoft/playwright-python）",
+        },
     }
     return hints[tool].get(os_name, hints[tool]["Linux"])
 
@@ -62,6 +79,7 @@ def collect_report() -> dict:
 
     ytdlp_ver = get_cmd_version(["yt-dlp", "--version"])
     ffmpeg_ver = get_cmd_version(["ffmpeg", "-version"])
+    pw_ok, pw_ver = check_playwright()
 
     tools = [
         {
@@ -69,8 +87,8 @@ def collect_report() -> dict:
             "level": "建議安裝",
             "installed": py_ok,
             "version": f"Python {py_ver}",
-            "benefit": "自動化執行字幕清洗、研究彙整摘要表與 9 項品質自檢腳本。",
-            "without_impact": "不安裝仍可正常執行本技能，但需改由 AI 手動整理研究摘要表與人工逐項核對品質清單。",
+            "benefit": "自動化執行字幕清洗、研究彙整、圓桌 HTML 渲染與 11 項品質溯源檢核腳本。",
+            "without_impact": "不安裝仍可正常執行本技能，但需改由 AI 手動整理摘要表與人工逐項核對品質清單。",
             "official_source": official_install_hint("python", os_name),
         },
         {
@@ -78,18 +96,27 @@ def collect_report() -> dict:
             "level": "可選（YouTube 字幕用）",
             "installed": ytdlp_ver is not None,
             "version": ytdlp_ver or "未安裝",
-            "benefit": "一鍵從 YouTube 訪談、公開演講與授課影片下載官方／自動字幕，搭配腳本直接清洗為純文字逐字稿。",
+            "benefit": "一鍵從 YouTube 訪談、公開演講與授課影片下載字幕，並保留時間碼清洗為純文字逐字稿。",
             "without_impact": "不安裝時無法自動抓取 YouTube 字幕，將改以網路搜尋公開逐字稿，或請使用者自行提供 .srt/.vtt 字幕檔案。",
             "official_source": official_install_hint("yt-dlp", os_name),
         },
         {
             "name": "ffmpeg",
-            "level": "可選（本機影音用）",
+            "level": "可選（影音／16:9 MP4 用）",
             "installed": ffmpeg_ver is not None,
             "version": ffmpeg_ver or "未安裝",
-            "benefit": "處理本機影音檔案轉換與抽取音軌（供語音轉錄使用）。",
-            "without_impact": "僅影響本機無字幕影音檔案的前處理；一般文字、文章與字幕流程完全不受影響。",
+            "benefit": "將圓桌各幕合成為 1920x1080 16:9 H.264 MP4 影片，或處理本機影音檔。",
+            "without_impact": "不安裝時無法以指令輸出 MP4，仍可直接開啟 HTML 會議室並使用瀏覽器內建「16:9 劇院錄製」功能。",
             "official_source": official_install_hint("ffmpeg", os_name),
+        },
+        {
+            "name": "playwright",
+            "level": "可選（16:9 MP4 自動擷取用）",
+            "installed": pw_ok,
+            "version": pw_ver,
+            "benefit": "以 1920x1080 無頭瀏覽器精準擷取暖暗書房圓桌 HTML 各幕，搭配 ffmpeg 一鍵輸出高畫質 MP4。",
+            "without_impact": "不安裝仍可正常開啟互動式圓桌 HTML，並以瀏覽器內建「🎬 16:9 劇院模式＋⏺ 錄製 16:9 影片」按鈕取得影片。",
+            "official_source": official_install_hint("playwright", os_name),
         },
     ]
 
