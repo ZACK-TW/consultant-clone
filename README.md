@@ -1,6 +1,6 @@
 <div align="center">
 
-# 顧問分身 · Skill 分身術 (`consultant-clone` v2.5)
+# 顧問分身 · Skill 分身術（`consultant-clone` v2.5 測試版）
 
 **將全球頂尖人物的思維框架或專業領域的方法論，蒸餾為可執行的雙層 AI 顧問 Skill，並支援多顧問圓桌辯論與實戰漂移校準。**
 
