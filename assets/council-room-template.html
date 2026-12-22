@@ -586,12 +586,55 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     font-size: 11px;
     color: var(--muted);
+    padding-top: 4px;
+    border-top: 1px dashed rgba(181, 153, 105, 0.42);
   }
-  .dialog-next-btn {
-    padding: 2px 10px;
+  .dialog-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .dialog-nav-btn {
+    padding: 3px 10px;
     font-size: 11.5px;
+  }
+  .dialog-nav-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    filter: grayscale(0.4);
+  }
+  .dialog-scene-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 4px;
+  }
+  .dialog-dot {
+    width: 16px;
+    height: 6px;
+    border-radius: 3px;
+    background: #d8c8aa;
+    border: 1px solid #b59969;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .dialog-dot:hover { background: #8aa8c7; }
+  .dialog-dot.active {
+    width: 28px;
+    background: #4a6b8a;
+    border-color: #35506c;
+  }
+  .dialog-dot.is-conclusion {
+    background: #e5c37a;
+    border-color: #9e742d;
+  }
+  .dialog-dot.is-conclusion.active {
+    background: #b88228;
+    border-color: #6e4a12;
   }
 
   /* 右側 30%：RO 清透停靠視窗群（使用者文字） */
@@ -788,15 +831,19 @@
       </div>
     </div>
 
-    <!-- 下方 RO 經典清透米白 NPC 對話視窗 -->
-    <div class="mmorpg-win npc-dialog-win" id="dialogueBox" title="點擊完成打字或進入下一幕">
+    <!-- 下方 RO 經典清透米白 NPC 對話視窗（含上一幕／幕數點／下一幕前後瀏覽） -->
+    <div class="mmorpg-win npc-dialog-win" id="dialogueBox" title="點擊對話區完成打字；下方按鈕可前後點選回看各幕">
       <div class="dialog-name-tab">
         <span class="dialog-name-text" id="nameplateText">議會主持人</span>
       </div>
       <div class="dialog-body-text" id="subtitleText"></div>
       <div class="dialog-footer">
         <span id="sceneMeta"></span>
-        <span class="rpg-btn active dialog-next-btn">▼ 繼續</span>
+        <div class="dialog-nav-group">
+          <button class="rpg-btn dialog-nav-btn" id="btnDialogPrev" type="button">◀ 上一幕</button>
+          <div class="dialog-scene-dots" id="dialogSceneDots"></div>
+          <button class="rpg-btn active dialog-nav-btn" id="btnDialogNext" type="button">下一幕 ▶</button>
+        </div>
       </div>
     </div>
   </section>
@@ -831,14 +878,14 @@
       </div>
       <div class="hud-inner">
         <div class="hotkey-bar">
-          <button class="hotkey-slot" data-cmd="challenge"><span class="hotkey-key">[F1]</span>點名質詢</button>
-          <button class="hotkey-slot" data-cmd="counter"><span class="hotkey-key">[F2]</span>提出反例</button>
-          <button class="hotkey-slot" data-cmd="action"><span class="hotkey-key">[F3]</span>第一步</button>
+          <button class="hotkey-slot" data-cmd="single"><span class="hotkey-key">[F1]</span>追問單人</button>
+          <button class="hotkey-slot" data-cmd="condition"><span class="hotkey-key">[F2]</span>加入條件</button>
+          <button class="hotkey-slot" data-cmd="action"><span class="hotkey-key">[F3]</span>落地步驟</button>
         </div>
         <textarea
           class="chat-input"
           id="followupInput"
-          placeholder="點擊左側 NPC 立繪或按 [F1]–[F3] 帶入追問，複製回對話開啟下一回合..."
+          placeholder="選 [F1] 點名單人就結論深談，或選 [F2] 補充新條件讓全員接續討論至新結論..."
         ></textarea>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
           <button class="rpg-btn active" id="btnCopyFollowup">📋 複製指令</button>
@@ -972,7 +1019,7 @@
       slot.addEventListener("click", () => {
         if (document.body.classList.contains("stage-mode")) return;
         playSfx("select");
-        fillFollowup(adv.name, "challenge");
+        fillFollowup(adv.name, "single");
       });
       slot.addEventListener("dblclick", () => {
         if (document.body.classList.contains("stage-mode")) return;
@@ -994,7 +1041,7 @@
       plaque.addEventListener("click", () => {
         if (document.body.classList.contains("stage-mode")) return;
         playSfx("select");
-        fillFollowup(adv.name, "challenge");
+        fillFollowup(adv.name, "single");
       });
       plaquesEl.appendChild(plaque);
     });
@@ -1003,13 +1050,13 @@
   function fillFollowup(targetName, cmdType) {
     const input = document.getElementById("followupInput");
     const curScene = scenes[currentSceneIdx];
-    const hint = curScene && curScene.title ? `針對「${curScene.title}」` : "";
+    const hint = curScene && curScene.title ? `針對「${curScene.title}」` : "針對剛才的圓桌結論";
     const map = {
-      challenge: `@${targetName} ${hint}，如果這個前提不成立、或資源只有預期的一半，你的判斷會怎麼改？`,
-      counter: `@${targetName} 我提一個反例：照你的做法，團隊最可能在哪裡反彈？怎麼拆解？`,
-      action: `@${targetName} 撇開原則，明天進辦公室第一步最該立刻執行的動作是什麼？`,
+      single: `@${targetName}（單人追問）${hint}，我想單獨向你請教：如果套用到我的現況，細節上該怎麼拿捏？`,
+      condition: `【新增前提條件，請全員接續討論至新結論】我補充一個現實條件：`,
+      action: `@${targetName}（單人追問）依照剛才圓桌的結論，明天早上第一步具體該怎麼執行？`,
     };
-    input.value = map[cmdType] || map.challenge;
+    input.value = map[cmdType] || map.single;
     input.focus();
   }
 
@@ -1176,8 +1223,50 @@
 
     renderSubtitle(scene.subtitle || "", instantText);
     document.getElementById("sceneMeta").textContent =
-      scene.footnote || "點擊對話視窗進入下一幕 · 點 NPC 立繪質詢 · 雙擊立繪換圖 · 快捷鍵 F1–F3";
+      scene.footnote || "可點「上一幕／下一幕」或進度點前後回看 · 點立繪單人追問 · [F2] 加新條件續議";
+
+    // 更新對話框底部前後按鈕與幕數進度點
+    const prevBtn = document.getElementById("btnDialogPrev");
+    const nextBtn = document.getElementById("btnDialogNext");
+    prevBtn.disabled = currentSceneIdx <= 0;
+    const isLast = currentSceneIdx >= scenes.length - 1;
+    nextBtn.disabled = isLast;
+    nextBtn.textContent = isLast ? "✔ 已達結論" : "下一幕 ▶";
+
+    const dotsWrap = document.getElementById("dialogSceneDots");
+    dotsWrap.innerHTML = "";
+    scenes.forEach((sc, i) => {
+      const dot = document.createElement("div");
+      const isConc = Boolean(sc.is_conclusion) || String(sc.phase || "").includes("結論");
+      dot.className = "dialog-dot" + (i === currentSceneIdx ? " active" : "") + (isConc ? " is-conclusion" : "");
+      dot.title = `第 ${i + 1} 幕：${sc.title || sc.phase || ""}`;
+      dot.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        stopAutoPlay();
+        playSfx("select");
+        renderScene(i);
+      });
+      dotsWrap.appendChild(dot);
+    });
   }
+
+  document.getElementById("btnDialogPrev").addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    if (currentSceneIdx > 0) {
+      stopAutoPlay();
+      playSfx("select");
+      renderScene(currentSceneIdx - 1);
+    }
+  });
+  document.getElementById("btnDialogNext").addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    if (isTyping) { renderSubtitle(currentFullSubtitle, true); return; }
+    if (currentSceneIdx < scenes.length - 1) {
+      stopAutoPlay();
+      playSfx("select");
+      renderScene(currentSceneIdx + 1);
+    }
+  });
 
   document.getElementById("dialogueBox").addEventListener("click", () => {
     if (document.body.classList.contains("stage-mode")) return;
@@ -1306,7 +1395,7 @@
     else if (e.key === "Escape" && document.body.classList.contains("stage-mode")) { setStageMode(false); }
     else if (["F1", "F2", "F3"].includes(e.key)) {
       e.preventDefault();
-      const cmdMap = { F1: "challenge", F2: "counter", F3: "action" };
+      const cmdMap = { F1: "single", F2: "condition", F3: "action" };
       const curScene = scenes[currentSceneIdx];
       const adv = (curScene && advisorMap[curScene.speaker_id]) || advisors[0];
       playSfx("select");

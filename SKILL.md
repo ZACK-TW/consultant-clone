@@ -102,7 +102,7 @@ Phase 5 (8維度雙視角精煉，標準後置工序) ────────�
 | **泛泛啟動**（沒說人物，也沒說現狀） | **主動呈現雙路線開場選單**（詳見 `diagnosis-and-scenarios.md`）：讓使用者選「路線 A：指定人物／領域」或「路線 B：說出目前遇到的現實狀況，先幫你推薦專家」 | 「顧問分身」「啟動顧問分身」「幫我做個顧問」 |
 | **路線 A：明確人名／主題** | **智慧靜默略過選單**，直接進入 Phase 0A | 「蒸餾芒格」「做一個費曼 skill」「蒸餾產品克制」 |
 | **路線 B：描述現實困境／不知找誰** | **直接承接進入 Phase 0B**（現狀對焦 → 四光譜選角推薦） | 「我剛接主管怕改制讓團隊跑光」「我想談漲價怕客戶翻臉」 |
-| **多顧問圓桌辯論** | 讀取 [council-and-calibration.md](./references/council-and-calibration.md) | 「讓芒格、貝佐斯、張忠謀針對這案子開圓桌」 |
+| **多顧問圓桌辯論** | 讀取 [council-and-calibration.md](./references/council-and-calibration.md)（先在一般對話問齊議題與前提 → 確認後開桌真實討論至結論 → 結論後支援「追問單人」或「加入新條件全員續議」） | 「讓芒格、貝佐斯、張忠謀針對這案子開圓桌」 |
 | **更新動態／漂移校準** | 讀取 [council-and-calibration.md](./references/council-and-calibration.md) | 「更新芒格的 skill」「校準 XX 分身：最近太客氣了」 |
 
 ### Phase 0A：需求澄清（路線 A · 指定對象）
