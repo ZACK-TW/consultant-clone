@@ -6,56 +6,58 @@
 <title>__PAGE_TITLE__</title>
 <style>
   :root {
-    --bg-deep: #0f0d0b;
-    --bg-study: #171310;
-    --bg-panel: #1d1814;
-    --bg-card: #241e19;
-    --wood-top: #38271b;
-    --wood-mid: #271b12;
-    --wood-edge: #5a3e28;
-    --gold: #cfa35c;
-    --gold-soft: rgba(207, 163, 92, 0.28);
-    --gold-glow: rgba(207, 163, 92, 0.16);
-    --ivory: #f0e7d8;
-    --muted: #b5a895;
-    --dim: #7b6f60;
-    --border: rgba(207, 163, 92, 0.22);
-    --danger: #d97364;
-    --ok: #7fb38a;
+    --bg-abyss: #0c0907;
+    --bg-hall: #16110d;
+    --bg-panel: #1c1510;
+    --wood-light: #47301f;
+    --wood-mid: #2d1e13;
+    --wood-dark: #19100a;
+    --gold-bright: #f2cf7e;
+    --gold: #cca052;
+    --gold-dark: #7d5b25;
+    --parchment-top: #f4e8cd;
+    --parchment-bot: #e2cfa9;
+    --ink: #241911;
+    --ink-soft: #574230;
+    --ivory: #f3ead8;
+    --muted: #b8a891;
+    --crimson: #b84a3e;
+    --emerald: #6ca67e;
+    --border-gold: rgba(204, 160, 82, 0.42);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    font-family: "Noto Serif TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Georgia, serif;
     background:
-      radial-gradient(ellipse 70% 50% at 38% 12%, rgba(207, 163, 92, 0.12), transparent 65%),
-      radial-gradient(circle at 82% 85%, rgba(120, 74, 42, 0.14), transparent 55%),
-      var(--bg-deep);
+      radial-gradient(ellipse 65% 48% at 36% 10%, rgba(242, 207, 126, 0.14), transparent 65%),
+      radial-gradient(circle at 85% 88%, rgba(164, 92, 42, 0.16), transparent 55%),
+      var(--bg-abyss);
     color: var(--ivory);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 12px;
     overflow-x: hidden;
   }
 
-  /* 頂部工具列（16:9 影片匯出模式 ?stage=1 會隱藏） */
+  /* 頂部 RPG 控制列（16:9 影片模式 ?stage=1 自動隱藏） */
   .topbar {
     width: 100%;
     max-width: 1520px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 10px;
     padding: 8px 14px;
-    background: rgba(29, 24, 20, 0.88);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    backdrop-filter: blur(8px);
+    background: linear-gradient(180deg, rgba(34, 25, 18, 0.96), rgba(20, 15, 11, 0.96));
+    border: 2px solid var(--gold-dark);
+    box-shadow: inset 0 0 0 1px rgba(242, 207, 126, 0.25), 0 8px 24px rgba(0, 0, 0, 0.55);
+    border-radius: 6px;
   }
   .topbar-title {
     display: flex;
@@ -63,20 +65,22 @@
     gap: 10px;
     min-width: 0;
   }
-  .brand-pill {
+  .rpg-crest-pill {
     font-size: 11px;
-    letter-spacing: 0.12em;
-    color: #16120e;
-    background: linear-gradient(135deg, #e0b975, #b8873d);
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #1a120b;
+    background: linear-gradient(135deg, #f5d88d, #b88435);
+    padding: 4px 11px;
+    border-radius: 3px;
+    border: 1px solid #fae5ad;
+    font-weight: 800;
     white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   }
   .meeting-topic {
     font-size: 14px;
-    font-weight: 600;
-    color: var(--ivory);
+    font-weight: 700;
+    color: var(--gold-bright);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -84,89 +88,153 @@
   .topbar-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     flex-wrap: wrap;
   }
   .btn {
-    background: var(--bg-card);
+    background: linear-gradient(180deg, #2d2219, #1c140e);
     color: var(--ivory);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 12.5px;
+    border: 1.5px solid var(--gold-dark);
+    border-radius: 4px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-family: inherit;
     cursor: pointer;
-    transition: all 0.18s ease;
+    transition: all 0.16s ease;
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    box-shadow: inset 0 1px 0 rgba(255, 232, 186, 0.12);
   }
   .btn:hover {
-    border-color: var(--gold);
-    background: #2f261f;
+    border-color: var(--gold-bright);
+    background: linear-gradient(180deg, #3c2d20, #261b12);
+    color: #fff2ce;
   }
   .btn-gold {
-    background: linear-gradient(135deg, rgba(207, 163, 92, 0.25), rgba(168, 120, 52, 0.22));
     border-color: var(--gold);
-    color: #f6dfad;
+    color: var(--gold-bright);
+    background: linear-gradient(180deg, #42301e, #281b10);
   }
   .btn-active {
-    background: var(--gold);
-    color: #15110d;
-    font-weight: 700;
+    background: linear-gradient(135deg, #efd084, #be8938);
+    color: #18110b;
+    border-color: #fff0c2;
+    font-weight: 800;
   }
 
-  /* 16:9 黃金舞台主容器 */
+  /* 16:9 RPG 議會廳主舞台 */
   .stage-frame {
     width: 100%;
     max-width: 1520px;
     aspect-ratio: 16 / 9;
     background:
-      radial-gradient(ellipse 68% 48% at 36% 18%, rgba(212, 165, 92, 0.13), transparent 68%),
-      linear-gradient(180deg, #1a1511 0%, #120f0c 100%);
-    border: 1px solid rgba(207, 163, 92, 0.32);
-    border-radius: 18px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 232, 194, 0.08);
+      radial-gradient(ellipse 65% 42% at 35% 15%, rgba(242, 198, 114, 0.18), transparent 65%),
+      radial-gradient(circle at 20% 75%, rgba(184, 74, 62, 0.08), transparent 45%),
+      linear-gradient(180deg, #1d1610 0%, #110c08 100%);
+    border: 3px solid var(--gold-dark);
+    box-shadow:
+      0 0 0 1px rgba(242, 207, 126, 0.25),
+      0 26px 70px rgba(0, 0, 0, 0.78),
+      inset 0 0 60px rgba(0, 0, 0, 0.55);
+    border-radius: 10px;
     display: grid;
     grid-template-columns: 70% 30%;
     overflow: hidden;
     position: relative;
   }
 
-  /* 左側主圓桌舞台（約 70%） */
+  /* 飄動燭火金光微粒層 */
+  .embers-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .ember {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe8a3, rgba(204, 160, 82, 0));
+    opacity: 0.45;
+    animation: floatEmber var(--dur, 9s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes floatEmber {
+    0% { transform: translateY(20px) translateX(0) scale(0.7); opacity: 0; }
+    25% { opacity: 0.55; }
+    75% { opacity: 0.35; }
+    100% { transform: translateY(-95px) translateX(18px) scale(1.1); opacity: 0; }
+  }
+
+  /* 左側 70% 主議會圓桌舞台 */
   .left-stage {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 18px 20px 18px 22px;
-    position: relative;
-    border-right: 1px solid var(--border);
+    padding: 16px 20px 18px 22px;
+    border-right: 2px solid var(--gold-dark);
+    box-shadow: inset -1px 0 0 rgba(242, 207, 126, 0.16);
     min-height: 0;
   }
 
-  .stage-header-badge {
+  /* 左上 RPG 章節回合旗標 */
+  .chapter-banner {
     position: absolute;
-    top: 14px;
-    left: 22px;
-    z-index: 6;
-    display: flex;
+    top: 13px;
+    left: 20px;
+    z-index: 8;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    color: var(--muted);
-    background: rgba(18, 14, 11, 0.72);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 4px 12px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    background: linear-gradient(90deg, rgba(28, 20, 14, 0.94), rgba(45, 32, 20, 0.86));
+    border: 1.5px solid var(--gold);
+    padding: 4px 14px 4px 10px;
+    border-radius: 3px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
   }
-  .stage-header-badge .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 8px var(--gold);
+  .chapter-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--gold-bright);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px var(--gold-bright);
   }
 
-  /* 上方半圓弧圓桌與手繪半身顧問區 */
+  /* 交鋒狀態 RPG 特效徽章 */
+  .clash-banner {
+    position: absolute;
+    top: 13px;
+    right: 22px;
+    z-index: 8;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #fff3d6;
+    background: linear-gradient(135deg, #a8372b, #6f1d16);
+    border: 1.5px solid #f2cf7e;
+    padding: 4px 12px;
+    border-radius: 3px;
+    box-shadow: 0 0 18px rgba(184, 74, 62, 0.65);
+    animation: pulseClash 1.4s ease-in-out infinite;
+  }
+  .clash-banner.visible { display: inline-flex; }
+  @keyframes pulseClash {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  /* 上半部：弧形圓桌與 RPG 半身角色區 */
   .roundtable-area {
     position: relative;
     flex: 1;
@@ -174,20 +242,19 @@
     flex-direction: column;
     justify-content: flex-end;
     min-height: 0;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
   }
 
-  /* 半身顧問席位（弧形排列：左低、中最高、右低） */
   .advisors-arc {
     position: relative;
-    z-index: 3;
+    z-index: 4;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: 28px;
-    padding: 14px 16px 0;
-    height: 44%;
-    min-height: 165px;
+    gap: 30px;
+    padding: 16px 12px 0;
+    height: 45%;
+    min-height: 170px;
   }
 
   .advisor-seat {
@@ -195,72 +262,89 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 210px;
+    width: 215px;
     cursor: pointer;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, filter 0.3s ease;
-    opacity: 0.52;
-    filter: saturate(0.75) brightness(0.84);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, filter 0.28s ease;
+    opacity: 0.56;
+    filter: saturate(0.74) brightness(0.8);
   }
-  .advisor-seat.pos-center {
-    transform: translateY(-22px);
-  }
-  .advisor-seat.pos-side {
-    transform: translateY(6px);
-  }
+  .advisor-seat.pos-center { transform: translateY(-20px); }
+  .advisor-seat.pos-side { transform: translateY(8px); }
   .advisor-seat.speaking {
     opacity: 1;
-    filter: saturate(1.08) brightness(1.06);
-    z-index: 5;
+    filter: saturate(1.12) brightness(1.08);
+    z-index: 6;
   }
-  .advisor-seat.pos-center.speaking {
-    transform: translateY(-28px) scale(1.05);
-  }
-  .advisor-seat.pos-side.speaking {
-    transform: translateY(0px) scale(1.05);
-  }
-  .advisor-seat.all-active {
-    opacity: 0.94;
-    filter: saturate(0.98) brightness(0.98);
-  }
+  .advisor-seat.pos-center.speaking { transform: translateY(-28px) scale(1.06); }
+  .advisor-seat.pos-side.speaking { transform: translateY(0px) scale(1.06); }
+  .advisor-seat.all-active { opacity: 0.96; filter: saturate(1.0) brightness(0.98); }
 
-  /* 發言聚光燈光暈 */
-  .seat-spotlight {
+  /* 角色發言光環與狀態泡泡 */
+  .seat-aura {
     position: absolute;
-    top: -18px;
-    width: 170px;
-    height: 170px;
+    top: -16px;
+    width: 176px;
+    height: 176px;
     border-radius: 50%;
-    background: radial-gradient(circle, var(--accent, #cfa35c) 0%, transparent 70%);
+    background: radial-gradient(circle, var(--accent, #cca052) 0%, transparent 70%);
     opacity: 0;
-    pointer-events: none;
+    filter: blur(18px);
     transition: opacity 0.35s ease;
-    filter: blur(16px);
+    pointer-events: none;
   }
-  .advisor-seat.speaking .seat-spotlight {
-    opacity: 0.28;
+  .advisor-seat.speaking .seat-aura { opacity: 0.38; }
+
+  .speak-callout {
+    position: absolute;
+    top: -12px;
+    right: 12px;
+    z-index: 7;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #19110a;
+    background: linear-gradient(135deg, #fae29c, #cca052);
+    border: 1px solid #fff5d6;
+    padding: 2px 8px;
+    border-radius: 3px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.25s ease;
+  }
+  .advisor-seat.speaking .speak-callout {
+    opacity: 1;
+    transform: translateY(0);
   }
 
-  /* 手繪半身肖像容器 */
-  .portrait-wrap {
+  /* RPG 雕花紋章肖像框 */
+  .portrait-frame {
     position: relative;
-    width: 150px;
-    height: 150px;
-    border-radius: 50% 50% 42% 42% / 48% 48% 36% 36%;
+    width: 152px;
+    height: 152px;
+    padding: 5px;
+    background: linear-gradient(145deg, #e7c275 0%, #7d5b25 45%, #3d2a14 100%);
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    transition: all 0.3s ease;
+  }
+  .advisor-seat.speaking .portrait-frame {
+    background: linear-gradient(145deg, #fff0be 0%, var(--accent, #cca052) 50%, #7d5b25 100%);
+    box-shadow: 0 0 24px rgba(242, 207, 126, 0.38), 0 14px 32px rgba(0, 0, 0, 0.78);
+  }
+  .portrait-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(9% 0%, 91% 0%, 100% 9%, 100% 91%, 91% 100%, 9% 100%, 0% 91%, 0% 9%);
+    background: radial-gradient(circle at 50% 35%, #2f241b 0%, #15100c 85%);
     overflow: hidden;
-    background: radial-gradient(circle at 50% 35%, #2b231c 0%, #16120f 85%);
-    border: 2px solid rgba(207, 163, 92, 0.28);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
-  .advisor-seat.speaking .portrait-wrap {
-    border-color: var(--accent, var(--gold));
-    box-shadow: 0 0 0 3px rgba(207, 163, 92, 0.22), 0 14px 32px rgba(0, 0, 0, 0.72);
-  }
-  .portrait-wrap img,
-  .portrait-wrap svg {
+  .portrait-inner img,
+  .portrait-inner svg {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -270,8 +354,8 @@
   .seat-upload-hint {
     position: absolute;
     inset: 0;
-    background: rgba(15, 12, 9, 0.72);
-    color: #f6dfad;
+    background: rgba(14, 10, 7, 0.78);
+    color: var(--gold-bright);
     font-size: 11px;
     display: flex;
     align-items: center;
@@ -281,111 +365,154 @@
     transition: opacity 0.2s ease;
     padding: 8px;
   }
-  .portrait-wrap:hover .seat-upload-hint {
-    opacity: 1;
-  }
+  .portrait-inner:hover .seat-upload-hint { opacity: 1; }
 
-  .nameplate {
-    margin-top: -12px;
+  /* 角色名牌緞帶＋RPG 氣勢條 */
+  .rpg-namecard {
+    margin-top: -10px;
     position: relative;
-    z-index: 4;
-    background: linear-gradient(180deg, #282019, #191410);
-    border: 1px solid var(--accent, var(--gold));
-    border-radius: 999px;
-    padding: 4px 12px;
+    z-index: 5;
+    min-width: 162px;
+    background: linear-gradient(180deg, #2d2117, #19120c);
+    border: 1.5px solid var(--accent, var(--gold));
+    border-radius: 3px;
+    padding: 4px 10px 5px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.68);
+    text-align: center;
+  }
+  .rpg-namecard-top {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
-    white-space: nowrap;
   }
-  .nameplate-name {
+  .rpg-name {
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--ivory);
   }
-  .nameplate-tag {
-    font-size: 10.5px;
-    color: var(--muted);
-    border-left: 1px solid rgba(255, 255, 255, 0.16);
-    padding-left: 6px;
+  .rpg-lv {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    background: rgba(204, 160, 82, 0.16);
+    border: 1px solid rgba(204, 160, 82, 0.35);
+    padding: 0 5px;
+    border-radius: 2px;
+  }
+  .rpg-stat-bar {
+    margin-top: 4px;
+    height: 4px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .rpg-stat-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent, #cca052), #f7dfa0);
   }
 
-  /* 弧形胡桃木圓桌與中央「發言思路或圖表」舞台 */
+  /* 弧形雕花胡桃木圓桌 */
   .wooden-table-arc {
     position: relative;
     z-index: 4;
     flex: 1;
-    margin-top: -16px;
+    margin-top: -14px;
     background:
-      radial-gradient(ellipse 90% 45% at 50% 0%, rgba(207, 163, 92, 0.16), transparent 65%),
-      linear-gradient(180deg, var(--wood-top) 0%, var(--wood-mid) 36%, #18110c 100%);
-    border-top: 3px solid var(--wood-edge);
-    border-left: 1px solid rgba(207, 163, 92, 0.22);
-    border-right: 1px solid rgba(207, 163, 92, 0.22);
-    border-bottom: 1px solid rgba(207, 163, 92, 0.18);
-    border-radius: 50% 50% 18px 18px / 62px 62px 18px 18px;
-    box-shadow: inset 0 12px 28px rgba(255, 219, 165, 0.08), 0 -10px 30px rgba(0, 0, 0, 0.45);
-    padding: 26px 26px 16px;
+      radial-gradient(ellipse 85% 42% at 50% 0%, rgba(242, 207, 126, 0.2), transparent 62%),
+      linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 34%, var(--wood-dark) 100%);
+    border-top: 4px solid #8a6235;
+    border-left: 2px solid rgba(204, 160, 82, 0.28);
+    border-right: 2px solid rgba(204, 160, 82, 0.28);
+    border-bottom: 2px solid rgba(204, 160, 82, 0.22);
+    border-radius: 50% 50% 10px 10px / 64px 64px 10px 10px;
+    box-shadow:
+      inset 0 12px 26px rgba(255, 224, 166, 0.12),
+      inset 0 2px 0 rgba(242, 207, 126, 0.35),
+      0 -12px 32px rgba(0, 0, 0, 0.55);
+    padding: 24px 28px 16px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     min-height: 0;
   }
 
-  /* 桌面中央：發言思路或圖表卡片 */
-  .tabletop-canvas {
+  /* 桌面中央：羊皮紙戰術捲軸（發言思路或圖表） */
+  .parchment-board {
+    position: relative;
     width: 100%;
     max-width: 780px;
     height: 100%;
-    background: rgba(19, 15, 12, 0.88);
-    border: 1px solid rgba(207, 163, 92, 0.34);
-    border-radius: 14px;
-    padding: 16px 20px;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(255, 250, 236, 0.45), transparent 72%),
+      linear-gradient(160deg, var(--parchment-top) 0%, var(--parchment-bot) 100%);
+    border: 3px solid var(--gold);
+    outline: 1px solid var(--gold-dark);
+    border-radius: 4px;
+    padding: 15px 22px 14px;
+    color: var(--ink);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 232, 194, 0.07);
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.62),
+      inset 0 0 36px rgba(125, 91, 37, 0.28);
     overflow: hidden;
   }
 
-  .canvas-head {
+  /* 四角 RPG 黃銅雕花裝飾 */
+  .ornament-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .ornament-corner.tl { top: 4px; left: 4px; }
+  .ornament-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+  .ornament-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+  .ornament-corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+  .board-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    border-bottom: 1px solid rgba(207, 163, 92, 0.18);
-    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(125, 91, 37, 0.35);
+    padding-bottom: 7px;
     margin-bottom: 10px;
   }
-  .canvas-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #f3d79e;
+  .board-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #2d1b0e;
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  .canvas-badge {
+  .wax-seal-badge {
     font-size: 11px;
-    padding: 2px 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #fff4dd;
+    background: linear-gradient(135deg, #a73a2f, #6e1f18);
+    border: 1px solid #d4945a;
+    padding: 2px 10px;
     border-radius: 999px;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    background: rgba(207, 163, 92, 0.08);
+    box-shadow: 0 2px 6px rgba(74, 24, 18, 0.35);
   }
 
-  .canvas-body {
+  .board-body {
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 10px;
+    gap: 9px;
     overflow-y: auto;
   }
 
-  /* 思路流程圖樣式 */
+  /* 羊皮紙上的 RPG 戰術圖表 */
   .flow-steps {
     display: flex;
     align-items: stretch;
@@ -393,39 +520,40 @@
   }
   .flow-node {
     flex: 1;
-    background: linear-gradient(180deg, rgba(42, 34, 27, 0.95), rgba(26, 21, 17, 0.95));
-    border: 1px solid rgba(207, 163, 92, 0.25);
-    border-radius: 10px;
-    padding: 11px 12px;
+    background: rgba(255, 250, 238, 0.72);
+    border: 1.5px solid rgba(125, 91, 37, 0.45);
+    border-top: 3px solid #8c5d23;
+    border-radius: 4px;
+    padding: 10px 11px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
+    box-shadow: 0 3px 8px rgba(68, 44, 20, 0.12);
   }
   .flow-step-num {
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #9b382c;
+    font-weight: 800;
   }
   .flow-node-title {
     font-size: 13.5px;
-    font-weight: 700;
-    color: var(--ivory);
+    font-weight: 800;
+    color: var(--ink);
   }
   .flow-node-desc {
     font-size: 12px;
-    line-height: 1.5;
-    color: var(--muted);
+    line-height: 1.48;
+    color: var(--ink-soft);
   }
   .flow-arrow {
     display: flex;
     align-items: center;
-    color: var(--gold);
+    color: #8c5d23;
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 800;
   }
 
-  /* 雙欄對照／正面交鋒圖樣式 */
   .clash-grid {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -433,110 +561,138 @@
     align-items: stretch;
   }
   .clash-box {
-    background: rgba(34, 27, 22, 0.92);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--gold);
-    border-radius: 10px;
-    padding: 12px 14px;
+    background: rgba(255, 250, 238, 0.78);
+    border: 1.5px solid rgba(125, 91, 37, 0.45);
+    border-left: 4px solid #8c5d23;
+    border-radius: 4px;
+    padding: 11px 13px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
   .clash-box h4 {
-    font-size: 13px;
-    color: #f3d79e;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #2b1a0e;
   }
   .clash-box p {
     font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--ivory);
+    line-height: 1.52;
+    color: var(--ink);
   }
   .clash-vs {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
-    font-weight: 800;
-    color: #16120e;
-    background: linear-gradient(135deg, #e0b975, #b8873d);
-    width: 36px;
-    height: 36px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #fff4d8;
+    background: radial-gradient(circle at 35% 30%, #c94638, #701c15);
+    border: 2px solid #e6bf6b;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     align-self: center;
-    box-shadow: 0 0 18px rgba(207, 163, 92, 0.35);
+    box-shadow: 0 4px 14px rgba(120, 30, 22, 0.45);
   }
 
-  /* 條列／指標長條圖樣式 */
-  .bars-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
+  .bars-list { display: flex; flex-direction: column; gap: 8px; }
   .bar-row {
     display: grid;
-    grid-template-columns: 130px 1fr 48px;
+    grid-template-columns: 132px 1fr 50px;
     align-items: center;
     gap: 10px;
     font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
   }
   .bar-track {
-    height: 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
+    height: 11px;
+    border-radius: 2px;
+    background: rgba(74, 50, 28, 0.18);
+    border: 1px solid rgba(125, 91, 37, 0.42);
     overflow: hidden;
   }
   .bar-fill {
     height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #b8873d, #e7c27c);
+    background: linear-gradient(90deg, #9d3a2f, #cfa04e);
   }
 
   .bullet-points {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
   .bullet-points li {
     font-size: 13px;
-    line-height: 1.55;
-    color: var(--ivory);
-    padding: 8px 11px;
-    background: rgba(34, 27, 22, 0.78);
-    border-left: 3px solid var(--gold);
-    border-radius: 7px;
+    line-height: 1.52;
+    color: var(--ink);
+    padding: 7px 11px;
+    background: rgba(255, 250, 238, 0.72);
+    border: 1px solid rgba(125, 91, 37, 0.3);
+    border-left: 4px solid #9b382c;
+    border-radius: 3px;
   }
 
-  /* 下方電影字幕區（人名：發言字幕） */
-  .subtitle-bar {
-    background: linear-gradient(180deg, rgba(28, 22, 17, 0.96), rgba(16, 13, 10, 0.98));
-    border: 1.5px solid rgba(207, 163, 92, 0.42);
-    border-radius: 14px;
-    padding: 14px 20px;
-    min-height: 98px;
+  /* 下方：經典 JRPG 浮動名牌對話框（人名：發言字幕） */
+  .jrpg-dialogue-box {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(31, 23, 17, 0.97) 0%, rgba(16, 12, 9, 0.99) 100%);
+    border: 3px solid var(--gold);
+    outline: 1px solid rgba(125, 91, 37, 0.7);
+    border-radius: 5px;
+    padding: 20px 24px 12px;
+    min-height: 108px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 8px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.72),
+      inset 0 0 24px rgba(204, 160, 82, 0.12);
+    cursor: pointer;
+    user-select: none;
   }
-  .subtitle-line {
+
+  /* JRPG 浮動角色名牌（壓在對話框左上邊線） */
+  .jrpg-nameplate {
+    position: absolute;
+    top: -19px;
+    left: 20px;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #4a3421 0%, #24170d 100%);
+    border: 2px solid var(--gold-bright);
+    padding: 4px 16px 4px 12px;
+    border-radius: 3px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+  }
+  .nameplate-gem {
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+    background: var(--speaker-color, var(--gold-bright));
+    box-shadow: 0 0 8px var(--speaker-color, var(--gold-bright));
+  }
+  .nameplate-text {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #fce9b5;
+  }
+
+  .subtitle-text {
     font-size: 18px;
-    line-height: 1.55;
+    line-height: 1.56;
     color: var(--ivory);
     font-weight: 500;
-    letter-spacing: 0.015em;
-  }
-  .subtitle-speaker {
-    display: inline-block;
-    color: #16120e;
-    background: var(--speaker-color, var(--gold));
-    font-weight: 800;
-    font-size: 14.5px;
-    padding: 2px 10px;
-    border-radius: 6px;
-    margin-right: 10px;
-    vertical-align: 1px;
+    letter-spacing: 0.02em;
+    min-height: 54px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
   }
   .subtitle-footer {
     display: flex;
@@ -546,155 +702,187 @@
     font-size: 11.5px;
     color: var(--muted);
   }
+  .dialogue-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
   .scene-dots {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   .scene-dot {
-    width: 20px;
+    width: 18px;
     height: 5px;
-    border-radius: 999px;
+    border-radius: 2px;
     background: rgba(255, 255, 255, 0.16);
     cursor: pointer;
     transition: all 0.2s ease;
   }
   .scene-dot.active {
-    width: 34px;
-    background: var(--gold);
+    width: 32px;
+    background: var(--gold-bright);
+    box-shadow: 0 0 8px rgba(242, 207, 126, 0.65);
+  }
+  .next-cursor {
+    font-size: 14px;
+    color: var(--gold-bright);
+    animation: bounceCursor 0.9s ease-in-out infinite;
+  }
+  @keyframes bounceCursor {
+    0%, 100% { transform: translateY(0); opacity: 0.7; }
+    50% { transform: translateY(4px); opacity: 1; }
   }
 
-  /* 右側「使用者文字」面板（約 30%） */
+  /* 右側 30%：RPG 委託任務與指令選單（使用者文字） */
   .right-panel {
-    background: linear-gradient(180deg, #1b1612 0%, #14100d 100%);
-    padding: 18px 18px 16px;
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(180deg, #1d1610 0%, #120d09 100%);
+    padding: 15px 16px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
     min-height: 0;
   }
-  .panel-section {
-    background: rgba(31, 25, 20, 0.85);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
+  .rpg-box {
+    position: relative;
+    background: linear-gradient(180deg, rgba(35, 26, 19, 0.94), rgba(22, 16, 12, 0.96));
+    border: 2px solid var(--gold-dark);
+    box-shadow: inset 0 0 0 1px rgba(242, 207, 126, 0.16), 0 6px 18px rgba(0, 0, 0, 0.45);
+    border-radius: 5px;
+    padding: 11px 13px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
-  .panel-section-title {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--gold);
+  .rpg-box-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--gold-bright);
+    border-bottom: 1px dashed rgba(204, 160, 82, 0.35);
+    padding-bottom: 5px;
   }
-  .user-prompt-text {
-    font-size: 13.5px;
-    line-height: 1.65;
+  .user-quest-text {
+    font-size: 13px;
+    line-height: 1.62;
     color: var(--ivory);
-    max-height: 150px;
+    max-height: 130px;
     overflow-y: auto;
     white-space: pre-wrap;
   }
 
-  /* 互動條件決策開關 */
+  /* 戰場條件符文開關 */
   .variables-list {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
   }
   .var-chip {
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    padding: 8px 10px;
-    border-radius: 9px;
-    border: 1px solid rgba(207, 163, 92, 0.2);
-    background: rgba(20, 16, 13, 0.65);
+    padding: 7px 9px;
+    border-radius: 4px;
+    border: 1px solid rgba(204, 160, 82, 0.25);
+    background: rgba(15, 11, 8, 0.72);
     cursor: pointer;
-    transition: all 0.18s ease;
-    font-size: 12px;
-    line-height: 1.45;
+    transition: all 0.16s ease;
+    font-size: 11.8px;
+    line-height: 1.44;
     color: var(--muted);
   }
+  .var-chip:hover { border-color: var(--gold); }
   .var-chip.checked {
-    border-color: var(--gold);
-    background: rgba(207, 163, 92, 0.14);
+    border-color: var(--gold-bright);
+    background: linear-gradient(90deg, rgba(204, 160, 82, 0.22), rgba(204, 160, 82, 0.06));
     color: var(--ivory);
   }
-  .var-box {
-    width: 15px;
-    height: 15px;
-    border-radius: 4px;
+  .var-rune {
+    width: 14px;
+    height: 14px;
+    transform: rotate(45deg);
     border: 1.5px solid var(--gold);
     flex-shrink: 0;
-    margin-top: 2px;
+    margin-top: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 10px;
-    color: #15110d;
-    font-weight: 800;
   }
-  .var-chip.checked .var-box {
-    background: var(--gold);
+  .var-chip.checked .var-rune {
+    background: var(--gold-bright);
+    box-shadow: 0 0 8px rgba(242, 207, 126, 0.75);
   }
   .recommendation-box {
-    margin-top: 4px;
-    padding: 9px 11px;
-    border-radius: 8px;
-    background: rgba(207, 163, 92, 0.12);
-    border-left: 3px solid var(--gold);
-    font-size: 12px;
-    line-height: 1.55;
-    color: #f6dfad;
+    margin-top: 3px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    background: rgba(184, 74, 62, 0.14);
+    border: 1px solid rgba(204, 160, 82, 0.35);
+    border-left: 3px solid var(--gold-bright);
+    font-size: 11.8px;
+    line-height: 1.5;
+    color: #fae3b0;
   }
 
-  /* 使用者筆記與點名追問區 */
-  .followup-section {
+  /* 玩家 RPG 指令選單區 */
+  .command-section {
     flex: 1;
     min-height: 0;
   }
+  .cmd-menu {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .cmd-btn {
+    background: rgba(16, 12, 9, 0.78);
+    border: 1px solid rgba(204, 160, 82, 0.35);
+    color: var(--ivory);
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cmd-btn .caret { color: var(--gold-bright); opacity: 0.45; }
+  .cmd-btn:hover {
+    background: linear-gradient(90deg, #4b3520, #2c1e12);
+    border-color: var(--gold-bright);
+    color: #fff2ce;
+  }
+  .cmd-btn:hover .caret { opacity: 1; }
+
   .followup-textarea {
     width: 100%;
     flex: 1;
-    min-height: 70px;
+    min-height: 58px;
     resize: none;
-    background: rgba(14, 11, 9, 0.85);
-    border: 1px solid rgba(207, 163, 92, 0.24);
-    border-radius: 8px;
+    background: rgba(12, 9, 7, 0.88);
+    border: 1px solid rgba(204, 160, 82, 0.28);
+    border-radius: 4px;
     color: var(--ivory);
     font-family: inherit;
-    font-size: 12.5px;
-    line-height: 1.55;
-    padding: 9px 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 8px 9px;
     outline: none;
   }
-  .followup-textarea:focus {
-    border-color: var(--gold);
-  }
-  .followup-actions {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .copy-toast {
-    font-size: 11.5px;
-    color: var(--ok);
-    min-height: 16px;
-  }
+  .followup-textarea:focus { border-color: var(--gold-bright); }
+  .copy-toast { font-size: 11px; color: var(--emerald); min-height: 14px; }
 
   /* 16:9 劇院／影片匯出純淨模式 */
-  body.stage-mode {
-    padding: 0;
-    background: #0d0b09;
-  }
-  body.stage-mode .topbar {
-    display: none;
-  }
+  body.stage-mode { padding: 0; background: #0c0907; }
+  body.stage-mode .topbar { display: none; }
   body.stage-mode .stage-frame {
     max-width: none;
     width: 100vw;
@@ -702,14 +890,9 @@
     border-radius: 0;
     border: none;
   }
-  body.stage-mode .interactive-only {
-    display: none !important;
-  }
-  body.stage-mode .seat-upload-hint {
-    display: none !important;
-  }
+  body.stage-mode .interactive-only,
+  body.stage-mode .seat-upload-hint { display: none !important; }
 
-  /* 響應式窄螢幕保護（一般瀏覽） */
   @media (max-width: 1080px) {
     body:not(.stage-mode) .stage-frame {
       aspect-ratio: auto;
@@ -717,7 +900,7 @@
     }
     body:not(.stage-mode) .left-stage {
       border-right: none;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--gold-dark);
     }
   }
 </style>
@@ -726,87 +909,110 @@
 
 <div class="topbar">
   <div class="topbar-title">
-    <span class="brand-pill">私人董事會圓桌</span>
+    <span class="rpg-crest-pill">⚔ RPG 議會圓桌</span>
     <span class="meeting-topic" id="topbarTopic"></span>
   </div>
   <div class="topbar-actions">
     <button class="btn" id="btnPrev" title="上一幕（←）">◀ 上一幕</button>
     <button class="btn btn-gold" id="btnPlay" title="自動播映（空白鍵）">▶ 自動播映</button>
     <button class="btn" id="btnNext" title="下一幕（→）">下一幕 ▶</button>
-    <button class="btn" id="btnStage" title="切換純淨 16:9 劇院畫面">🎬 16:9 劇院模式</button>
-    <button class="btn" id="btnRecord" title="使用瀏覽器錄製目前分頁為 16:9 影片">⏺ 錄製 16:9 影片</button>
+    <button class="btn" id="btnSfx" title="切換 RPG 合成音效">🔇 音效：關</button>
+    <button class="btn" id="btnStage" title="切換純淨 16:9 劇院畫面">🎬 16:9 劇院</button>
+    <button class="btn" id="btnRecord" title="使用瀏覽器錄製為 16:9 影片">⏺ 錄製影片</button>
   </div>
 </div>
 
 <main class="stage-frame" id="stageFrame">
-  <!-- 左側 70% 主舞台：弧形圓桌手繪顧問 + 桌面發言思路/圖表 + 下方人名發言字幕 -->
+  <div class="embers-layer" id="embersLayer"></div>
+
+  <!-- 左側 70% 主舞台：RPG 半圓木桌＋半身手繪角色＋桌面羊皮紙思路圖＋JRPG 浮動名牌對話框 -->
   <section class="left-stage">
-    <div class="stage-header-badge">
-      <span class="dot"></span>
+    <div class="chapter-banner">
+      <span class="chapter-diamond"></span>
       <span id="stageRoundLabel"></span>
     </div>
+    <div class="clash-banner" id="clashBanner">⚔ 立場交鋒！</div>
 
     <div class="roundtable-area">
       <div class="advisors-arc" id="advisorsArc"></div>
 
       <div class="wooden-table-arc">
-        <div class="tabletop-canvas" id="tabletopCanvas">
-          <div class="canvas-head">
-            <div class="canvas-title" id="canvasTitle">發言思路與圖表</div>
-            <span class="canvas-badge" id="canvasBadge">核心模型</span>
+        <div class="parchment-board" id="tabletopCanvas">
+          <!-- 四角原創黃銅雕花 SVG -->
+          <svg class="ornament-corner tl" viewBox="0 0 24 24"><path d="M2 22V4a2 2 0 0 1 2-2h18M6 18V7h11M3 3l5 5" fill="none" stroke="#8c5d23" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="ornament-corner tr" viewBox="0 0 24 24"><path d="M2 22V4a2 2 0 0 1 2-2h18M6 18V7h11M3 3l5 5" fill="none" stroke="#8c5d23" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="ornament-corner bl" viewBox="0 0 24 24"><path d="M2 22V4a2 2 0 0 1 2-2h18M6 18V7h11M3 3l5 5" fill="none" stroke="#8c5d23" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="ornament-corner br" viewBox="0 0 24 24"><path d="M2 22V4a2 2 0 0 1 2-2h18M6 18V7h11M3 3l5 5" fill="none" stroke="#8c5d23" stroke-width="2" stroke-linecap="round"/></svg>
+
+          <div class="board-head">
+            <div class="board-title" id="canvasTitle">戰術推演與圖表</div>
+            <span class="wax-seal-badge" id="canvasBadge">核心模型</span>
           </div>
-          <div class="canvas-body" id="canvasBody"></div>
+          <div class="board-body" id="canvasBody"></div>
         </div>
       </div>
     </div>
 
-    <div class="subtitle-bar">
-      <div class="subtitle-line" id="subtitleLine"></div>
+    <!-- 經典 JRPG 浮動名牌對話框 -->
+    <div class="jrpg-dialogue-box" id="dialogueBox" title="點擊完成打字或推進下一幕">
+      <div class="jrpg-nameplate" id="dialogueNameplate">
+        <span class="nameplate-gem" id="nameplateGem"></span>
+        <span class="nameplate-text" id="nameplateText">主持人</span>
+      </div>
+      <div class="subtitle-text" id="subtitleText"></div>
       <div class="subtitle-footer">
         <span id="sceneMeta"></span>
-        <div class="scene-dots" id="sceneDots"></div>
+        <div class="dialogue-progress">
+          <div class="scene-dots" id="sceneDots"></div>
+          <span class="next-cursor">▼</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 右側 30%：使用者文字面板 -->
+  <!-- 右側 30%：RPG 委託任務與玩家指令選單（使用者文字） -->
   <aside class="right-panel">
-    <div class="panel-section">
-      <div class="panel-section-title">
-        <span>使用者現狀與提問</span>
-        <span id="meetingDate"></span>
+    <div class="rpg-box">
+      <div class="rpg-box-header">
+        <span>📜 委託任務｜使用者現狀</span>
+        <span id="meetingDate" style="color:var(--muted);font-weight:500;"></span>
       </div>
-      <div class="user-prompt-text" id="userPromptText"></div>
+      <div class="user-quest-text" id="userPromptText"></div>
     </div>
 
-    <div class="panel-section">
-      <div class="panel-section-title">
-        <span>關鍵決定變數（點擊切換現況）</span>
+    <div class="rpg-box">
+      <div class="rpg-box-header">
+        <span>⚔ 戰場條件｜關鍵決定變數</span>
       </div>
       <div class="variables-list" id="variablesList"></div>
       <div class="recommendation-box" id="recommendationBox"></div>
     </div>
 
-    <div class="panel-section followup-section interactive-only">
-      <div class="panel-section-title">
-        <span>使用者筆記與點名追問</span>
+    <div class="rpg-box command-section interactive-only">
+      <div class="rpg-box-header">
+        <span>🎮 玩家指令｜點名追問</span>
+      </div>
+      <div class="cmd-menu">
+        <button class="cmd-btn" data-cmd="challenge"><span class="caret">▶</span>點名質詢</button>
+        <button class="cmd-btn" data-cmd="counter"><span class="caret">▶</span>提出反例</button>
+        <button class="cmd-btn" data-cmd="action"><span class="caret">▶</span>拆解第一步</button>
       </div>
       <textarea
         class="followup-textarea"
         id="followupInput"
-        placeholder="點選左側顧問頭像可自動帶入點名指令，或直接記下你的想法與反問..."
+        placeholder="點選左側顧問頭像或上方指令按鈕，即可組出下一回合圓桌追問..."
       ></textarea>
-      <div class="followup-actions">
-        <button class="btn btn-gold" id="btnCopyFollowup">📋 複製追問指令回對話</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <button class="btn btn-gold" id="btnCopyFollowup">📋 複製指令回對話</button>
+        <span class="copy-toast" id="copyToast"></span>
       </div>
-      <div class="copy-toast" id="copyToast"></div>
     </div>
 
-    <div class="panel-section" id="stageSummaryCard" style="display:none;">
-      <div class="panel-section-title">
-        <span>本場共識與核心分歧</span>
+    <div class="rpg-box" id="stageSummaryCard" style="display:none;flex:1;">
+      <div class="rpg-box-header">
+        <span>🏛 議會總結｜共識與分歧</span>
       </div>
-      <div id="stageSummaryBody" style="font-size:12.5px; line-height:1.58; color:var(--ivory);"></div>
+      <div id="stageSummaryBody" style="font-size:12.5px;line-height:1.6;color:var(--ivory);"></div>
     </div>
   </aside>
 </main>
@@ -823,73 +1029,125 @@
 
   let currentSceneIdx = 0;
   let playTimer = null;
+  let typingTimer = null;
+  let isTyping = false;
+  let currentFullSubtitle = "";
+  let sfxEnabled = false;
+  let audioCtx = null;
   let activeUploadAdvisorId = null;
   const checkedVars = new Set();
 
-  // 預設勾選前 1 個關鍵變數以展示對應建議
   if (Array.isArray(data.key_variables) && data.key_variables.length > 0) {
     checkedVars.add(0);
   }
 
+  // 生成燭火飄動微粒
+  const embersEl = document.getElementById("embersLayer");
+  for (let i = 0; i < 16; i++) {
+    const e = document.createElement("div");
+    e.className = "ember";
+    e.style.left = `${(i * 6.3 + 4) % 96}%`;
+    e.style.top = `${35 + (i * 17) % 58}%`;
+    e.style.setProperty("--dur", `${7 + (i % 5) * 1.8}s`);
+    e.style.setProperty("--delay", `${(i % 7) * 0.9}s`);
+    embersEl.appendChild(e);
+  }
+
+  // 零依賴 Web Audio RPG 合成音效
+  function playSfx(kind) {
+    if (!sfxEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      if (kind === "blip") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520 + Math.random() * 90, now);
+        gain.gain.setValueAtTime(0.025, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        osc.start(now);
+        osc.stop(now + 0.045);
+      } else if (kind === "clash") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(196, now);
+        osc.frequency.exponentialRampToValueAtTime(98, now + 0.25);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+    } catch (_) {}
+  }
+
   const advisorMap = {};
   (data.advisors || []).forEach((a) => { advisorMap[a.id] = a; });
-
-  // 構建統一場景時間軸
+  const advisors = (data.advisors || []).slice(0, 3);
   const scenes = Array.isArray(data.scenes) && data.scenes.length > 0 ? data.scenes : [];
 
-  document.getElementById("topbarTopic").textContent = data.topic || "私人董事會圓桌討論";
+  document.getElementById("topbarTopic").textContent = data.topic || "私人董事會 RPG 圓桌";
   document.getElementById("userPromptText").textContent = data.user_context || "";
   document.getElementById("meetingDate").textContent = data.date || "";
 
-  // 建立半圓弧顧問席位
-  const arcEl = document.getElementById("advisorsArc");
-  const advisors = (data.advisors || []).slice(0, 3);
+  function parseDirectnessLevel(adv) {
+    const raw = String(adv.role_tag || adv.directness || "");
+    const m = raw.match(/([1-5])\s*\/\s*5/);
+    return m ? parseInt(m[1], 10) : 3;
+  }
 
-  function renderSeats(activeSpeakerId, allActive) {
+  const arcEl = document.getElementById("advisorsArc");
+  function renderSeats(activeSpeakerId, allActive, isClash) {
     arcEl.innerHTML = "";
     advisors.forEach((adv, idx) => {
       const seat = document.createElement("div");
       const isCenter = advisors.length === 3 && idx === 1;
       seat.className = "advisor-seat " + (isCenter ? "pos-center" : "pos-side");
-      if (allActive) {
-        seat.classList.add("all-active");
-      } else if (adv.id === activeSpeakerId) {
-        seat.classList.add("speaking");
-      }
-      seat.style.setProperty("--accent", adv.color || "#cfa35c");
+      if (allActive) seat.classList.add("all-active");
+      if (adv.id === activeSpeakerId) seat.classList.add("speaking");
+      seat.style.setProperty("--accent", adv.color || "#cca052");
 
+      const lv = parseDirectnessLevel(adv);
+      const gaugePct = Math.min(100, Math.max(30, lv * 20));
       const portraitHtml = adv.portrait_data_uri
         ? `<img src="${adv.portrait_data_uri}" alt="${escapeHtml(adv.name)}" />`
         : (adv.portrait_svg || "");
 
+      const calloutLabel = isClash ? "⚔ 交鋒！" : "✦ 發言中";
       seat.innerHTML = `
-        <div class="seat-spotlight"></div>
-        <div class="portrait-wrap" data-advisor="${escapeHtml(adv.id)}">
-          ${portraitHtml}
-          <div class="seat-upload-hint">點擊可替換<br/>手繪半身圖</div>
+        <div class="seat-aura"></div>
+        <div class="speak-callout">${calloutLabel}</div>
+        <div class="portrait-frame">
+          <div class="portrait-inner" data-advisor="${escapeHtml(adv.id)}">
+            ${portraitHtml}
+            <div class="seat-upload-hint">雙擊可替換<br/>手繪半身圖</div>
+          </div>
         </div>
-        <div class="nameplate">
-          <span class="nameplate-name">${escapeHtml(adv.name)}</span>
-          <span class="nameplate-tag">${escapeHtml(adv.role_tag || adv.directness || "")}</span>
+        <div class="rpg-namecard">
+          <div class="rpg-namecard-top">
+            <span class="rpg-name">${escapeHtml(adv.name)}</span>
+            <span class="rpg-lv">直率 LV.${lv}</span>
+          </div>
+          <div class="rpg-stat-bar"><div class="rpg-stat-fill" style="width:${gaugePct}%"></div></div>
         </div>
       `;
 
-      // 點擊頭像：Shift+點 或雙擊換圖；一般點擊自動填入點名追問
-      const portraitWrap = seat.querySelector(".portrait-wrap");
-      portraitWrap.addEventListener("click", (e) => {
+      const inner = seat.querySelector(".portrait-inner");
+      inner.addEventListener("click", () => {
         if (document.body.classList.contains("stage-mode")) return;
-        if (e.shiftKey) {
-          activeUploadAdvisorId = adv.id;
-          document.getElementById("portraitFileInput").click();
-          return;
-        }
-        const input = document.getElementById("followupInput");
-        const curScene = scenes[currentSceneIdx];
-        const hint = curScene && curScene.title ? `針對「${curScene.title}」` : "";
-        input.value = `@${adv.name} ${hint}，如果我的現狀多了這個限制條件，你的判斷會怎麼調整？`;
-        input.focus();
+        playSfx("select");
+        fillFollowup(adv.name, "challenge");
       });
-      portraitWrap.addEventListener("dblclick", () => {
+      inner.addEventListener("dblclick", () => {
         if (document.body.classList.contains("stage-mode")) return;
         activeUploadAdvisorId = adv.id;
         document.getElementById("portraitFileInput").click();
@@ -899,7 +1157,29 @@
     });
   }
 
-  // 本機替換手繪半身圖檔
+  function fillFollowup(targetName, cmdType) {
+    const input = document.getElementById("followupInput");
+    const curScene = scenes[currentSceneIdx];
+    const topicHint = curScene && curScene.title ? `針對「${curScene.title}」` : "";
+    const templates = {
+      challenge: `@${targetName} ${topicHint}，如果這個前提不成立、或資源只有預期的一半，你的主張會不會失效？`,
+      counter: `@${targetName} 我提出一個反例：如果照你說的做，團隊最可能在哪個環節反彈？你會怎麼拆解？`,
+      action: `@${targetName} 撇開原則不談，明天早上進辦公室的第一步具體動作，你會先做哪一件事？`,
+    };
+    input.value = templates[cmdType] || templates.challenge;
+    input.focus();
+  }
+
+  document.querySelectorAll(".cmd-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      playSfx("select");
+      const curScene = scenes[currentSceneIdx];
+      const adv = (curScene && advisorMap[curScene.speaker_id]) || advisors[0];
+      const name = adv ? adv.name : "全體顧問";
+      fillFollowup(name, btn.getAttribute("data-cmd"));
+    });
+  });
+
   document.getElementById("portraitFileInput").addEventListener("change", (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file || !activeUploadAdvisorId) return;
@@ -908,32 +1188,32 @@
       const adv = advisorMap[activeUploadAdvisorId];
       if (adv) {
         adv.portrait_data_uri = reader.result;
-        renderScene(currentSceneIdx);
+        renderScene(currentSceneIdx, true);
       }
     };
     reader.readAsDataURL(file);
     e.target.value = "";
   });
 
-  // 渲染右側關鍵決定變數
   function renderVariables() {
     const listEl = document.getElementById("variablesList");
     const recEl = document.getElementById("recommendationBox");
     const vars = data.key_variables || [];
     listEl.innerHTML = "";
 
-    const matchedAdvisors = [];
+    const matched = [];
     vars.forEach((v, idx) => {
       const checked = checkedVars.has(idx);
-      if (checked) matchedAdvisors.push(v);
+      if (checked) matched.push(v);
 
       const chip = document.createElement("div");
       chip.className = "var-chip" + (checked ? " checked" : "");
       chip.innerHTML = `
-        <div class="var-box">${checked ? "✓" : ""}</div>
-        <div><strong>${escapeHtml(v.condition)}</strong><br/>→ 建議偏重：${escapeHtml(v.favor)}</div>
+        <div class="var-rune"></div>
+        <div><strong>${escapeHtml(v.condition)}</strong><br/>→ 偏重陣營：${escapeHtml(v.favor)}</div>
       `;
       chip.addEventListener("click", () => {
+        playSfx("select");
         if (checkedVars.has(idx)) checkedVars.delete(idx);
         else checkedVars.add(idx);
         renderVariables();
@@ -941,17 +1221,16 @@
       listEl.appendChild(chip);
     });
 
-    if (matchedAdvisors.length === 0) {
-      recEl.textContent = "請勾選上方最貼近你現況的條件，系統將即時聚焦建議採納的顧問策略。";
+    if (matched.length === 0) {
+      recEl.textContent = "請點選上方符合現況的戰場條件，系統將即時高亮推薦的軍師策略。";
     } else {
-      const lines = matchedAdvisors.map((m) => `• ${m.favor}：${m.action || m.reason || ""}`);
-      recEl.innerHTML = `<strong>依你目前條件的決策建議：</strong><br/>${lines.map(escapeHtml).join("<br/>")}`;
+      const lines = matched.map((m) => `▶ ${m.favor}：${m.action || m.reason || ""}`);
+      recEl.innerHTML = `<strong>🧭 推薦採納戰術：</strong><br/>${lines.map(escapeHtml).join("<br/>")}`;
     }
   }
 
-  // 渲染桌面中央「發言思路或圖表」
   function renderTabletopVisual(scene) {
-    document.getElementById("canvasTitle").textContent = scene.visual_title || scene.title || "發言思路";
+    document.getElementById("canvasTitle").textContent = scene.visual_title || scene.title || "戰術推演圖";
     document.getElementById("canvasBadge").textContent = scene.badge || scene.phase || "圓桌推演";
     const body = document.getElementById("canvasBody");
     const visual = scene.visual || {};
@@ -960,10 +1239,10 @@
     if (kind === "flow" && Array.isArray(visual.steps)) {
       const parts = [];
       visual.steps.forEach((st, i) => {
-        if (i > 0) parts.push(`<div class="flow-arrow">→</div>`);
+        if (i > 0) parts.push(`<div class="flow-arrow">➜</div>`);
         parts.push(`
           <div class="flow-node">
-            <div class="flow-step-num">STEP ${i + 1}</div>
+            <div class="flow-step-num">STAGE 0${i + 1}</div>
             <div class="flow-node-title">${escapeHtml(st.label || "")}</div>
             <div class="flow-node-desc">${escapeHtml(st.detail || "")}</div>
           </div>
@@ -976,13 +1255,13 @@
     if (kind === "clash" && visual.left && visual.right) {
       body.innerHTML = `
         <div class="clash-grid">
-          <div class="clash-box" style="border-left-color:${escapeHtml(visual.left.color || "#cfa35c")}">
-            <h4>${escapeHtml(visual.left.speaker || "")}</h4>
+          <div class="clash-box" style="border-left-color:${escapeHtml(visual.left.color || "#8c5d23")}">
+            <h4>✦ ${escapeHtml(visual.left.speaker || "")}</h4>
             <p>${escapeHtml(visual.left.claim || "")}</p>
           </div>
-          <div class="clash-vs">VS</div>
-          <div class="clash-box" style="border-left-color:${escapeHtml(visual.right.color || "#78a6a0")}">
-            <h4>${escapeHtml(visual.right.speaker || "")}</h4>
+          <div class="clash-vs">⚔</div>
+          <div class="clash-box" style="border-left-color:${escapeHtml(visual.right.color || "#7ca8a0")}">
+            <h4>✦ ${escapeHtml(visual.right.speaker || "")}</h4>
             <p>${escapeHtml(visual.right.claim || "")}</p>
           </div>
         </div>
@@ -995,51 +1274,99 @@
         <div class="bar-row">
           <span>${escapeHtml(it.label || "")}</span>
           <div class="bar-track"><div class="bar-fill" style="width:${Math.max(5, Math.min(100, Number(it.score) || 50))}%"></div></div>
-          <span style="text-align:right;color:var(--gold);font-weight:700;">${escapeHtml(String(it.display || it.score || ""))}</span>
+          <span style="text-align:right;color:#8c2e24;">${escapeHtml(String(it.display || it.score || ""))}</span>
         </div>
       `).join("")}</div>`;
       return;
     }
 
-    // 預設：結構化思路條列
     const items = Array.isArray(visual.points) ? visual.points : [];
     body.innerHTML = `<ul class="bullet-points">${items.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`;
   }
 
-  // 渲染指定場景
-  function renderScene(idx) {
+  function stopTyping() {
+    if (typingTimer) {
+      clearInterval(typingTimer);
+      typingTimer = null;
+    }
+    isTyping = false;
+  }
+
+  function renderSubtitle(text, instant) {
+    stopTyping();
+    currentFullSubtitle = text || "";
+    const subEl = document.getElementById("subtitleText");
+    if (instant || document.body.classList.contains("stage-mode")) {
+      subEl.textContent = currentFullSubtitle;
+      return;
+    }
+    isTyping = true;
+    subEl.textContent = "";
+    let pos = 0;
+    typingTimer = setInterval(() => {
+      pos += 2;
+      subEl.textContent = currentFullSubtitle.slice(0, pos);
+      if (pos % 6 === 0) playSfx("blip");
+      if (pos >= currentFullSubtitle.length) {
+        subEl.textContent = currentFullSubtitle;
+        stopTyping();
+      }
+    }, 26);
+  }
+
+  function renderScene(idx, instantText = false) {
     if (scenes.length === 0) return;
     currentSceneIdx = Math.max(0, Math.min(scenes.length - 1, idx));
     const scene = scenes[currentSceneIdx];
     const adv = advisorMap[scene.speaker_id];
-    const speakerName = scene.speaker_name || (adv ? adv.name : "主持人");
-    const speakerColor = (adv && adv.color) || "#cfa35c";
+    const speakerName = scene.speaker_name || (adv ? adv.name : "議會主持人");
+    const speakerColor = (adv && adv.color) || "#f2cf7e";
+    const isClash = (scene.visual && scene.visual.type === "clash") || String(scene.phase || "").includes("交鋒");
 
     document.getElementById("stageRoundLabel").textContent =
-      `第 ${scene.round || 1} 回合 · ${scene.phase || "圓桌討論"}（${currentSceneIdx + 1} / ${scenes.length}）`;
+      `CHAPTER ${scene.round || 1} · ${scene.phase || "圓桌議事"}（${currentSceneIdx + 1} / ${scenes.length}）`;
+    document.getElementById("clashBanner").classList.toggle("visible", isClash);
+    if (isClash && !instantText) playSfx("clash");
 
-    renderSeats(scene.speaker_id, Boolean(scene.all_active));
+    renderSeats(scene.speaker_id, Boolean(scene.all_active), isClash);
     renderTabletopVisual(scene);
 
-    const subEl = document.getElementById("subtitleLine");
-    subEl.innerHTML = `<span class="subtitle-speaker" style="--speaker-color:${escapeHtml(speakerColor)}">${escapeHtml(speakerName)}</span>${escapeHtml(scene.subtitle || "")}`;
+    document.getElementById("nameplateGem").style.setProperty("--speaker-color", speakerColor);
+    document.getElementById("nameplateText").textContent =
+      adv && adv.role_tag ? `${speakerName}｜${adv.role_tag}` : speakerName;
+
+    renderSubtitle(scene.subtitle || "", instantText);
 
     document.getElementById("sceneMeta").textContent =
-      scene.footnote || "提示：點選顧問頭像帶入追問；雙擊頭像可更換本機手繪半身圖";
+      scene.footnote || "點擊對話框推進下一幕 · 點顧問頭像帶入追問 · 雙擊頭像換手繪圖";
 
-    // 進度點
     const dotsEl = document.getElementById("sceneDots");
     dotsEl.innerHTML = "";
     scenes.forEach((_, i) => {
       const d = document.createElement("div");
       d.className = "scene-dot" + (i === currentSceneIdx ? " active" : "");
-      d.addEventListener("click", () => {
+      d.addEventListener("click", (ev) => {
+        ev.stopPropagation();
         stopAutoPlay();
         renderScene(i);
       });
       dotsEl.appendChild(d);
     });
   }
+
+  // 點擊 JRPG 對話框：正在打字則秒完，打完則推進下一幕
+  document.getElementById("dialogueBox").addEventListener("click", () => {
+    if (document.body.classList.contains("stage-mode")) return;
+    if (isTyping) {
+      renderSubtitle(currentFullSubtitle, true);
+      return;
+    }
+    stopAutoPlay();
+    if (currentSceneIdx < scenes.length - 1) {
+      playSfx("select");
+      renderScene(currentSceneIdx + 1);
+    }
+  });
 
   function stopAutoPlay() {
     if (playTimer) {
@@ -1077,23 +1404,24 @@
     const sumCard = document.getElementById("stageSummaryCard");
     if (enabled && data.summary) {
       sumCard.style.display = "flex";
-      const consensus = (data.summary.consensus || []).map((c) => `• ${escapeHtml(c)}`).join("<br/>");
-      const conflict = (data.summary.conflicts || []).map((c) => `• ${escapeHtml(c)}`).join("<br/>");
+      const consensus = (data.summary.consensus || []).map((c) => `✦ ${escapeHtml(c)}`).join("<br/>");
+      const conflict = (data.summary.conflicts || []).map((c) => `⚔ ${escapeHtml(c)}`).join("<br/>");
       document.getElementById("stageSummaryBody").innerHTML =
-        `<div style="margin-bottom:6px;"><strong style="color:var(--ok);">共識底線</strong><br/>${consensus || "—"}</div>` +
-        `<div><strong style="color:var(--danger);">核心分歧</strong><br/>${conflict || "—"}</div>`;
+        `<div style="margin-bottom:8px;"><strong style="color:var(--emerald);">共識底線</strong><br/>${consensus || "—"}</div>` +
+        `<div><strong style="color:#eb897d;">核心分歧</strong><br/>${conflict || "—"}</div>`;
     } else {
       sumCard.style.display = "none";
     }
   }
 
-  // 按鈕事件
   document.getElementById("btnPrev").addEventListener("click", () => {
     stopAutoPlay();
+    playSfx("select");
     renderScene(currentSceneIdx - 1);
   });
   document.getElementById("btnNext").addEventListener("click", () => {
     stopAutoPlay();
+    playSfx("select");
     renderScene(currentSceneIdx + 1);
   });
   document.getElementById("btnPlay").addEventListener("click", () => {
@@ -1103,11 +1431,18 @@
       startAutoPlay();
     }
   });
+  document.getElementById("btnSfx").addEventListener("click", () => {
+    sfxEnabled = !sfxEnabled;
+    const btn = document.getElementById("btnSfx");
+    btn.textContent = sfxEnabled ? "🔊 音效：開" : "🔇 音效：關";
+    btn.classList.toggle("btn-active", sfxEnabled);
+    if (sfxEnabled) playSfx("select");
+  });
   document.getElementById("btnStage").addEventListener("click", () => {
     setStageMode(!document.body.classList.contains("stage-mode"));
+    renderScene(currentSceneIdx, true);
   });
 
-  // 瀏覽器原生錄製 16:9 影片（免安裝外掛）
   document.getElementById("btnRecord").addEventListener("click", async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
       alert("目前瀏覽器不支援原生螢幕錄製，請改用指令 python scripts/export_council_video.py 匯出 16:9 MP4 影片。");
@@ -1126,22 +1461,21 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `council-roundtable-16x9.webm`;
+        a.download = "rpg-council-roundtable-16x9.webm";
         a.click();
         URL.revokeObjectURL(url);
         setStageMode(false);
       };
       setStageMode(true);
-      renderScene(0);
+      renderScene(0, true);
       recorder.start();
       startAutoPlay();
-      // 播完所有幕數後自動停止錄製
       const totalMs = scenes.reduce((acc, s) => acc + Math.max(2500, ((s.duration_sec || 6) * 1000)), 0) + 1200;
       setTimeout(() => {
         if (recorder.state === "recording") recorder.stop();
         stream.getTracks().forEach((t) => t.stop());
       }, totalMs);
-    } catch (err) {
+    } catch (_) {
       setStageMode(false);
     }
   });
@@ -1150,19 +1484,19 @@
     const val = document.getElementById("followupInput").value.trim();
     const toast = document.getElementById("copyToast");
     if (!val) {
-      toast.textContent = "請先點選顧問頭像或輸入追問內容。";
+      toast.textContent = "請先選指令或輸入內容。";
       return;
     }
     try {
       await navigator.clipboard.writeText(val);
-      toast.textContent = "✅ 已複製！直接貼回對話即可開啟下一回合圓桌。";
-      setTimeout(() => { toast.textContent = ""; }, 3200);
+      playSfx("select");
+      toast.textContent = "✅ 已複製追問指令！";
+      setTimeout(() => { toast.textContent = ""; }, 3000);
     } catch (_) {
-      toast.textContent = "請手動全選上方文字框內容複製。";
+      toast.textContent = "請手動全選複製。";
     }
   });
 
-  // 鍵盤快捷鍵（ESC 離開劇院模式，左右鍵切換場景，空白鍵播放／暫停）
   document.addEventListener("keydown", (e) => {
     if (document.activeElement && document.activeElement.tagName === "TEXTAREA") return;
     if (e.key === "ArrowRight") { stopAutoPlay(); renderScene(currentSceneIdx + 1); }
@@ -1185,19 +1519,17 @@
       .replace(/'/g, "&#39;");
   }
 
-  // 初始化
   renderVariables();
   setStageMode(urlStage);
-  renderScene(urlScene !== null && !Number.isNaN(urlScene) ? urlScene : 0);
+  renderScene(urlScene !== null && !Number.isNaN(urlScene) ? urlScene : 0, urlStage);
 
-  // 供 Playwright 影片匯出腳本精準控場
   window.__COUNCIL_API__ = {
     getSceneCount: () => scenes.length,
     getSceneDuration: (i) => (scenes[i] && scenes[i].duration_sec) || 6,
     goToScene: (i) => {
       stopAutoPlay();
       setStageMode(true);
-      renderScene(i);
+      renderScene(i, true);
     },
   };
 })();

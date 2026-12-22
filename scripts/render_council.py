@@ -93,46 +93,51 @@ def build_handdrawn_halfbody_svg(advisor: dict, idx: int) -> str:
             '</g>'
         )
 
-    # 服飾半身肩線變化
+    # 服飾半身肩線變化（古典戰略 RPG 議會服飾＋金線鑲邊）
     if attire == "turtleneck":
         torso_svg = (
-            f'<path d="M28 168 C31 128, 49 114, 71 108 L74 96 L96 96 L99 108 '
-            f'C121 114, 139 128, 142 168 Z" fill="#231c17" stroke="{accent}" stroke-width="1.8"/>'
-            '<path d="M72 99 C80 105, 90 105, 98 99" fill="none" stroke="#e8dfd1" stroke-width="1.3" opacity="0.7"/>'
-            '<path d="M48 134 C66 138, 104 138, 122 134" fill="none" stroke="#e8dfd1" stroke-width="1" opacity="0.25"/>'
+            f'<path d="M22 170 C27 125, 48 111, 71 106 L74 95 L96 95 L99 106 '
+            f'C122 111, 143 125, 148 170 Z" fill="#241a14" stroke="{accent}" stroke-width="2"/>'
+            f'<path d="M28 170 C36 135, 56 122, 85 122 C114 122, 134 135, 142 170" fill="none" stroke="{accent}" stroke-width="1.3" opacity="0.65"/>'
+            '<path d="M72 98 C80 105, 90 105, 98 98" fill="none" stroke="#f0e2c8" stroke-width="1.4" opacity="0.78"/>'
+            f'<circle cx="85" cy="116" r="4" fill="{accent}" stroke="#fff1cc" stroke-width="1"/>'
         )
     elif attire == "blazer":
         torso_svg = (
-            f'<path d="M24 168 C29 126, 48 112, 72 106 L85 130 L98 106 '
-            f'C122 112, 141 126, 146 168 Z" fill="#251d17" stroke="{accent}" stroke-width="1.8"/>'
-            '<path d="M72 106 L85 134 L98 106" fill="#3a2f26" stroke="#efe4d2" stroke-width="1.3"/>'
-            f'<path d="M62 112 L76 142 M108 112 L94 142" stroke="{accent}" stroke-width="1.2" opacity="0.7"/>'
+            f'<path d="M20 170 C26 124, 47 110, 72 105 L85 132 L98 105 '
+            f'C123 110, 144 124, 150 170 Z" fill="#271c15" stroke="{accent}" stroke-width="2"/>'
+            '<path d="M72 105 L85 135 L98 105" fill="#3e2f23" stroke="#f2e4ca" stroke-width="1.4"/>'
+            f'<path d="M58 112 L75 144 M112 112 L95 144" stroke="{accent}" stroke-width="1.5" opacity="0.82"/>'
+            f'<path d="M36 126 L56 120 M134 126 L114 120" stroke="{accent}" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>'
         )
     else:
         torso_svg = (
-            f'<path d="M24 168 C28 125, 48 112, 72 106 L85 134 L98 106 '
-            f'C122 112, 142 125, 146 168 Z" fill="#201a15" stroke="{accent}" stroke-width="1.8"/>'
-            '<polygon points="75,107 85,134 95,107" fill="#dfd2be" opacity="0.88"/>'
-            f'<polygon points="82,115 88,115 86,142 84,142" fill="{accent}" opacity="0.9"/>'
-            '<path d="M64 110 L78 140 M106 110 L92 140" stroke="#efe4d2" stroke-width="1.2" opacity="0.65"/>'
+            f'<path d="M20 170 C25 123, 47 110, 72 105 L85 135 L98 105 '
+            f'C123 110, 145 123, 150 170 Z" fill="#211812" stroke="{accent}" stroke-width="2"/>'
+            '<polygon points="74,106 85,135 96,106" fill="#ebe0ca" opacity="0.9"/>'
+            f'<polygon points="82,114 88,114 86,143 84,143" fill="{accent}" opacity="0.95"/>'
+            '<path d="M62 110 L77 142 M108 110 L93 142" stroke="#f2e4ca" stroke-width="1.3" opacity="0.72"/>'
+            f'<path d="M34 128 C44 122, 54 120, 62 122 M136 128 C126 122, 116 120, 108 122" fill="none" stroke="{accent}" stroke-width="1.6" opacity="0.7"/>'
         )
 
     return (
         f'<svg viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg" aria-label="{html.escape(advisor.get("name", "顧問"))}">'
         '<defs>'
-        f'<radialGradient id="wash_{uid}" cx="50%" cy="38%" r="58%">'
-        f'<stop offset="0%" stop-color="{accent}" stop-opacity="0.28"/>'
-        '<stop offset="70%" stop-color="#221b15" stop-opacity="0.12"/>'
-        '<stop offset="100%" stop-color="#14100d" stop-opacity="0"/>'
+        f'<radialGradient id="wash_{uid}" cx="50%" cy="36%" r="60%">'
+        f'<stop offset="0%" stop-color="{accent}" stop-opacity="0.34"/>'
+        '<stop offset="68%" stop-color="#241b14" stop-opacity="0.16"/>'
+        '<stop offset="100%" stop-color="#120d09" stop-opacity="0"/>'
         '</radialGradient>'
         f'<filter id="ink_{uid}" x="-5%" y="-5%" width="110%" height="110%">'
-        '<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" result="noise"/>'
-        '<feDisplacementMap in="SourceGraphic" in2="noise" scale="1.35" xChannelSelector="R" yChannelSelector="G"/>'
+        '<feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="2" result="noise"/>'
+        '<feDisplacementMap in="SourceGraphic" in2="noise" scale="1.3" xChannelSelector="R" yChannelSelector="G"/>'
         '</filter>'
         '</defs>'
         f'<rect width="170" height="170" fill="url(#wash_{uid})"/>'
-        # 手繪紙紋與暖金背光筆觸
-        f'<circle cx="85" cy="70" r="56" fill="none" stroke="{accent}" stroke-width="1" stroke-dasharray="5 4" opacity="0.32"/>'
+        # RPG 角色背後古典羅盤／紋章光環
+        f'<circle cx="85" cy="68" r="58" fill="none" stroke="{accent}" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.38"/>'
+        f'<circle cx="85" cy="68" r="46" fill="none" stroke="#f5dfa4" stroke-width="0.7" opacity="0.22"/>'
+        f'<path d="M85 6 L88 15 L85 18 L82 15 Z" fill="{accent}" opacity="0.55"/>'
         f'<g filter="url(#ink_{uid})">'
         # 半身肩部與服裝
         f'{torso_svg}'

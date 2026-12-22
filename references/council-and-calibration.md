@@ -36,20 +36,20 @@
 
 ### Step 3：暖暗書房風 HTML 互動會議室與手繪半身形象（使用者確認後執行）
 
-#### 畫面版面配置（16:9 黃金比例）
+#### 畫面版面配置（古典戰略 RPG 議會廳 · 16:9 黃金比例）
 - **左主舞台（70%）**：
-  - 上方：半圓弧深胡桃木圓桌，坐著 2–3 位**手繪半身顧問**（發言席亮起暖金聚光燈微前推，其餘席位微暗）。
-  - 中央桌面：**發言思路或圖表區**（支援 `flow` 思路流程、`clash` 雙欄正面交鋒、`bars` 權重對照長條圖、`bullets` 重點條列）。
-  - 下方：**人名：發言字幕**電影級字幕條與幕數進度點。
-- **右側面板（30%）**：**使用者文字區**（常駐使用者原問題現狀、可勾選切換的「關鍵決定變數」決策建議器、以及筆記與點名追問區；16:9 劇院／影片模式自動收斂為乾淨提問現狀與共識分歧摘要）。
+  - 上方：半圓弧雕花胡桃木圓桌，坐著 2–3 位**RPG 雕花紋章框手繪半身顧問**（含直率 `LV.1–5` 氣勢條、發言聚光燈與 `✦ 發言中 / ⚔ 交鋒！` 徽章）。
+  - 中央桌面：**羊皮紙戰術捲軸（發言思路或圖表區）**，附四角黃銅雕花與火漆印章（支援 `flow` 思路流程、`clash` 雙欄正面交鋒、`bars` 權重長條圖、`bullets` 重點條列）。
+  - 下方：**經典 JRPG 浮動名牌對話框（人名：發言字幕）**，支援打字機逐字浮現、跳動金色 `▼` 推進游標、點擊對話框推進下一幕，與可切換 Web Audio 合成 RPG 音效。
+- **右側面板（30%）**：**RPG 委託任務與玩家指令面板（使用者文字區）**——包含「📜 委託任務（使用者現狀）」「⚔ 戰場條件（可切換關鍵決定變數與軍師陣營建議）」「🎮 玩家指令選單（`▶ 點名質詢`／`▶ 提出反例`／`▶ 拆解第一步`）」；進入 16:9 劇院／影片模式自動收斂為乾淨提問現狀與議會總結。
 
 #### 手繪半身形象雙層策略
-1. **優先層｜客製手繪半身圖檔（`<顧問Skill目錄>/references/assets/portrait.png`）**：
+1. **優先層｜客製戰略 RPG 手繪半身圖檔（`<顧問Skill目錄>/references/assets/portrait.png`）**：
    - 若環境支援影像生成工具（如 Antigravity 影像生成），且使用者同意生成客製立繪，使用以下統一風格 Prompt 確保同桌 2–3 位畫風一致：
      ```text
-     Hand-drawn editorial portrait illustration, waist-up half-body seated posture facing slightly forward,
-     fine charcoal ink linework with subtle warm watercolor wash, antique brass warm side lighting on dark charcoal mahogany study background (#16120F),
-     dignified intellectual expression, clean silhouette, no text, no watermark. Subject: [角色氣質／服飾／標誌特徵描述].
+     Classic tactical JRPG hand-drawn painted character bust portrait, waist-up half-body seated posture facing slightly forward,
+     Octopath Traveler / Fire Emblem editorial watercolor and fine ink linework, warm candlelight brass rim lighting on deep dark mahogany chamber background (#15100C),
+     dignified intellectual expression, refined collar and attire details, clean silhouette, no text, no watermark. Subject: [角色氣質／服飾／標誌特徵描述].
      ```
    - 若對在世真人遇平台肖像生成限制，改以「風格化手繪輪廓插畫」或直接交由下方備援層處理。
    - `scripts/render_council.py` 會自動將 `portrait_path` 轉為 Base64 內嵌於 HTML，離線分享絕不破圖；使用者亦可在網頁中**雙擊任一顧問頭像**即時更換本機手繪圖檔。
