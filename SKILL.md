@@ -1,20 +1,17 @@
 ---
 name: consultant-clone
 description: >-
-  顧問分身（Consultant Clone v2.0）：將真實人物或專業領域方法論蒸餾為可執行的雙層思維顧問 Skill，
-  完整相容 Codex、Claude Code 與 Antigravity。支援四大模式：
-  (1) 明確人名／主題 → 跨區多源研究（台灣繁中、香港、英語系、中國大陸與 YouTube 訪談／演講／授課）
-      → 三重驗證心智模型 → 雙層輸出（熱區 SKILL.md ＋ 冷區 dossier.md）→ Holdout 盲測與對抗壓力驗證；
-  (2) 模糊需求／決策困境 → 掃描既有分身並推薦單一或互補雙視角候選；
-  (3) 多顧問圓桌辯論（Council Mode）→ 調度 2–3 位既有顧問針對同案結構化交鋒；
-  (4) 增量更新與實戰漂移校準（Calibration）。
-  當使用者提到「造 skill」「蒸餾 XX」「顧問分身」「做個 XX 視角」「XX 的思維方式」
-  「更新 XX 的 skill」「校準 XX 分身」「找幾位顧問開圓桌」或提出「我想提升決策品質」
-  「有沒有一種思維方式能幫我…」「我需要一個思維顧問」時啟用。
+  顧問分身（Consultant Clone v2.1）：將真實人物或專業領域方法論蒸餾為可執行的雙層思維顧問 Skill，
+  完整相容 Codex、Claude Code 與 Antigravity。內建智慧雙路線開場：(1) 指定對象路線（明確人名／主題
+  → 跨區與 YouTube 深度研究 → 雙層輸出熱區 SKILL.md＋冷區 dossier.md → Holdout 盲測）；
+  (2) 現實情境找人路線（描述卡關現狀 → 盤點既有分身 → 四光譜選角卡與開口第一問預告 → 單選或組團蒸餾）；
+  亦支援多顧問圓桌辯論（Council Mode）、增量更新與實戰漂移校準（Calibration）。
+  當使用者提到「造 skill」「蒸餾 XX」「顧問分身」「啟動顧問分身」「做個 XX 視角」「XX 的思維方式」
+  「更新 XX 的 skill」「校準 XX 分身」「找幾位顧問開圓桌」或描述現實困境、不知道該找誰協助決策時啟用。
   注意：若使用者是要單純向已存在的某單一 `*-perspective` 顧問提問，請直接啟用該顧問 Skill，而非本技能。
 ---
 
-# 顧問分身 · Skill 分身術（v2.0）
+# 顧問分身 · Skill 分身術（v2.1）
 
 > 「你卡住的地方，是你還沒被複製的地方；而你已經完成的部分，其實早就足夠被看見。」
 
@@ -35,11 +32,12 @@ description: >-
 ## 工作流總覽與漸進式載入地圖
 
 ```text
-Phase 0 (四大入口分流)
-  ├── 明確人名／主題 ──► Phase 0A (需求澄清)
-  ├── 模糊需求／困境 ──► Phase 0B (盤點既有 + 診斷推薦) ──► scripts/list_clones.py + references/diagnosis-and-scenarios.md
-  ├── 多顧問圓桌辯論 ──► Council Mode ───────────────────► references/council-and-calibration.md
-  └── 更新／漂移校準 ──► 增量更新 / 實戰校準 ────────────► references/council-and-calibration.md
+Phase 0 (智慧雙路線開場與入口分流)
+  ├── 泛泛啟動（未指明人物亦未述困境）──► 呈現極簡「路線 A 指定對象 ／ 路線 B 情境找人」選單
+  ├── 路線 A：明確人名／主題 ──────────► 智慧靜默略過選單 → Phase 0A (需求澄清)
+  ├── 路線 B：現實困境／不知找誰 ──────► Phase 0B (現狀對焦 + 四光譜選角卡) ──► scripts/list_clones.py + references/diagnosis-and-scenarios.md
+  ├── 多顧問圓桌辯論 ──────────────────► Council Mode ────────────────────────► references/council-and-calibration.md
+  └── 更新／漂移校準 ──────────────────► 增量更新 / 實戰校準 ─────────────────► references/council-and-calibration.md
         ▼
 Phase 0.5 (環境檢測與安裝確認 + 建立雙層目錄 + 可研究性快篩) ──► scripts/check_env.py
         ▼
@@ -93,16 +91,19 @@ Phase 5 (8維度雙視角精煉，標準後置工序) ────────�
 
 ---
 
-## Phase 0：四大入口分流
+## Phase 0：智慧雙路線開場與入口分流
 
-| 使用者輸入類型 | 路徑 | 範例 |
+依使用者第一句話自動判斷狀態，兼顧**新手友善引導**與**老手零阻力**：
+
+| 使用者輸入狀態 | 動作與路徑 | 範例 |
 |---|---|---|
-| 明確的人名／主題 | 直接路徑 → Phase 0A | 「蒸餾芒格」「做一個費曼 skill」「蒸餾產品克制」 |
-| 模糊的需求／困惑 | 診斷路徑 → Phase 0B | 「我想提升決策品質」「簡報總是講不清楚」 |
-| 多位顧問圓桌辯論 | 圓桌路徑 → 讀取 [council-and-calibration.md](./references/council-and-calibration.md) | 「讓芒格、貝佐斯、張忠謀針對這案子開圓桌」 |
-| 更新動態／漂移校準 | 維運路徑 → 讀取 [council-and-calibration.md](./references/council-and-calibration.md) | 「更新芒格的 skill」「校準 XX 分身：最近太客氣了」 |
+| **泛泛啟動**（沒說人物，也沒說現狀） | **主動呈現雙路線開場選單**（詳見 `diagnosis-and-scenarios.md`）：讓使用者選「路線 A：指定人物／領域」或「路線 B：說出目前遇到的現實狀況，先幫你推薦專家」 | 「顧問分身」「啟動顧問分身」「幫我做個顧問」 |
+| **路線 A：明確人名／主題** | **智慧靜默略過選單**，直接進入 Phase 0A | 「蒸餾芒格」「做一個費曼 skill」「蒸餾產品克制」 |
+| **路線 B：描述現實困境／不知找誰** | **直接承接進入 Phase 0B**（現狀對焦 → 四光譜選角推薦） | 「我剛接主管怕改制讓團隊跑光」「我想談漲價怕客戶翻臉」 |
+| **多顧問圓桌辯論** | 讀取 [council-and-calibration.md](./references/council-and-calibration.md) | 「讓芒格、貝佐斯、張忠謀針對這案子開圓桌」 |
+| **更新動態／漂移校準** | 讀取 [council-and-calibration.md](./references/council-and-calibration.md) | 「更新芒格的 skill」「校準 XX 分身：最近太客氣了」 |
 
-### Phase 0A：需求澄清（直接路徑）
+### Phase 0A：需求澄清（路線 A · 指定對象）
 
 收到明確對象後，單輪精簡確認（若使用者只說「就做 XX」未附其他條件，直接採預設值推進）：
 1. **對象與類型**：人物 Skill（`*-perspective`）還是主題 Skill（`*-framework`）？
@@ -111,12 +112,12 @@ Phase 5 (8維度雙視角精煉，標準後置工序) ────────�
 4. **本地一手語料**：詢問手邊是否有書籍、訪談逐字稿、字幕、文章或筆記可直接提供；若有，標記為**本地語料模式**（權重最高）。
 5. **新建或更新**：可執行 `python scripts/list_clones.py` 快速確認是否已有同名分身。
 
-### Phase 0B：需求診斷（模糊路徑）
+### Phase 0B：現實情境找人與選角（路線 B）
 
-**先讀取 [diagnosis-and-scenarios.md](./references/diagnosis-and-scenarios.md)**，並執行 `python scripts/list_clones.py` 盤點三大平台既有分身：
-1. 最多 1–2 輪聚焦追問定位需求面向（切忌變成問卷）。
-2. 優先匹配既有 Skill，再搭配新蒸餾候選，推薦 **2–3 個有差異性方案**（必要時可推薦「進攻型＋防守型」雙視角互補組合開圓桌），每案必含核心鏡片、適配理由與明確盲區。
-3. 選既有 → 直接啟用（或直接進圓桌模式）；選新建 → 轉 Phase 0A。
+使用者帶著現實難題、或從雙路線選單選擇「路線 B」時，**先讀取 [diagnosis-and-scenarios.md](./references/diagnosis-and-scenarios.md)** 並執行 `python scripts/list_clones.py` 盤點三大平台既有分身：
+1. **現狀快速對焦**：若現狀已具體，直接選角；若仍粗略，最多追問 **1 輪**（最擔心的最壞結果 ＋ 偏好犀利／溫和或在地語境）。
+2. **四光譜選角卡（推薦 3–4 個候選）**：刻意拉開光譜（實戰權威型、跨界逆向型、華語／在地語境型、領域方法論框架型），避免每次都只推老五樣；每張卡片必含**核心鏡片、貼合理由、「開口第一個會問你的尖銳問題」、盲區、可蒸餾度預檢**，既有分身優先標註可即插即用。
+3. **彈性點將**：選 1 位 → 啟用或轉 Phase 0A 蒸餾；選 2–3 位組團 → 蒸餾／載入後開圓桌辯論；不滿意 → 依偏好立刻換一批或自行指定人物。
 
 ---
 
