@@ -177,33 +177,30 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(45, 72, 100, 0.28);
   }
 
-  /* 左側 70% 遊戲主舞台 */
+  /* 左側 70% 遊戲主舞台：上（狀態列＋思路圖表）→ 中下（2–3位等高完整立繪）→ 下（RO對話視窗） */
   .left-stage {
     position: relative;
     z-index: 3;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: 8px;
     padding: 10px 14px 12px 14px;
     min-height: 0;
   }
 
-  /* 左上 RO 輕盈狀態列（白金米底＋藍金進度條） */
+  /* 左上 RO 輕盈狀態列＋系統工具列 */
   .top-hud-strip {
-    position: absolute;
-    top: 10px;
-    left: 14px;
-    right: 14px;
+    position: relative;
     z-index: 12;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 8px;
-    pointer-events: none;
+    flex-shrink: 0;
   }
   .party-status-hud {
-    pointer-events: auto;
-    padding: 6px 12px 7px;
+    padding: 5px 11px 6px;
     min-width: 268px;
     background: rgba(253, 249, 240, 0.92);
     border: 1px solid #b59969;
@@ -228,8 +225,8 @@
     font-weight: 800;
   }
   .hud-exp-bar {
-    margin-top: 5px;
-    height: 6px;
+    margin-top: 4px;
+    height: 5px;
     background: #dfd3bc;
     border: 1px solid #967c52;
     border-radius: 2px;
@@ -242,7 +239,6 @@
   }
 
   .sys-toolbar {
-    pointer-events: auto;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -250,80 +246,98 @@
     justify-content: flex-end;
   }
 
-  /* 立場交鋒橫幅（暖紅鑲金，輕巧醒目不死黑） */
+  /* 立場交鋒徽章（停靠在上方圖表標題列右側） */
   .clash-stamp {
-    position: absolute;
-    top: 64px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 11;
     display: none;
-    padding: 3px 16px;
-    font-size: 12.5px;
+    padding: 2px 10px;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     color: #fff8eb;
     background: linear-gradient(180deg, #c95244 0%, #993429 100%);
-    border: 2px solid #f5d88e;
-    box-shadow: 0 0 0 1px #5e2018, 0 6px 18px rgba(153, 52, 41, 0.42);
+    border: 1px solid #f5d88e;
     border-radius: 3px;
   }
-  .clash-stamp.visible { display: block; }
+  .clash-stamp.visible { display: inline-flex; align-items: center; }
 
-  /* 核心角色層：2–3 位等高無框手繪半身 NPC 立繪（頭頂齊平、腰部齊桌緣） */
+  /* 人物上方空間：思考與圖示（羊皮紙戰術捲軸） */
+  .upper-visual-zone {
+    position: relative;
+    z-index: 9;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+  }
+  .tabletop-scroll {
+    width: 100%;
+    min-height: 142px;
+    max-height: 182px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* 中下角色舞台：無遮擋完整呈現 2–3 位等高無框手繪半身 NPC 立繪 */
+  .characters-zone {
+    position: relative;
+    z-index: 6;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
   .npc-stage {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 44px;
-    bottom: 138px;
-    z-index: 4;
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: 18px;
-    pointer-events: none;
+    gap: 22px;
+    padding: 4px 10px 0;
   }
   .npc-stage[data-count="2"] {
-    gap: 88px;
+    gap: 96px;
   }
 
   .npc-slot {
     position: relative;
     width: 30%;
-    max-width: 295px;
-    height: 92%;
+    max-width: 280px;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    pointer-events: auto;
     cursor: pointer;
     transform-origin: bottom center;
     transform: translateY(0);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
-    filter: brightness(0.78) saturate(0.86) drop-shadow(0 8px 14px rgba(24, 16, 8, 0.42));
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease, opacity 0.28s ease;
+    filter: brightness(0.78) saturate(0.86) drop-shadow(0 8px 14px rgba(24, 16, 8, 0.38));
     opacity: 0.94;
     z-index: 5;
   }
   .npc-stage[data-count="2"] .npc-slot {
     width: 34%;
-    max-width: 310px;
+    max-width: 295px;
   }
   .npc-slot.all-active {
-    filter: brightness(0.96) saturate(0.98) drop-shadow(0 10px 16px rgba(24, 16, 8, 0.48));
+    filter: brightness(0.96) saturate(0.98) drop-shadow(0 10px 16px rgba(24, 16, 8, 0.44));
   }
   .npc-slot.speaking {
     z-index: 7;
     opacity: 1;
-    transform: translateY(0) scale(1.035);
-    filter: brightness(1.06) saturate(1.06) drop-shadow(0 0 16px rgba(255, 224, 148, 0.58)) drop-shadow(0 12px 18px rgba(24, 16, 8, 0.52));
+    transform: translateY(0) scale(1.03);
+    filter: brightness(1.06) saturate(1.06) drop-shadow(0 0 16px rgba(255, 224, 148, 0.56)) drop-shadow(0 12px 18px rgba(24, 16, 8, 0.48));
   }
 
   .npc-sprite-wrap {
     position: relative;
     width: 100%;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -340,102 +354,25 @@
     user-select: none;
   }
 
-  /* RO 經典白底可愛情緒泡泡 */
-  .ro-emote {
-    position: absolute;
-    top: 10px;
-    right: 16%;
-    z-index: 9;
-    background: #fffdf7;
-    color: #362514;
-    border: 2px solid #59442a;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
-    padding: 2px 8px;
-    font-size: 12px;
-    font-weight: 900;
-    border-radius: 10px 10px 10px 0;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: all 0.25s ease;
-  }
-  .npc-slot.speaking .ro-emote {
-    opacity: 1;
-    transform: translateY(0);
-    animation: emoteBob 1.3s ease-in-out infinite;
-  }
-  @keyframes emoteBob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-  }
-
-  .npc-hover-tip {
-    position: absolute;
-    bottom: 52%;
-    background: rgba(252, 247, 237, 0.94);
-    border: 1.5px solid #8a6d42;
-    color: #3a2714;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 3px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.18s ease;
-    white-space: nowrap;
-  }
-  .npc-slot:hover .npc-hover-tip { opacity: 1; }
-
-  /* 前景弧形蜂蜜橡木圓桌（纖細暖金邊線，柔和融入實景） */
-  .foreground-table-rim {
+  /* 人物底緣細緻名牌（緊貼腰線下方、不遮住手與服飾） */
+  .table-plaque {
+    width: 180px;
+    margin-top: -6px;
     position: relative;
     z-index: 8;
-    margin: 0 -4px 10px;
-    padding: 16px 22px 12px;
-    background:
-      radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 240, 206, 0.34), transparent 66%),
-      linear-gradient(180deg, #b88b5a 0%, #966c42 45%, #7c5633 100%);
-    border-top: 2px solid #e6c68e;
-    border-left: 1px solid rgba(230, 198, 142, 0.45);
-    border-right: 1px solid rgba(230, 198, 142, 0.45);
-    border-bottom: 1px solid rgba(105, 72, 40, 0.55);
-    border-radius: 48% 48% 8px 8px / 34px 34px 8px 8px;
-    box-shadow:
-      0 -8px 22px rgba(32, 20, 10, 0.32),
-      inset 0 2px 0 rgba(255, 248, 226, 0.55);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* 桌緣細緻象牙名牌列（自動對齊 2 位或 3 位等高席位） */
-  .table-nameplates {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    gap: 28px;
-    margin-top: -26px;
-    z-index: 10;
-  }
-  .table-nameplates[data-count="2"] {
-    gap: 120px;
-  }
-  .table-plaque {
-    width: 184px;
     background: linear-gradient(180deg, #fffdf8 0%, #efe2c8 100%);
     border: 1px solid #b59969;
-    box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(34, 24, 14, 0.22);
+    box-shadow: inset 0 1px 0 #ffffff, 0 3px 10px rgba(34, 24, 14, 0.22);
     border-radius: 5px;
-    padding: 4px 10px 5px;
-    cursor: pointer;
-    opacity: 0.86;
+    padding: 3px 9px 4px;
+    opacity: 0.88;
     transition: all 0.2s ease;
   }
-  .table-plaque.speaking {
+  .npc-slot.speaking .table-plaque {
     opacity: 1;
     border-color: #4a6b8a;
     background: linear-gradient(180deg, #ffffff 0%, #f8ebd0 100%);
-    box-shadow: inset 0 0 0 1px rgba(74, 107, 138, 0.28), 0 0 14px rgba(255, 232, 168, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(74, 107, 138, 0.28), 0 0 12px rgba(255, 232, 168, 0.65);
   }
   .plaque-row {
     display: flex;
@@ -463,16 +400,50 @@
     background: linear-gradient(90deg, #5c8db8, var(--accent, #c99742));
   }
 
-  /* 桌面中央：清透羊皮紙戰術捲軸（發言思路或圖表） */
-  .tabletop-scroll {
-    width: 100%;
-    max-width: 760px;
-    min-height: 146px;
-    max-height: 186px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+  /* RO 經典白底情緒泡泡 */
+  .ro-emote {
+    position: absolute;
+    top: 4px;
+    right: 12%;
+    z-index: 9;
+    background: #fffdf7;
+    color: #362514;
+    border: 1.5px solid #59442a;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24);
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 900;
+    border-radius: 10px 10px 10px 0;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.25s ease;
   }
+  .npc-slot.speaking .ro-emote {
+    opacity: 1;
+    transform: translateY(0);
+    animation: emoteBob 1.3s ease-in-out infinite;
+  }
+  @keyframes emoteBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .npc-hover-tip {
+    position: absolute;
+    bottom: 46%;
+    background: rgba(252, 247, 237, 0.94);
+    border: 1px solid #b59969;
+    color: #3a2714;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+    white-space: nowrap;
+  }
+  .npc-slot:hover .npc-hover-tip { opacity: 1; }
   .scroll-body {
     flex: 1;
     padding: 10px 14px;
@@ -788,7 +759,7 @@
   <div class="scene-vignette"></div>
   <div class="embers-layer" id="embersLayer"></div>
 
-  <!-- 左側 70%：陽光公會大廳實景＋無框手繪半身 NPC 立繪＋蜂蜜橡木圓桌與羊皮紙圖表＋下方 RO 對話視窗 -->
+  <!-- 左側 70%：上（狀態列＋思路圖表）→ 中下（2–3 位等高完整無遮擋手繪立繪）→ 下（RO 對話視窗） -->
   <section class="left-stage">
     <div class="top-hud-strip">
       <div class="party-status-hud">
@@ -809,26 +780,27 @@
       </div>
     </div>
 
-    <div class="clash-stamp" id="clashBanner">⚔ 立場交鋒 · COUNTER ⚔</div>
-
-    <div class="npc-stage" id="advisorsArc"></div>
-
-    <div class="foreground-table-rim">
-      <div class="table-nameplates" id="tableNameplates"></div>
-
+    <!-- 人物上方空間：思考思路與圖表視窗 -->
+    <div class="upper-visual-zone">
       <div class="mmorpg-win tabletop-scroll">
         <div class="win-titlebar">
           <div class="win-title-left">
             <span class="gem-dot"></span>
             <span id="canvasTitle">戰術羊皮卷</span>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="clash-stamp" id="clashBanner">⚔ 立場交鋒</span>
             <span id="canvasBadge" style="font-size:10.5px;color:#46688a;font-weight:800;">前提審計</span>
             <div class="win-ctrl-dots"><span class="win-ctrl-sq"></span></div>
           </div>
         </div>
         <div class="scroll-body" id="canvasBody"></div>
       </div>
+    </div>
+
+    <!-- 中下空間：完整無遮擋 2–3 位等高無框手繪半身立繪 -->
+    <div class="characters-zone">
+      <div class="npc-stage" id="advisorsArc"></div>
     </div>
 
     <!-- 下方 RO 經典清透米白 NPC 對話視窗（含上一幕／幕數點／下一幕前後瀏覽） -->
@@ -986,14 +958,10 @@
   }
 
   const arcEl = document.getElementById("advisorsArc");
-  const plaquesEl = document.getElementById("tableNameplates");
 
   function renderNPCs(activeSpeakerId, allActive, isClash) {
     arcEl.innerHTML = "";
-    plaquesEl.innerHTML = "";
-    const countStr = String(advisors.length);
-    arcEl.setAttribute("data-count", countStr);
-    plaquesEl.setAttribute("data-count", countStr);
+    arcEl.setAttribute("data-count", String(advisors.length));
 
     advisors.forEach((adv) => {
       const isSpeaking = adv.id === activeSpeakerId;
@@ -1002,6 +970,7 @@
 
       const slot = document.createElement("div");
       slot.className = "npc-slot";
+      slot.style.setProperty("--accent", adv.color || "#c99742");
       if (allActive) slot.classList.add("all-active");
       if (isSpeaking) slot.classList.add("speaking");
 
@@ -1013,7 +982,14 @@
       slot.innerHTML = `
         <div class="ro-emote">${emoteText}</div>
         <div class="npc-sprite-wrap">${portraitHtml}</div>
-        <div class="npc-hover-tip">點擊質詢 · 雙擊更換手繪立繪</div>
+        <div class="table-plaque">
+          <div class="plaque-row">
+            <span>★ ${escapeHtml(adv.name)}</span>
+            <span class="plaque-lv">LV.${lv}</span>
+          </div>
+          <div class="plaque-hp"><div class="plaque-hp-fill" style="width:${hpPct}%"></div></div>
+        </div>
+        <div class="npc-hover-tip">點擊單人追問 · 雙擊更換手繪立繪</div>
       `;
 
       slot.addEventListener("click", () => {
@@ -1027,23 +1003,6 @@
         document.getElementById("portraitFileInput").click();
       });
       arcEl.appendChild(slot);
-
-      const plaque = document.createElement("div");
-      plaque.className = "table-plaque" + (isSpeaking ? " speaking" : "");
-      plaque.style.setProperty("--accent", adv.color || "#c99742");
-      plaque.innerHTML = `
-        <div class="plaque-row">
-          <span>★ ${escapeHtml(adv.name)}</span>
-          <span class="plaque-lv">LV.${lv}</span>
-        </div>
-        <div class="plaque-hp"><div class="plaque-hp-fill" style="width:${hpPct}%"></div></div>
-      `;
-      plaque.addEventListener("click", () => {
-        if (document.body.classList.contains("stage-mode")) return;
-        playSfx("select");
-        fillFollowup(adv.name, "single");
-      });
-      plaquesEl.appendChild(plaque);
     });
   }
 

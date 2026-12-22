@@ -34,10 +34,21 @@ PRESET_ALIASES = {
     "negotiator": "m03_negotiator",
     "scientist": "m04_scientist",
     "founder": "m05_founder",
+    "philosopher": "m06_philosopher",
+    "artisan": "m07_artisan",
     "investor": "m08_investor",
+    "creator": "m09_creator",
+    "judge": "m10_judge",
+    "commander": "f01_commander",
+    "matriarch": "f02_matriarch",
     "diplomat": "f03_diplomat",
+    "f_scientist": "f04_scientist",
+    "f_founder": "f05_founder",
+    "f_strategist": "f06_strategist",
     "designer": "f07_designer",
     "mentor": "f08_mentor",
+    "f_creator": "f09_creator",
+    "analyst": "f10_analyst",
 }
 
 
