@@ -223,6 +223,29 @@ def resolve_background_css(data: dict, base_dir: Path, assets_dir: Path) -> str:
     return "radial-gradient(ellipse 70% 50% at 36% 18%, #2e2116 0%, #120d09 100%)"
 
 
+def resolve_ui_assets(assets_dir: Path) -> dict[str, str]:
+    ui_dir = assets_dir / "ui"
+    mapping = {
+        "__UI_SCROLL_FRAME__": ("scroll_frame.webp", True),
+        "__UI_DIALOG_FRAME__": ("dialog_frame.webp", True),
+        "__UI_NAMEPLATE_RIBBON__": ("nameplate_ribbon.webp", True),
+        "__UI_ICON_SHIELD__": ("icon_shield.webp", False),
+        "__UI_ICON_SCROLL__": ("icon_scroll.webp", False),
+        "__UI_ICON_SWORDS__": ("icon_swords.webp", False),
+        "__UI_ICON_QUILL__": ("icon_quill.webp", False),
+        "__UI_ICON_SCALES__": ("icon_scales.webp", False),
+        "__UI_ICON_CRYSTAL__": ("icon_crystal.webp", False),
+    }
+    out: dict[str, str] = {}
+    for token, (fname, as_css_url) in mapping.items():
+        uri = encode_image_file(ui_dir / fname)
+        if uri:
+            out[token] = f'url("{uri}")' if as_css_url else uri
+        else:
+            out[token] = "none" if as_css_url else ""
+    return out
+
+
 def render_html(data: dict, template_path: Path, output_path: Path, base_dir: Path | None = None) -> None:
     assets_dir = template_path.parent
     template = template_path.read_text(encoding="utf-8-sig")
@@ -236,6 +259,9 @@ def render_html(data: dict, template_path: Path, output_path: Path, base_dir: Pa
         .replace("__BG_CSS_VALUE__", bg_css)
         .replace("__COUNCIL_DATA_JSON__", safe_json)
     )
+    for token, val in resolve_ui_assets(assets_dir).items():
+        rendered = rendered.replace(token, val)
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(rendered, encoding="utf-8")
 

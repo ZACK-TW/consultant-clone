@@ -24,7 +24,9 @@ def configure_stdio() -> None:
 
 def default_skill_roots(cwd: Path) -> list[tuple[str, Path]]:
     home = Path.home()
+    repo_presets = Path(__file__).resolve().parent.parent / "presets-clones"
     return [
+        ("內建預設顧問分身", repo_presets),
         ("專案（Antigravity / Codex）", cwd / ".agents" / "skills"),
         ("專案（Claude Code）", cwd / ".claude" / "skills"),
         ("專案（本機 skills）", cwd / "skills"),
