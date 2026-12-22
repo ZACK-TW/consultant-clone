@@ -1,22 +1,24 @@
 <div align="center">
 
-# 顧問分身 · Skill 分身術 (`consultant-clone`)
+# 顧問分身 · Skill 分身術 (`consultant-clone` v2.0)
 
-**將全球頂尖人物的思維框架或專業領域的方法論，蒸餾為可執行的專屬 AI 顧問 Skill。**
+**將全球頂尖人物的思維框架或專業領域的方法論，蒸餾為可執行的雙層 AI 顧問 Skill，並支援多顧問圓桌辯論與實戰漂移校準。**
 
-完整相容 **Codex**、**Claude Code** 與 **Antigravity**。輸入人名、領域主題，或只是一個模糊的決策困境，即可完成跨語系深度研究、三重驗證心智模型提煉、表達 DNA 萃取、Agentic Protocol 查證流程建構與自動化品質檢核。
+完整相容 **Codex**、**Claude Code** 與 **Antigravity**。
 
 </div>
 
 ---
 
-## 核心特色
+## v2.0 核心特色
 
 - **三大 AI 平台原生通用**：採用標準 `SKILL.md` Frontmatter 與中立能力指令，無綁定特定平台私有外掛，直接支援 **Codex**、**Claude Code** 與 **Antigravity**。
-- **跨區域＋影音一手語料**：研究來源全面涵蓋**台灣繁體中文媒體與講座、香港深度媒體、英語系與國際權威來源、中國大陸深度媒體**，並將 **YouTube 深度訪談、公開演講與完整授課** 納入核心一手語料採集。
-- **雙入口與本地語料優先**：支援明確對象直接蒸餾、模糊困境診斷推薦，以及使用者提供的書籍／逐字稿／字幕優先解析。
-- **先檢測、經同意再安裝**：內建 `scripts/check_env.py` 前置環境檢測；若缺少選用工具（如 `yt-dlp`），會先告知安裝效益與不安裝的替代方案，經使用者同意後才由官方可信渠道安裝。
-- **可執行認知系統**：內建人物模板（`*-perspective`）與主題框架模板（`*-framework`），強制配置專屬「回答工作流（Agentic Protocol）」，遇事實問題先查證再表態。
+- **雙層輸出架構（熱區＋冷區）**：生成的顧問 Skill 將核心規則、Agentic Protocol 與心智模型卡濃縮於熱區 `SKILL.md`（≤200 行），將完整時間線、多場景引文證據與來源附錄置於冷區 `references/dossier.md` 按需載入，長對話不失憶、省下 40–50% 脈絡空間。
+- **反討好校準與前提審計（Premise Audit）**：為每個分身標定 1–5 級直率／挑剔強度，並在 Agentic Protocol 加入 Step 1.5 前提檢查——遇錯誤假設先拆前提再給解方，杜絕萬用客服腔。
+- **Holdout A/B 盲測 ＋ 對抗壓力測試**：Phase 1 刻意留出 2 個真實案例不寫進 `SKILL.md`，Phase 4 進行「裸模型 vs 新 Skill」增益盲測與反模式誘惑測試，確保分身真材實料。
+- **跨區域＋YouTube 時間碼溯源**：全面涵蓋**台灣繁體中文、香港、英語系與國際權威、中國大陸深度媒體**，並把 **YouTube 深度訪談、公開演講與完整授課** 納入一手語料；支援 `--keep-timestamps` 保留 `[MM:SS]` 影片分秒定位，且由 `quality_check.py` 自動核驗跨檔案溯源防止幻覺引用。
+- **多顧問圓桌辯論 ＋ 實戰漂移校準**：內建 `Council Mode` 一句話召喚 2–3 位顧問結構化交鋒，並支援「校準模式」微調跑偏語氣與權重（附 `CHANGELOG.md` 紀錄）。
+- **先檢測、經同意再安裝**：內建 `scripts/check_env.py` 唯讀檢測環境；若缺漏選用工具，必先說明安裝效益與替代方案，經使用者明確同意才由官方可信渠道安裝。
 
 ---
 
@@ -24,23 +26,25 @@
 
 ```text
 consultant-clone/
-├── SKILL.md                              # 核心工作流指令（漸進式載入入口）
+├── SKILL.md                              # 核心工作流指令（四大入口與漸進式載入）
 ├── README.md                             # 本說明文件
-├── LICENSE                               # 授權條款
+├── LICENSE                               # MIT 授權條款
 ├── references/                           # 按階段載入的參考文件
-│   ├── diagnosis-and-scenarios.md        # 需求診斷矩陣與 5 種特殊場景處理
-│   ├── research-protocol.md              # 6 面向研究 Prompt、跨區來源與 YouTube 採集規範
-│   ├── extraction-framework.md           # 三重驗證方法論、表達 DNA 量化與自檢清單
-│   ├── skill-template.md                 # 人物分身 Skill 標準模板（含 Agentic Protocol）
-│   ├── topic-skill-template.md           # 主題框架 Skill 標準模板
-│   └── refinement-rubric.md              # Phase 5 雙視角精煉 8 維度評分表
-└── scripts/                              # 跨平台輔助程式腳本（Python 3.10+）
-    ├── check_env.py                      # 前置環境檢測與安裝影響報告
-    ├── download_subtitles.py             # 下載 YouTube／影片字幕（需 yt-dlp）並可自動清洗
+│   ├── diagnosis-and-scenarios.md        # 需求診斷矩陣、互補雙視角推薦與 5 種特殊場景
+│   ├── research-protocol.md              # 6 面向 Prompt、跨區來源、YouTube 採集與 Holdout 預留
+│   ├── extraction-framework.md           # 三重驗證、表達 DNA 與直率強度 1–5 級校準
+│   ├── skill-template.md                 # 人物分身雙層模板（熱區 SKILL.md + 冷區 dossier.md）
+│   ├── topic-skill-template.md           # 主題框架雙層模板（熱區 SKILL.md + 冷區 dossier.md）
+│   ├── refinement-rubric.md              # Phase 5 雙視角精煉 8 維度評分表
+│   └── council-and-calibration.md        # 多顧問圓桌辯論協議、增量更新與實戰漂移校準
+└── scripts/                              # 跨平台輔助程式腳本（Python 3.10+，零第三方依賴）
+    ├── check_env.py                      # 前置環境唯讀檢測與安裝影響報告
+    ├── list_clones.py                    # 跨三大平台掃描既有顧問分身與過期提醒（>180天）
+    ├── download_subtitles.py             # 下載 YouTube／影片字幕（需 yt-dlp）並支援自動清洗與時間碼
     ├── download_subtitles.sh             # Bash 相容包裝腳本
-    ├── srt_to_transcript.py              # SRT/VTT 轉純文字（支援中英智慧拼接與滾動字幕去重）
-    ├── merge_research.py                 # 彙整 01–06 研究報告並輸出 Phase 1.5 Markdown 摘要表
-    └── quality_check.py                  # Phase 4 靜態 9 項品質自檢（支援 person / topic 模式）
+    ├── srt_to_transcript.py              # SRT/VTT 轉純文字（中英智慧拼接、滾動去重、--keep-timestamps）
+    ├── merge_research.py                 # 彙整 01–06 研究報告與 Holdout 檢查點摘要表
+    └── quality_check.py                  # Phase 4 靜態 11 項＋跨檔案溯源檢核（支援雙層／單檔與 topic）
 ```
 
 ---
@@ -82,9 +86,10 @@ git clone https://github.com/ZACK-TW/consultant-clone.git ~/.claude/skills/consu
 
 - **明確人物**：「蒸餾查理·芒格」「幫我做一個費曼視角的 skill」「蒸餾張忠謀的經營思維」
 - **領域主題**：「蒸餾『產品克制』主題框架」「建立『價值投資』多流派顧問 skill」
-- **模糊需求**：「我做商業決策總是猶豫不決，推薦一個適合我的思維顧問」
+- **模糊需求**：「我做商業決策總是猶豫不決，推薦一個或一組互補的思維顧問給我」
+- **圓桌辯論**：「找芒格、貝佐斯和張忠謀針對我這份新產品提案開圓桌辯論」
 - **本地一手語料**：「我手上有幾份演講逐字稿與 SRT 字幕，請優先用這些資料幫我蒸餾」
-- **增量更新**：「更新芒格的 skill」「XX 最近一年有新訪談，幫我增量更新」
+- **增量更新與漂移校準**：「更新芒格的 skill」「校準 XX 分身：最近回答太客氣、不夠切中激勵問題」
 
 ---
 
@@ -92,8 +97,8 @@ git clone https://github.com/ZACK-TW/consultant-clone.git ~/.claude/skills/consu
 
 執行本技能時，AI 會自動先執行 `python scripts/check_env.py` 檢查環境，絕不會私自安裝任何軟體：
 
-| 工具 | 必要程度 | 用途 | 未安裝時的影響與替代方案 | 官方可信來源 |
+| 工具 | 層級 | 用途 | 未安裝時的影響與替代方案 | 官方可信來源 |
 |---|---|---|---|---|
-| **Python 3.10+** | 建議（標準函式庫即可執行） | 執行字幕清洗、研究彙整與 9 項品質自檢腳本 | 不安裝仍可運作，改由 AI 手動彙整與人工自檢 | [python.org](https://www.python.org/downloads/) |
-| **`yt-dlp`** | 可選 | 自動下載 YouTube 訪談／演講／授課字幕 | 不安裝時無法一鍵抓取字幕，改由網頁搜尋逐字稿或手動提供字幕檔 | [github.com/yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) |
-| **`ffmpeg`** | 可選 | 處理本機影音檔與擷取音軌 | 僅影響本機無字幕影音檔的前處理，一般文字／字幕流程不受影響 | [ffmpeg.org](https://ffmpeg.org/) |
+| **Python 3.10+** | 建議（標準函式庫即可執行） | 執行環境檢測、分身盤點、字幕清洗、研究彙整與 11 項品質溯源檢核 | 不安裝仍可運作，改由 AI 手動彙整與人工自檢 | [python.org](https://www.python.org/downloads/) |
+| **`yt-dlp`** | 可選 | 自動下載 YouTube 訪談／演講／授課字幕（可保留時間碼） | 不安裝時無法一鍵抓取字幕，改由網頁搜尋公開逐字稿或手動提供字幕檔 | [github.com/yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) |
+| **`ffmpeg`** | 可選 | 處理本機影音檔與擷取音軌 | 僅影響本機無字幕影音檔的前處理，一般文字與字幕流程不受影響 | [ffmpeg.org](https://ffmpeg.org/) |

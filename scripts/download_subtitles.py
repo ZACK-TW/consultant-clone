@@ -69,9 +69,14 @@ def main() -> None:
     configure_stdio()
 
     parser = argparse.ArgumentParser(description="從影片連結下載字幕（需安裝 yt-dlp）")
-    parser.add_argument("url", help="影片 URL（YouTube、B 站等 yt-dlp 支援平台）")
+    parser.add_argument("url", help="影片 URL（YouTube 等 yt-dlp 支援平台）")
     parser.add_argument("output_dir", nargs="?", default=".", help="輸出目錄（預設為目前目錄）")
     parser.add_argument("--clean", action="store_true", help="下載後自動轉為乾淨純文字逐字稿")
+    parser.add_argument(
+        "--keep-timestamps",
+        action="store_true",
+        help="搭配 --clean 使用，於每段開頭保留影片時間碼（如 [14:32]）",
+    )
     args = parser.parse_args()
 
     if not shutil.which("yt-dlp"):
@@ -106,7 +111,10 @@ def main() -> None:
     for sub_path in downloaded:
         print(f"✅ 下載成功: {sub_path}")
         if args.clean:
-            out_txt, char_count, para_count = convert_file(sub_path)
+            out_txt, char_count, para_count = convert_file(
+                sub_path,
+                keep_timestamps=args.keep_timestamps,
+            )
             print(f"🧹 已清洗為逐字稿: {out_txt}（{char_count} 字，{para_count} 段）")
 
 

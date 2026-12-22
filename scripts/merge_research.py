@@ -109,6 +109,14 @@ def count_local_source_files(skill_dir: Path) -> int:
     return sum(1 for p in sources_dir.rglob("*") if p.is_file() and not p.name.startswith("."))
 
 
+def count_holdout_cases(skill_dir: Path) -> int:
+    holdout_file = skill_dir / "references" / "eval" / "holdout.md"
+    if not holdout_file.exists():
+        return 0
+    text = holdout_file.read_text(encoding="utf-8-sig", errors="replace")
+    return len(re.findall(r"^##\s+(?:題目|案例|Case)\s*\d*", text, re.MULTILINE | re.IGNORECASE))
+
+
 def escape_md(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ").strip()
 
@@ -170,6 +178,7 @@ def main() -> None:
 
     contradictions = extract_contradictions(files)
     local_source_files = count_local_source_files(skill_dir)
+    holdout_cases = count_holdout_cases(skill_dir)
     total_sources = total_urls + total_local_refs
     tagged_all = total_primary + total_secondary
     overall_ratio = (
@@ -187,6 +196,7 @@ def main() -> None:
     print("\n### 總體指標")
     print(f"- **去重來源總數**：{total_sources}（網路 URL：{total_urls}；非 URL 本地引用：{total_local_refs}；`references/sources/` 歸檔數：{local_source_files}）")
     print(f"- **一手來源占比**：{overall_ratio}")
+    print(f"- **Holdout 盲測題庫**：{holdout_cases} 題（`references/eval/holdout.md`）")
     print(f"- **缺失面向**：{', '.join(missing) if missing else '無'}")
     if thin:
         print(f"- **內容單薄面向**：{', '.join(thin)}")
@@ -206,6 +216,8 @@ def main() -> None:
         warnings.append("一手來源占比 ≤50%，建議優先補充本人著作、原始長訪談或 YouTube 演講／授課逐字稿。")
     if missing:
         warnings.append(f"缺少面向：{', '.join(missing)}，請確認是否刻意省略或於誠實邊界註明。")
+    if holdout_cases < 2:
+        warnings.append("尚未於 references/eval/holdout.md 預留至少 2 題真實盲測案例（嚴禁寫入 SKILL.md），建議補齊以執行 Phase 4 A/B 增益測試。")
 
     if warnings:
         for w in warnings:
