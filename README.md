@@ -20,7 +20,7 @@
 - **反討好校準與前提審計（Premise Audit）**：為每個分身標定 1–5 級直率／挑剔強度，並在 Agentic Protocol 加入 Step 1.5 前提檢查——遇錯誤假設先拆前提再給解方，杜絕萬用客服腔。
 - **Holdout A/B 盲測 ＋ 對抗壓力測試**：Phase 1 刻意留出 2 個真實案例不寫進 `SKILL.md`，Phase 4 進行「裸模型 vs 新 Skill」增益盲測與反模式誘惑測試，確保分身真材實料。
 - **跨區域＋YouTube 時間碼溯源**：全面涵蓋**台灣繁體中文、香港、英語系與國際權威、中國大陸深度媒體**，並把 **YouTube 深度訪談、公開演講與完整授課** 納入一手語料；支援 `--keep-timestamps` 保留 `[MM:SS]` 影片分秒定位，且由 `quality_check.py` 自動核驗跨檔案溯源防止幻覺引用。
-- **多顧問圓桌辯論 ＋ 古典戰略 RPG 議會廳 16:9 視覺化會議室與影片匯出**：內建 `Council Mode` 一句話召喚 2–3 位顧問結構化交鋒；經使用者確認需要後，可一鍵渲染**古典戰略 RPG 議會廳 16:9 HTML 互動圓桌**（上方半圓木桌坐著**雕花紋章框手繪半身**顧問＋直率 `LV` 氣勢條、桌面中央為**羊皮紙戰術捲軸**呈現思路與交鋒圖表、下方為**浮動名牌 JRPG 打字機對話框**與可選合成音效、右側為**委託任務與 `▶` 玩家指令選單**），並支援免安裝瀏覽器錄製或 `export_council_video.py` 匯出 `1920×1080` 16:9 MP4 影片。亦支援「校準模式」微調跑偏語氣與權重（附 `CHANGELOG.md` 紀錄）。
+- **多顧問圓桌辯論 ＋ 經典 MMORPG（RO／天堂質感）16:9 議會廳與影片匯出**：內建 `Council Mode` 一句話召喚 2–3 位顧問結構化交鋒；經使用者確認需要後，可一鍵渲染**公會大廳實景 16:9 互動 HTML**（手繪 2.5D 石拱公會大廳底圖、無框大張 RO／天堂風手繪去背半身立繪、前景實木圓桌與羊皮紙戰術圖表、下方經典硬邊斜角 NPC 任務對話框＋打字機與合成音效、右側停靠式委託書＋Buff 技能槽＋`[F1]–[F3]` 熱鍵指令列），並支援免安裝瀏覽器錄製或 `export_council_video.py` 匯出 `1920×1080` 16:9 MP4 影片。亦支援「校準模式」微調跑偏語氣與權重（附 `CHANGELOG.md` 紀錄）。
 - **先檢測、經同意再安裝**：內建 `scripts/check_env.py` 唯讀檢測環境；若缺漏選用工具，必先說明安裝效益與替代方案，經使用者明確同意才由官方可信渠道安裝。
 
 ---
@@ -32,8 +32,13 @@ consultant-clone/
 ├── SKILL.md                              # 核心工作流指令（四大入口與漸進式載入）
 ├── README.md                             # 本說明文件
 ├── LICENSE                               # MIT 授權條款
-├── assets/                               # 視覺化會議室靜態資源
-│   └── council-room-template.html        # 私人董事會暖暗書房風 16:9 互動圓桌模板（零 CDN 依賴）
+├── assets/                               # 經典 MMORPG 圓桌視覺化資源（離線自動內嵌）
+│   ├── council-room-template.html        # RO／天堂質感 16:9 公會議會廳互動模板（零 CDN 依賴）
+│   ├── guild-hall-bg.webp                # 手繪 2.5D 公會大廳實景底圖
+│   └── presets/                          # 內建 3 款 RO／天堂風手繪去背半身立繪
+│       ├── strategist.webp               # 軍師指揮官立繪
+│       ├── patriarch.webp                # 宗師長老立繪
+│       └── negotiator.webp               # 談判使節立繪
 ├── references/                           # 按階段載入的參考文件
 │   ├── diagnosis-and-scenarios.md        # 雙路線開場、四光譜選角卡與 5 種特殊場景
 │   ├── research-protocol.md              # 6 面向 Prompt、跨區來源、YouTube 採集與 Holdout 預留

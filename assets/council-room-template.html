@@ -6,1013 +6,843 @@
 <title>__PAGE_TITLE__</title>
 <style>
   :root {
-    --bg-abyss: #0c0907;
-    --bg-hall: #16110d;
-    --bg-panel: #1c1510;
-    --wood-light: #47301f;
-    --wood-mid: #2d1e13;
-    --wood-dark: #19100a;
-    --gold-bright: #f2cf7e;
-    --gold: #cca052;
-    --gold-dark: #7d5b25;
-    --parchment-top: #f4e8cd;
-    --parchment-bot: #e2cfa9;
-    --ink: #241911;
-    --ink-soft: #574230;
-    --ivory: #f3ead8;
-    --muted: #b8a891;
-    --crimson: #b84a3e;
-    --emerald: #6ca67e;
-    --border-gold: rgba(204, 160, 82, 0.42);
+    /* 經典 RO 仙境傳說：清透米白×暖金×蜂蜜橡木輕盈配色 */
+    --win-bg: rgba(252, 247, 237, 0.93);
+    --win-bg-soft: rgba(255, 251, 243, 0.95);
+    --win-inner: rgba(246, 238, 222, 0.72);
+    --titlebar-top: #e8d8b7;
+    --titlebar-bot: #cdb486;
+    --title-text: #3a2714;
+    --bevel-hi: #fff8e6;
+    --bevel-mid: #bfa16c;
+    --bevel-lo: #7b6038;
+    --accent-blue: #4a6b8a;
+    --accent-blue-soft: rgba(74, 107, 138, 0.14);
+    --gold-hi: #f6d580;
+    --gold: #c99742;
+    --ink: #2b2016;
+    --ink-soft: #5f4c39;
+    --muted: #7a6650;
+    --crimson: #b5453a;
+    --emerald: #3f7d58;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: "Noto Serif TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Georgia, serif;
-    background:
-      radial-gradient(ellipse 65% 48% at 36% 10%, rgba(242, 207, 126, 0.14), transparent 65%),
-      radial-gradient(circle at 85% 88%, rgba(164, 92, 42, 0.16), transparent 55%),
-      var(--bg-abyss);
-    color: var(--ivory);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #1d1813;
+    color: var(--ink);
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 12px;
-    overflow-x: hidden;
-  }
-
-  /* 頂部 RPG 控制列（16:9 影片模式 ?stage=1 自動隱藏） */
-  .topbar {
-    width: 100%;
-    max-width: 1520px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
-    padding: 8px 14px;
-    background: linear-gradient(180deg, rgba(34, 25, 18, 0.96), rgba(20, 15, 11, 0.96));
-    border: 2px solid var(--gold-dark);
-    box-shadow: inset 0 0 0 1px rgba(242, 207, 126, 0.25), 0 8px 24px rgba(0, 0, 0, 0.55);
-    border-radius: 6px;
-  }
-  .topbar-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-  .rpg-crest-pill {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    color: #1a120b;
-    background: linear-gradient(135deg, #f5d88d, #b88435);
-    padding: 4px 11px;
-    border-radius: 3px;
-    border: 1px solid #fae5ad;
-    font-weight: 800;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-  }
-  .meeting-topic {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--gold-bright);
-    white-space: nowrap;
+    padding: 8px;
     overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
-  }
-  .btn {
-    background: linear-gradient(180deg, #2d2219, #1c140e);
-    color: var(--ivory);
-    border: 1.5px solid var(--gold-dark);
-    border-radius: 4px;
-    padding: 5px 11px;
-    font-size: 12px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all 0.16s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    box-shadow: inset 0 1px 0 rgba(255, 232, 186, 0.12);
-  }
-  .btn:hover {
-    border-color: var(--gold-bright);
-    background: linear-gradient(180deg, #3c2d20, #261b12);
-    color: #fff2ce;
-  }
-  .btn-gold {
-    border-color: var(--gold);
-    color: var(--gold-bright);
-    background: linear-gradient(180deg, #42301e, #281b10);
-  }
-  .btn-active {
-    background: linear-gradient(135deg, #efd084, #be8938);
-    color: #18110b;
-    border-color: #fff0c2;
-    font-weight: 800;
   }
 
-  /* 16:9 RPG 議會廳主舞台 */
-  .stage-frame {
-    width: 100%;
-    max-width: 1520px;
-    aspect-ratio: 16 / 9;
-    background:
-      radial-gradient(ellipse 65% 42% at 35% 15%, rgba(242, 198, 114, 0.18), transparent 65%),
-      radial-gradient(circle at 20% 75%, rgba(184, 74, 62, 0.08), transparent 45%),
-      linear-gradient(180deg, #1d1610 0%, #110c08 100%);
-    border: 3px solid var(--gold-dark);
-    box-shadow:
-      0 0 0 1px rgba(242, 207, 126, 0.25),
-      0 26px 70px rgba(0, 0, 0, 0.78),
-      inset 0 0 60px rgba(0, 0, 0, 0.55);
-    border-radius: 10px;
+  /* 16:9 RO 陽光公會實景遊戲畫面 */
+  .game-screen {
+    width: min(100vw - 16px, calc((100vh - 16px) * 16 / 9));
+    height: min(100vh - 16px, calc((100vw - 16px) * 9 / 16));
+    max-width: 1920px;
+    max-height: 1080px;
+    position: relative;
+    overflow: hidden;
+    background-color: #3a2e23;
+    background-image: __BG_CSS_VALUE__;
+    background-size: cover;
+    background-position: center center;
+    border: 1px solid rgba(196, 168, 118, 0.75);
+    border-radius: 6px;
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.48);
     display: grid;
     grid-template-columns: 70% 30%;
-    overflow: hidden;
-    position: relative;
   }
 
-  /* 飄動燭火金光微粒層 */
-  .embers-layer {
+  /* 輕盈柔和的暖陽光暈（取代原本沉重黑暗角） */
+  .scene-vignette {
     position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 1;
+    background:
+      radial-gradient(ellipse 58% 50% at 32% 24%, rgba(255, 241, 206, 0.24), transparent 72%),
+      linear-gradient(90deg, transparent 0%, transparent 66%, rgba(42, 31, 21, 0.22) 72%, rgba(42, 31, 21, 0.34) 100%),
+      linear-gradient(180deg, rgba(35, 26, 17, 0.14) 0%, transparent 22%, transparent 72%, rgba(35, 26, 17, 0.28) 100%);
+  }
+
+  /* 陽光浮塵微粒 */
+  .embers-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
     overflow: hidden;
   }
   .ember {
     position: absolute;
-    width: 4px;
-    height: 4px;
+    width: 3px;
+    height: 3px;
     border-radius: 50%;
-    background: radial-gradient(circle, #ffe8a3, rgba(204, 160, 82, 0));
-    opacity: 0.45;
-    animation: floatEmber var(--dur, 9s) ease-in-out infinite;
+    background: #fff6d1;
+    box-shadow: 0 0 6px 1px rgba(255, 224, 140, 0.7);
+    opacity: 0;
+    animation: emberFloat var(--dur, 9s) linear infinite;
     animation-delay: var(--delay, 0s);
   }
-  @keyframes floatEmber {
-    0% { transform: translateY(20px) translateX(0) scale(0.7); opacity: 0; }
-    25% { opacity: 0.55; }
-    75% { opacity: 0.35; }
-    100% { transform: translateY(-95px) translateX(18px) scale(1.1); opacity: 0; }
+  @keyframes emberFloat {
+    0% { transform: translate(0, 20px) scale(0.75); opacity: 0; }
+    25% { opacity: 0.65; }
+    80% { opacity: 0.35; }
+    100% { transform: translate(14px, -90px) scale(1.0); opacity: 0; }
   }
 
-  /* 左側 70% 主議會圓桌舞台 */
-  .left-stage {
+  /* RO Renewal／古典奇幻細緻雙線遊戲視窗（取代生硬斜角與方塊鉚釘） */
+  .mmorpg-win {
     position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 16px 20px 18px 22px;
-    border-right: 2px solid var(--gold-dark);
-    box-shadow: inset -1px 0 0 rgba(242, 207, 126, 0.16);
-    min-height: 0;
-  }
-
-  /* 左上 RPG 章節回合旗標 */
-  .chapter-banner {
-    position: absolute;
-    top: 13px;
-    left: 20px;
-    z-index: 8;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--gold-bright);
-    background: linear-gradient(90deg, rgba(28, 20, 14, 0.94), rgba(45, 32, 20, 0.86));
-    border: 1.5px solid var(--gold);
-    padding: 4px 14px 4px 10px;
-    border-radius: 3px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-  }
-  .chapter-diamond {
-    width: 8px;
-    height: 8px;
-    background: var(--gold-bright);
-    transform: rotate(45deg);
-    box-shadow: 0 0 8px var(--gold-bright);
-  }
-
-  /* 交鋒狀態 RPG 特效徽章 */
-  .clash-banner {
-    position: absolute;
-    top: 13px;
-    right: 22px;
-    z-index: 8;
-    display: none;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: #fff3d6;
-    background: linear-gradient(135deg, #a8372b, #6f1d16);
-    border: 1.5px solid #f2cf7e;
-    padding: 4px 12px;
-    border-radius: 3px;
-    box-shadow: 0 0 18px rgba(184, 74, 62, 0.65);
-    animation: pulseClash 1.4s ease-in-out infinite;
-  }
-  .clash-banner.visible { display: inline-flex; }
-  @keyframes pulseClash {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.04); }
-  }
-
-  /* 上半部：弧形圓桌與 RPG 半身角色區 */
-  .roundtable-area {
-    position: relative;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: 0;
-    margin-bottom: 18px;
-  }
-
-  .advisors-arc {
-    position: relative;
-    z-index: 4;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 30px;
-    padding: 16px 12px 0;
-    height: 45%;
-    min-height: 170px;
-  }
-
-  .advisor-seat {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 215px;
-    cursor: pointer;
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, filter 0.28s ease;
-    opacity: 0.56;
-    filter: saturate(0.74) brightness(0.8);
-  }
-  .advisor-seat.pos-center { transform: translateY(-20px); }
-  .advisor-seat.pos-side { transform: translateY(8px); }
-  .advisor-seat.speaking {
-    opacity: 1;
-    filter: saturate(1.12) brightness(1.08);
-    z-index: 6;
-  }
-  .advisor-seat.pos-center.speaking { transform: translateY(-28px) scale(1.06); }
-  .advisor-seat.pos-side.speaking { transform: translateY(0px) scale(1.06); }
-  .advisor-seat.all-active { opacity: 0.96; filter: saturate(1.0) brightness(0.98); }
-
-  /* 角色發言光環與狀態泡泡 */
-  .seat-aura {
-    position: absolute;
-    top: -16px;
-    width: 176px;
-    height: 176px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--accent, #cca052) 0%, transparent 70%);
-    opacity: 0;
-    filter: blur(18px);
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-  }
-  .advisor-seat.speaking .seat-aura { opacity: 0.38; }
-
-  .speak-callout {
-    position: absolute;
-    top: -12px;
-    right: 12px;
-    z-index: 7;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #19110a;
-    background: linear-gradient(135deg, #fae29c, #cca052);
-    border: 1px solid #fff5d6;
-    padding: 2px 8px;
-    border-radius: 3px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
-    opacity: 0;
-    transform: translateY(6px);
-    transition: all 0.25s ease;
-  }
-  .advisor-seat.speaking .speak-callout {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* RPG 雕花紋章肖像框 */
-  .portrait-frame {
-    position: relative;
-    width: 152px;
-    height: 152px;
-    padding: 5px;
-    background: linear-gradient(145deg, #e7c275 0%, #7d5b25 45%, #3d2a14 100%);
-    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-    transition: all 0.3s ease;
-  }
-  .advisor-seat.speaking .portrait-frame {
-    background: linear-gradient(145deg, #fff0be 0%, var(--accent, #cca052) 50%, #7d5b25 100%);
-    box-shadow: 0 0 24px rgba(242, 207, 126, 0.38), 0 14px 32px rgba(0, 0, 0, 0.78);
-  }
-  .portrait-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    clip-path: polygon(9% 0%, 91% 0%, 100% 9%, 100% 91%, 91% 100%, 9% 100%, 0% 91%, 0% 9%);
-    background: radial-gradient(circle at 50% 35%, #2f241b 0%, #15100c 85%);
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-  }
-  .portrait-inner img,
-  .portrait-inner svg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .seat-upload-hint {
-    position: absolute;
-    inset: 0;
-    background: rgba(14, 10, 7, 0.78);
-    color: var(--gold-bright);
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    padding: 8px;
-  }
-  .portrait-inner:hover .seat-upload-hint { opacity: 1; }
-
-  /* 角色名牌緞帶＋RPG 氣勢條 */
-  .rpg-namecard {
-    margin-top: -10px;
-    position: relative;
-    z-index: 5;
-    min-width: 162px;
-    background: linear-gradient(180deg, #2d2117, #19120c);
-    border: 1.5px solid var(--accent, var(--gold));
-    border-radius: 3px;
-    padding: 4px 10px 5px;
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.68);
-    text-align: center;
-  }
-  .rpg-namecard-top {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .rpg-name {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--ivory);
-  }
-  .rpg-lv {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--gold-bright);
-    background: rgba(204, 160, 82, 0.16);
-    border: 1px solid rgba(204, 160, 82, 0.35);
-    padding: 0 5px;
-    border-radius: 2px;
-  }
-  .rpg-stat-bar {
-    margin-top: 4px;
-    height: 4px;
-    width: 100%;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .rpg-stat-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent, #cca052), #f7dfa0);
-  }
-
-  /* 弧形雕花胡桃木圓桌 */
-  .wooden-table-arc {
-    position: relative;
-    z-index: 4;
-    flex: 1;
-    margin-top: -14px;
-    background:
-      radial-gradient(ellipse 85% 42% at 50% 0%, rgba(242, 207, 126, 0.2), transparent 62%),
-      linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 34%, var(--wood-dark) 100%);
-    border-top: 4px solid #8a6235;
-    border-left: 2px solid rgba(204, 160, 82, 0.28);
-    border-right: 2px solid rgba(204, 160, 82, 0.28);
-    border-bottom: 2px solid rgba(204, 160, 82, 0.22);
-    border-radius: 50% 50% 10px 10px / 64px 64px 10px 10px;
+    background: var(--win-bg);
+    border: 1px solid #b59969;
     box-shadow:
-      inset 0 12px 26px rgba(255, 224, 166, 0.12),
-      inset 0 2px 0 rgba(242, 207, 126, 0.35),
-      0 -12px 32px rgba(0, 0, 0, 0.55);
-    padding: 24px 28px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 0;
-  }
-
-  /* 桌面中央：羊皮紙戰術捲軸（發言思路或圖表） */
-  .parchment-board {
-    position: relative;
-    width: 100%;
-    max-width: 780px;
-    height: 100%;
-    background:
-      radial-gradient(ellipse at 50% 50%, rgba(255, 250, 236, 0.45), transparent 72%),
-      linear-gradient(160deg, var(--parchment-top) 0%, var(--parchment-bot) 100%);
-    border: 3px solid var(--gold);
-    outline: 1px solid var(--gold-dark);
-    border-radius: 4px;
-    padding: 15px 22px 14px;
-    color: var(--ink);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow:
-      0 14px 32px rgba(0, 0, 0, 0.62),
-      inset 0 0 36px rgba(125, 91, 37, 0.28);
+      inset 0 0 0 2px rgba(255, 253, 247, 0.88),
+      inset 0 0 0 3px rgba(181, 153, 105, 0.36),
+      0 6px 20px rgba(34, 24, 14, 0.24);
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
     overflow: hidden;
   }
 
-  /* 四角 RPG 黃銅雕花裝飾 */
-  .ornament-corner {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    pointer-events: none;
-    z-index: 3;
-  }
-  .ornament-corner.tl { top: 4px; left: 4px; }
-  .ornament-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
-  .ornament-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
-  .ornament-corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
-
-  .board-head {
+  .win-titlebar {
+    height: 28px;
+    padding: 0 11px;
+    background: linear-gradient(180deg, #efe4cd 0%, #e1cfa9 100%);
+    border-bottom: 1px solid rgba(168, 139, 91, 0.55);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    border-bottom: 2px solid rgba(125, 91, 37, 0.35);
-    padding-bottom: 7px;
-    margin-bottom: 10px;
-  }
-  .board-title {
-    font-size: 15px;
-    font-weight: 800;
-    color: #2d1b0e;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .wax-seal-badge {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #fff4dd;
-    background: linear-gradient(135deg, #a73a2f, #6e1f18);
-    border: 1px solid #d4945a;
-    padding: 2px 10px;
-    border-radius: 999px;
-    box-shadow: 0 2px 6px rgba(74, 24, 18, 0.35);
-  }
-
-  .board-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 9px;
-    overflow-y: auto;
-  }
-
-  /* 羊皮紙上的 RPG 戰術圖表 */
-  .flow-steps {
-    display: flex;
-    align-items: stretch;
-    gap: 10px;
-  }
-  .flow-node {
-    flex: 1;
-    background: rgba(255, 250, 238, 0.72);
-    border: 1.5px solid rgba(125, 91, 37, 0.45);
-    border-top: 3px solid #8c5d23;
-    border-radius: 4px;
-    padding: 10px 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    box-shadow: 0 3px 8px rgba(68, 44, 20, 0.12);
-  }
-  .flow-step-num {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: #9b382c;
-    font-weight: 800;
-  }
-  .flow-node-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .flow-node-desc {
-    font-size: 12px;
-    line-height: 1.48;
-    color: var(--ink-soft);
-  }
-  .flow-arrow {
-    display: flex;
-    align-items: center;
-    color: #8c5d23;
-    font-size: 18px;
-    font-weight: 800;
-  }
-
-  .clash-grid {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 12px;
-    align-items: stretch;
-  }
-  .clash-box {
-    background: rgba(255, 250, 238, 0.78);
-    border: 1.5px solid rgba(125, 91, 37, 0.45);
-    border-left: 4px solid #8c5d23;
-    border-radius: 4px;
-    padding: 11px 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .clash-box h4 {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #2b1a0e;
-  }
-  .clash-box p {
-    font-size: 12.5px;
-    line-height: 1.52;
-    color: var(--ink);
-  }
-  .clash-vs {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 900;
-    color: #fff4d8;
-    background: radial-gradient(circle at 35% 30%, #c94638, #701c15);
-    border: 2px solid #e6bf6b;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    align-self: center;
-    box-shadow: 0 4px 14px rgba(120, 30, 22, 0.45);
-  }
-
-  .bars-list { display: flex; flex-direction: column; gap: 8px; }
-  .bar-row {
-    display: grid;
-    grid-template-columns: 132px 1fr 50px;
-    align-items: center;
-    gap: 10px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .bar-track {
-    height: 11px;
-    border-radius: 2px;
-    background: rgba(74, 50, 28, 0.18);
-    border: 1px solid rgba(125, 91, 37, 0.42);
-    overflow: hidden;
-  }
-  .bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #9d3a2f, #cfa04e);
-  }
-
-  .bullet-points {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .bullet-points li {
-    font-size: 13px;
-    line-height: 1.52;
-    color: var(--ink);
-    padding: 7px 11px;
-    background: rgba(255, 250, 238, 0.72);
-    border: 1px solid rgba(125, 91, 37, 0.3);
-    border-left: 4px solid #9b382c;
-    border-radius: 3px;
-  }
-
-  /* 下方：經典 JRPG 浮動名牌對話框（人名：發言字幕） */
-  .jrpg-dialogue-box {
-    position: relative;
-    background:
-      linear-gradient(180deg, rgba(31, 23, 17, 0.97) 0%, rgba(16, 12, 9, 0.99) 100%);
-    border: 3px solid var(--gold);
-    outline: 1px solid rgba(125, 91, 37, 0.7);
-    border-radius: 5px;
-    padding: 20px 24px 12px;
-    min-height: 108px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
-    box-shadow:
-      0 12px 30px rgba(0, 0, 0, 0.72),
-      inset 0 0 24px rgba(204, 160, 82, 0.12);
-    cursor: pointer;
-    user-select: none;
-  }
-
-  /* JRPG 浮動角色名牌（壓在對話框左上邊線） */
-  .jrpg-nameplate {
-    position: absolute;
-    top: -19px;
-    left: 20px;
-    z-index: 6;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: linear-gradient(180deg, #4a3421 0%, #24170d 100%);
-    border: 2px solid var(--gold-bright);
-    padding: 4px 16px 4px 12px;
-    border-radius: 3px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
-  }
-  .nameplate-gem {
-    width: 9px;
-    height: 9px;
-    transform: rotate(45deg);
-    background: var(--speaker-color, var(--gold-bright));
-    box-shadow: 0 0 8px var(--speaker-color, var(--gold-bright));
-  }
-  .nameplate-text {
-    font-size: 14.5px;
+    font-size: 11.5px;
     font-weight: 800;
     letter-spacing: 0.06em;
-    color: #fce9b5;
+    color: var(--title-text);
   }
-
-  .subtitle-text {
-    font-size: 18px;
-    line-height: 1.56;
-    color: var(--ivory);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    min-height: 54px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-  }
-  .subtitle-footer {
+  .win-title-left {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 11.5px;
-    color: var(--muted);
-  }
-  .dialogue-progress {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .scene-dots {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .scene-dot {
-    width: 18px;
-    height: 5px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.16);
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .scene-dot.active {
-    width: 32px;
-    background: var(--gold-bright);
-    box-shadow: 0 0 8px rgba(242, 207, 126, 0.65);
-  }
-  .next-cursor {
-    font-size: 14px;
-    color: var(--gold-bright);
-    animation: bounceCursor 0.9s ease-in-out infinite;
-  }
-  @keyframes bounceCursor {
-    0%, 100% { transform: translateY(0); opacity: 0.7; }
-    50% { transform: translateY(4px); opacity: 1; }
-  }
-
-  /* 右側 30%：RPG 委託任務與指令選單（使用者文字） */
-  .right-panel {
-    position: relative;
-    z-index: 2;
-    background: linear-gradient(180deg, #1d1610 0%, #120d09 100%);
-    padding: 15px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    min-height: 0;
-  }
-  .rpg-box {
-    position: relative;
-    background: linear-gradient(180deg, rgba(35, 26, 19, 0.94), rgba(22, 16, 12, 0.96));
-    border: 2px solid var(--gold-dark);
-    box-shadow: inset 0 0 0 1px rgba(242, 207, 126, 0.16), 0 6px 18px rgba(0, 0, 0, 0.45);
-    border-radius: 5px;
-    padding: 11px 13px;
-    display: flex;
-    flex-direction: column;
     gap: 7px;
+    min-width: 0;
   }
-  .rpg-box-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: var(--gold-bright);
-    border-bottom: 1px dashed rgba(204, 160, 82, 0.35);
-    padding-bottom: 5px;
-  }
-  .user-quest-text {
-    font-size: 13px;
-    line-height: 1.62;
-    color: var(--ivory);
-    max-height: 130px;
-    overflow-y: auto;
-    white-space: pre-wrap;
-  }
-
-  /* 戰場條件符文開關 */
-  .variables-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .var-chip {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 7px 9px;
-    border-radius: 4px;
-    border: 1px solid rgba(204, 160, 82, 0.25);
-    background: rgba(15, 11, 8, 0.72);
-    cursor: pointer;
-    transition: all 0.16s ease;
-    font-size: 11.8px;
-    line-height: 1.44;
-    color: var(--muted);
-  }
-  .var-chip:hover { border-color: var(--gold); }
-  .var-chip.checked {
-    border-color: var(--gold-bright);
-    background: linear-gradient(90deg, rgba(204, 160, 82, 0.22), rgba(204, 160, 82, 0.06));
-    color: var(--ivory);
-  }
-  .var-rune {
-    width: 14px;
-    height: 14px;
+  .gem-dot {
+    width: 6px;
+    height: 6px;
     transform: rotate(45deg);
-    border: 1.5px solid var(--gold);
+    background: linear-gradient(135deg, #8ab6db, #4a6b8a);
+    box-shadow: 0 0 0 1px rgba(74, 107, 138, 0.45);
     flex-shrink: 0;
-    margin-top: 3px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
-  .var-chip.checked .var-rune {
-    background: var(--gold-bright);
-    box-shadow: 0 0 8px rgba(242, 207, 126, 0.75);
-  }
-  .recommendation-box {
-    margin-top: 3px;
-    padding: 8px 10px;
-    border-radius: 4px;
-    background: rgba(184, 74, 62, 0.14);
-    border: 1px solid rgba(204, 160, 82, 0.35);
-    border-left: 3px solid var(--gold-bright);
-    font-size: 11.8px;
-    line-height: 1.5;
-    color: #fae3b0;
+  .win-ctrl-dots { display: flex; gap: 4px; align-items: center; }
+  .win-ctrl-sq {
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: rgba(168, 139, 91, 0.45);
   }
 
-  /* 玩家 RPG 指令選單區 */
-  .command-section {
-    flex: 1;
-    min-height: 0;
-  }
-  .cmd-menu {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-  .cmd-btn {
-    background: rgba(16, 12, 9, 0.78);
-    border: 1px solid rgba(204, 160, 82, 0.35);
-    color: var(--ivory);
-    border-radius: 3px;
-    padding: 4px 8px;
+  /* 細緻奇幻遊戲按鈕 */
+  .rpg-btn {
+    background: linear-gradient(180deg, #fffcf6 0%, #ede0c6 100%);
+    color: #3a2817;
+    border: 1px solid #b59969;
+    box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(34, 24, 14, 0.14);
+    border-radius: 4px;
+    padding: 4px 10px;
     font-size: 11.5px;
     font-family: inherit;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.15s ease;
     display: inline-flex;
     align-items: center;
     gap: 4px;
   }
-  .cmd-btn .caret { color: var(--gold-bright); opacity: 0.45; }
-  .cmd-btn:hover {
-    background: linear-gradient(90deg, #4b3520, #2c1e12);
-    border-color: var(--gold-bright);
-    color: #fff2ce;
+  .rpg-btn:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #f5ebd4 100%);
+    border-color: #6b8eb0;
+    color: #22354a;
   }
-  .cmd-btn:hover .caret { opacity: 1; }
+  .rpg-btn:active { transform: translateY(1px); }
+  .rpg-btn.active {
+    background: linear-gradient(180deg, #6288ad 0%, #45678a 100%);
+    color: #ffffff;
+    border-color: #365270;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(45, 72, 100, 0.28);
+  }
 
-  .followup-textarea {
+  /* 左側 70% 遊戲主舞台 */
+  .left-stage {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px 14px 12px 14px;
+    min-height: 0;
+  }
+
+  /* 左上 RO 輕盈狀態列（白金米底＋藍金進度條） */
+  .top-hud-strip {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    right: 14px;
+    z-index: 12;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .party-status-hud {
+    pointer-events: auto;
+    padding: 6px 12px 7px;
+    min-width: 268px;
+    background: rgba(253, 249, 240, 0.92);
+    border: 1px solid #b59969;
+    box-shadow: inset 0 0 0 2px rgba(255, 253, 247, 0.85), 0 4px 14px rgba(34, 24, 14, 0.22);
+    border-radius: 6px;
+  }
+  .status-top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #342312;
+  }
+  .lv-badge {
+    font-size: 10px;
+    color: #fff;
+    background: linear-gradient(180deg, #5d83a8, #3f5e7d);
+    padding: 1px 6px;
+    border: 1px solid #2e465e;
+    border-radius: 2px;
+    font-weight: 800;
+  }
+  .hud-exp-bar {
+    margin-top: 5px;
+    height: 6px;
+    background: #dfd3bc;
+    border: 1px solid #967c52;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .hud-exp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5885b0, #83b2d9);
+    transition: width 0.3s ease;
+  }
+
+  .sys-toolbar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  /* 立場交鋒橫幅（暖紅鑲金，輕巧醒目不死黑） */
+  .clash-stamp {
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 11;
+    display: none;
+    padding: 3px 16px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #fff8eb;
+    background: linear-gradient(180deg, #c95244 0%, #993429 100%);
+    border: 2px solid #f5d88e;
+    box-shadow: 0 0 0 1px #5e2018, 0 6px 18px rgba(153, 52, 41, 0.42);
+    border-radius: 3px;
+  }
+  .clash-stamp.visible { display: block; }
+
+  /* 核心角色層：無框大張手繪半身 NPC 立繪 */
+  .npc-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 44px;
+    bottom: 138px;
+    z-index: 4;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .npc-slot {
+    position: relative;
+    width: 31%;
+    max-width: 310px;
+    height: 92%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
+    /* 柔和淡退而非死黑剪影 */
+    filter: brightness(0.76) saturate(0.84) drop-shadow(0 8px 14px rgba(24, 16, 8, 0.45));
+    opacity: 0.92;
+  }
+  .npc-slot.pos-center { transform: translateY(-20px); z-index: 5; }
+  .npc-slot.pos-side { transform: translateY(10px); z-index: 4; }
+  .npc-slot.all-active {
+    filter: brightness(0.96) saturate(0.98) drop-shadow(0 10px 16px rgba(24, 16, 8, 0.5));
+  }
+  .npc-slot.speaking {
+    z-index: 7;
+    opacity: 1;
+    filter: brightness(1.06) saturate(1.06) drop-shadow(0 0 16px rgba(255, 224, 148, 0.58)) drop-shadow(0 12px 18px rgba(24, 16, 8, 0.55));
+  }
+  .npc-slot.pos-center.speaking { transform: translateY(-28px) scale(1.05); }
+  .npc-slot.pos-side.speaking { transform: translateY(2px) scale(1.05); }
+
+  .npc-sprite-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .npc-sprite-wrap img,
+  .npc-sprite-wrap svg {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+    user-select: none;
+  }
+
+  /* RO 經典白底可愛情緒泡泡 */
+  .ro-emote {
+    position: absolute;
+    top: 10px;
+    right: 16%;
+    z-index: 9;
+    background: #fffdf7;
+    color: #362514;
+    border: 2px solid #59442a;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 900;
+    border-radius: 10px 10px 10px 0;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.25s ease;
+  }
+  .npc-slot.speaking .ro-emote {
+    opacity: 1;
+    transform: translateY(0);
+    animation: emoteBob 1.3s ease-in-out infinite;
+  }
+  @keyframes emoteBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .npc-hover-tip {
+    position: absolute;
+    bottom: 52%;
+    background: rgba(252, 247, 237, 0.94);
+    border: 1.5px solid #8a6d42;
+    color: #3a2714;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+    white-space: nowrap;
+  }
+  .npc-slot:hover .npc-hover-tip { opacity: 1; }
+
+  /* 前景弧形蜂蜜橡木圓桌（纖細暖金邊線，柔和融入實景） */
+  .foreground-table-rim {
+    position: relative;
+    z-index: 8;
+    margin: 0 -4px 10px;
+    padding: 16px 22px 12px;
+    background:
+      radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 240, 206, 0.34), transparent 66%),
+      linear-gradient(180deg, #b88b5a 0%, #966c42 45%, #7c5633 100%);
+    border-top: 2px solid #e6c68e;
+    border-left: 1px solid rgba(230, 198, 142, 0.45);
+    border-right: 1px solid rgba(230, 198, 142, 0.45);
+    border-bottom: 1px solid rgba(105, 72, 40, 0.55);
+    border-radius: 48% 48% 8px 8px / 34px 34px 8px 8px;
+    box-shadow:
+      0 -8px 22px rgba(32, 20, 10, 0.32),
+      inset 0 2px 0 rgba(255, 248, 226, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 桌緣細緻象牙名牌列 */
+  .table-nameplates {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: -26px;
+    z-index: 10;
+  }
+  .table-plaque {
+    width: 184px;
+    background: linear-gradient(180deg, #fffdf8 0%, #efe2c8 100%);
+    border: 1px solid #b59969;
+    box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(34, 24, 14, 0.22);
+    border-radius: 5px;
+    padding: 4px 10px 5px;
+    cursor: pointer;
+    opacity: 0.86;
+    transition: all 0.2s ease;
+  }
+  .table-plaque.speaking {
+    opacity: 1;
+    border-color: #4a6b8a;
+    background: linear-gradient(180deg, #ffffff 0%, #f8ebd0 100%);
+    box-shadow: inset 0 0 0 1px rgba(74, 107, 138, 0.28), 0 0 14px rgba(255, 232, 168, 0.7);
+  }
+  .plaque-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    color: #2f2012;
+  }
+  .plaque-lv {
+    font-size: 10px;
+    color: #426382;
+    font-weight: 800;
+  }
+  .plaque-hp {
+    margin-top: 3px;
+    height: 4px;
+    background: #d8c8aa;
+    border: 1px solid #967b50;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .plaque-hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5c8db8, var(--accent, #c99742));
+  }
+
+  /* 桌面中央：清透羊皮紙戰術捲軸（發言思路或圖表） */
+  .tabletop-scroll {
+    width: 100%;
+    max-width: 760px;
+    min-height: 146px;
+    max-height: 186px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .scroll-body {
+    flex: 1;
+    padding: 10px 14px;
+    background: linear-gradient(180deg, #fffcf5 0%, #f6ebd5 100%);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+  }
+
+  .flow-steps { display: flex; align-items: stretch; gap: 8px; }
+  .flow-node {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid #d4bf98;
+    border-top: 3px solid #5d82a6;
+    border-radius: 3px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    box-shadow: 0 2px 5px rgba(84, 62, 34, 0.08);
+  }
+  .flow-step-num { font-size: 9.5px; color: #4a6b8a; font-weight: 800; letter-spacing: 0.06em; }
+  .flow-node-title { font-size: 13px; font-weight: 800; color: var(--ink); }
+  .flow-node-desc { font-size: 11.5px; line-height: 1.44; color: var(--ink-soft); }
+  .flow-arrow { display: flex; align-items: center; color: #a38049; font-size: 16px; font-weight: 800; }
+
+  .clash-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; }
+  .clash-box {
+    background: #ffffff;
+    border: 1px solid #d4bf98;
+    border-left: 4px solid #c99742;
+    border-radius: 3px;
+    padding: 8px 10px;
+  }
+  .clash-box h4 { font-size: 13px; font-weight: 800; color: #2b1d10; margin-bottom: 4px; }
+  .clash-box p { font-size: 12px; line-height: 1.48; color: var(--ink); }
+  .clash-vs {
+    width: 36px; height: 36px;
+    align-self: center;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #d15b4d, #a1392d);
+    border: 2px solid #f5d88e;
+    border-radius: 50%;
+    color: #fffaf0;
+    font-size: 12.5px; font-weight: 900;
+    box-shadow: 0 3px 8px rgba(161, 57, 45, 0.3);
+  }
+
+  .bars-list { display: flex; flex-direction: column; gap: 6px; }
+  .bar-row { display: grid; grid-template-columns: 128px 1fr 44px; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--ink); }
+  .bar-track { height: 10px; background: #e8dcc6; border: 1px solid #bfa477; border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #5d84ab, #d29c4a); }
+
+  .bullet-points { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .bullet-points li {
+    font-size: 12.5px; line-height: 1.48; color: var(--ink);
+    padding: 5px 9px;
+    background: #ffffff;
+    border: 1px solid #dfd0b4;
+    border-left: 4px solid #5d84ab;
+    border-radius: 3px;
+  }
+
+  /* 下方：RO 經典清透米白 NPC 對話視窗（允許浮動名牌自然溢出頂部） */
+  .npc-dialog-win {
+    position: relative;
+    z-index: 10;
+    min-height: 104px;
+    padding: 18px 20px 11px;
+    background: var(--win-bg-soft);
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    overflow: visible;
+  }
+  .dialog-name-tab {
+    position: absolute;
+    top: -17px;
+    left: 16px;
+    z-index: 11;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 14px;
+    background: linear-gradient(180deg, #5f86ad 0%, #446688 100%);
+    border: 1px solid #35506c;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 3px 8px rgba(34, 24, 14, 0.24);
+    border-radius: 5px;
+  }
+  .dialog-name-text {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  }
+  .dialog-body-text {
+    font-size: 17px;
+    line-height: 1.56;
+    color: #241a10;
+    font-weight: 500;
+    min-height: 52px;
+  }
+  .dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .dialog-next-btn {
+    padding: 2px 10px;
+    font-size: 11.5px;
+  }
+
+  /* 右側 30%：RO 清透停靠視窗群（使用者文字） */
+  .right-hud-dock {
+    position: relative;
+    z-index: 5;
+    padding: 10px 12px 12px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+  }
+  .hud-inner {
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .quest-scroll-text {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    max-height: 112px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+  }
+
+  /* 輕盈 Buff 技能槽列表 */
+  .buff-list { display: flex; flex-direction: column; gap: 5px; }
+  .buff-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 7px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #d4c09c;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    font-size: 11.5px;
+    line-height: 1.38;
+    color: var(--ink-soft);
+  }
+  .buff-row:hover { border-color: #5d83a8; background: #ffffff; }
+  .buff-row.active {
+    background: linear-gradient(90deg, rgba(93, 131, 168, 0.14), rgba(255, 253, 247, 0.95));
+    border-color: #52789e;
+    color: var(--ink);
+  }
+  .buff-slot-icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #f8efe0, #e5d4b3);
+    border: 1px solid #bda272;
+    box-shadow: inset 0 1px 0 #ffffff;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #6b5334;
+  }
+  .buff-row.active .buff-slot-icon {
+    background: linear-gradient(180deg, #658bb3, #46688a);
+    border-color: #35506c;
+    color: #ffffff;
+  }
+  .tactical-tip-box {
+    padding: 7px 9px;
+    background: #fff9ec;
+    border: 1px solid #d6bc8b;
+    border-left: 3.5px solid #4a6b8a;
+    border-radius: 3px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #2f2214;
+  }
+
+  /* 玩家技能熱鍵列（F1 / F2 / F3）與輸入框 */
+  .hotkey-win {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .hotkey-win .hud-inner { flex: 1; min-height: 0; }
+  .hotkey-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .hotkey-slot {
+    background: linear-gradient(180deg, #fffdf8 0%, #ece0c8 100%);
+    border: 1px solid #bda272;
+    box-shadow: inset 0 1px 0 #ffffff;
+    border-radius: 4px;
+    padding: 5px 4px;
+    color: #362514;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.14s ease;
+  }
+  .hotkey-slot:hover { background: linear-gradient(180deg, #ffffff 0%, #f5ebd4 100%); border-color: #52789e; }
+  .hotkey-key {
+    display: block;
+    font-size: 9.5px;
+    color: #46688a;
+    font-weight: 800;
+    margin-bottom: 1px;
+  }
+  .chat-input {
     width: 100%;
     flex: 1;
-    min-height: 58px;
+    min-height: 54px;
     resize: none;
-    background: rgba(12, 9, 7, 0.88);
-    border: 1px solid rgba(204, 160, 82, 0.28);
+    background: #ffffff;
+    border: 1px solid #c6b089;
     border-radius: 4px;
-    color: var(--ivory);
+    color: var(--ink);
     font-family: inherit;
     font-size: 12px;
-    line-height: 1.5;
-    padding: 8px 9px;
+    line-height: 1.48;
+    padding: 7px 8px;
     outline: none;
   }
-  .followup-textarea:focus { border-color: var(--gold-bright); }
-  .copy-toast { font-size: 11px; color: var(--emerald); min-height: 14px; }
+  .chat-input:focus { border-color: #4a6b8a; }
+  .copy-toast { font-size: 11px; color: var(--emerald); font-weight: 700; }
 
   /* 16:9 劇院／影片匯出純淨模式 */
-  body.stage-mode { padding: 0; background: #0c0907; }
-  body.stage-mode .topbar { display: none; }
-  body.stage-mode .stage-frame {
-    max-width: none;
+  body.stage-mode { padding: 0; background: #1a140f; }
+  body.stage-mode .game-screen {
     width: 100vw;
     height: 100vh;
-    border-radius: 0;
+    max-width: none;
+    max-height: none;
     border: none;
+    box-shadow: none;
   }
+  body.stage-mode .sys-toolbar,
   body.stage-mode .interactive-only,
-  body.stage-mode .seat-upload-hint { display: none !important; }
-
-  @media (max-width: 1080px) {
-    body:not(.stage-mode) .stage-frame {
-      aspect-ratio: auto;
-      grid-template-columns: 1fr;
-    }
-    body:not(.stage-mode) .left-stage {
-      border-right: none;
-      border-bottom: 2px solid var(--gold-dark);
-    }
-  }
+  body.stage-mode .npc-hover-tip { display: none !important; }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="topbar-title">
-    <span class="rpg-crest-pill">⚔ RPG 議會圓桌</span>
-    <span class="meeting-topic" id="topbarTopic"></span>
-  </div>
-  <div class="topbar-actions">
-    <button class="btn" id="btnPrev" title="上一幕（←）">◀ 上一幕</button>
-    <button class="btn btn-gold" id="btnPlay" title="自動播映（空白鍵）">▶ 自動播映</button>
-    <button class="btn" id="btnNext" title="下一幕（→）">下一幕 ▶</button>
-    <button class="btn" id="btnSfx" title="切換 RPG 合成音效">🔇 音效：關</button>
-    <button class="btn" id="btnStage" title="切換純淨 16:9 劇院畫面">🎬 16:9 劇院</button>
-    <button class="btn" id="btnRecord" title="使用瀏覽器錄製為 16:9 影片">⏺ 錄製影片</button>
-  </div>
-</div>
-
-<main class="stage-frame" id="stageFrame">
+<main class="game-screen" id="stageFrame">
+  <div class="scene-vignette"></div>
   <div class="embers-layer" id="embersLayer"></div>
 
-  <!-- 左側 70% 主舞台：RPG 半圓木桌＋半身手繪角色＋桌面羊皮紙思路圖＋JRPG 浮動名牌對話框 -->
+  <!-- 左側 70%：陽光公會大廳實景＋無框手繪半身 NPC 立繪＋蜂蜜橡木圓桌與羊皮紙圖表＋下方 RO 對話視窗 -->
   <section class="left-stage">
-    <div class="chapter-banner">
-      <span class="chapter-diamond"></span>
-      <span id="stageRoundLabel"></span>
+    <div class="top-hud-strip">
+      <div class="party-status-hud">
+        <div class="status-top-row">
+          <span class="lv-badge">議會</span>
+          <span id="stageRoundLabel"></span>
+        </div>
+        <div class="hud-exp-bar"><div class="hud-exp-fill" id="hudExpFill"></div></div>
+      </div>
+
+      <div class="sys-toolbar">
+        <button class="rpg-btn" id="btnPrev" title="上一幕（←）">◀</button>
+        <button class="rpg-btn" id="btnPlay" title="自動播映（空白鍵）">▶ 自動</button>
+        <button class="rpg-btn" id="btnNext" title="下一幕（→）">▶</button>
+        <button class="rpg-btn" id="btnSfx" title="切換 RPG 音效">🔇 音效</button>
+        <button class="rpg-btn" id="btnStage" title="純淨 16:9 劇院畫面">🎬 劇院</button>
+        <button class="rpg-btn" id="btnRecord" title="錄製 16:9 影片">⏺ 錄影</button>
+      </div>
     </div>
-    <div class="clash-banner" id="clashBanner">⚔ 立場交鋒！</div>
 
-    <div class="roundtable-area">
-      <div class="advisors-arc" id="advisorsArc"></div>
+    <div class="clash-stamp" id="clashBanner">⚔ 立場交鋒 · COUNTER ⚔</div>
 
-      <div class="wooden-table-arc">
-        <div class="parchment-board" id="tabletopCanvas">
-          <!-- 四角原創黃銅雕花 SVG -->
-          <svg class="ornament-corner tl" viewBox="0 0 24 24"><path d="M2 22V4a2 2 0 0 1 2-2h18M6 18V7h11M3 3l5 5" fill="none" stroke="#8c5d23" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg class="ornament-corner tr" viewBox="0 0 24 24"><path d="M2 22V4a2 2 0 0 1 2-2h18M6 18V7h11M3 3l5 5" fill="none" stroke="#8c5d23" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg class="ornament-corner bl" viewBox="0 0 24 24"><path d="M2 22V4a2 2 0 0 1 2-2h18M6 18V7h11M3 3l5 5" fill="none" stroke="#8c5d23" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg class="ornament-corner br" viewBox="0 0 24 24"><path d="M2 22V4a2 2 0 0 1 2-2h18M6 18V7h11M3 3l5 5" fill="none" stroke="#8c5d23" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="npc-stage" id="advisorsArc"></div>
 
-          <div class="board-head">
-            <div class="board-title" id="canvasTitle">戰術推演與圖表</div>
-            <span class="wax-seal-badge" id="canvasBadge">核心模型</span>
+    <div class="foreground-table-rim">
+      <div class="table-nameplates" id="tableNameplates"></div>
+
+      <div class="mmorpg-win tabletop-scroll">
+        <div class="win-titlebar">
+          <div class="win-title-left">
+            <span class="gem-dot"></span>
+            <span id="canvasTitle">戰術羊皮卷</span>
           </div>
-          <div class="board-body" id="canvasBody"></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="canvasBadge" style="font-size:10.5px;color:#46688a;font-weight:800;">前提審計</span>
+            <div class="win-ctrl-dots"><span class="win-ctrl-sq"></span></div>
+          </div>
         </div>
+        <div class="scroll-body" id="canvasBody"></div>
       </div>
     </div>
 
-    <!-- 經典 JRPG 浮動名牌對話框 -->
-    <div class="jrpg-dialogue-box" id="dialogueBox" title="點擊完成打字或推進下一幕">
-      <div class="jrpg-nameplate" id="dialogueNameplate">
-        <span class="nameplate-gem" id="nameplateGem"></span>
-        <span class="nameplate-text" id="nameplateText">主持人</span>
+    <!-- 下方 RO 經典清透米白 NPC 對話視窗 -->
+    <div class="mmorpg-win npc-dialog-win" id="dialogueBox" title="點擊完成打字或進入下一幕">
+      <div class="dialog-name-tab">
+        <span class="dialog-name-text" id="nameplateText">議會主持人</span>
       </div>
-      <div class="subtitle-text" id="subtitleText"></div>
-      <div class="subtitle-footer">
+      <div class="dialog-body-text" id="subtitleText"></div>
+      <div class="dialog-footer">
         <span id="sceneMeta"></span>
-        <div class="dialogue-progress">
-          <div class="scene-dots" id="sceneDots"></div>
-          <span class="next-cursor">▼</span>
-        </div>
+        <span class="rpg-btn active dialog-next-btn">▼ 繼續</span>
       </div>
     </div>
   </section>
 
-  <!-- 右側 30%：RPG 委託任務與玩家指令選單（使用者文字） -->
-  <aside class="right-panel">
-    <div class="rpg-box">
-      <div class="rpg-box-header">
-        <span>📜 委託任務｜使用者現狀</span>
-        <span id="meetingDate" style="color:var(--muted);font-weight:500;"></span>
+  <!-- 右側 30%：RO 經典清透米白停靠視窗群（使用者文字） -->
+  <aside class="right-hud-dock">
+    <div class="mmorpg-win">
+      <div class="win-titlebar">
+        <div class="win-title-left"><span class="gem-dot"></span><span>委託書 · 使用者現狀</span></div>
+        <span id="meetingDate" style="font-size:10px;color:#5f4c39;"></span>
       </div>
-      <div class="user-quest-text" id="userPromptText"></div>
-    </div>
-
-    <div class="rpg-box">
-      <div class="rpg-box-header">
-        <span>⚔ 戰場條件｜關鍵決定變數</span>
-      </div>
-      <div class="variables-list" id="variablesList"></div>
-      <div class="recommendation-box" id="recommendationBox"></div>
-    </div>
-
-    <div class="rpg-box command-section interactive-only">
-      <div class="rpg-box-header">
-        <span>🎮 玩家指令｜點名追問</span>
-      </div>
-      <div class="cmd-menu">
-        <button class="cmd-btn" data-cmd="challenge"><span class="caret">▶</span>點名質詢</button>
-        <button class="cmd-btn" data-cmd="counter"><span class="caret">▶</span>提出反例</button>
-        <button class="cmd-btn" data-cmd="action"><span class="caret">▶</span>拆解第一步</button>
-      </div>
-      <textarea
-        class="followup-textarea"
-        id="followupInput"
-        placeholder="點選左側顧問頭像或上方指令按鈕，即可組出下一回合圓桌追問..."
-      ></textarea>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <button class="btn btn-gold" id="btnCopyFollowup">📋 複製指令回對話</button>
-        <span class="copy-toast" id="copyToast"></span>
+      <div class="hud-inner">
+        <div class="quest-scroll-text" id="userPromptText"></div>
       </div>
     </div>
 
-    <div class="rpg-box" id="stageSummaryCard" style="display:none;flex:1;">
-      <div class="rpg-box-header">
-        <span>🏛 議會總結｜共識與分歧</span>
+    <div class="mmorpg-win">
+      <div class="win-titlebar">
+        <div class="win-title-left"><span class="gem-dot"></span><span>戰場狀態 · Buff 條件</span></div>
+        <div class="win-ctrl-dots"><span class="win-ctrl-sq"></span></div>
       </div>
-      <div id="stageSummaryBody" style="font-size:12.5px;line-height:1.6;color:var(--ivory);"></div>
+      <div class="hud-inner">
+        <div class="buff-list" id="variablesList"></div>
+        <div class="tactical-tip-box" id="recommendationBox"></div>
+      </div>
+    </div>
+
+    <div class="mmorpg-win hotkey-win interactive-only">
+      <div class="win-titlebar">
+        <div class="win-title-left"><span class="gem-dot"></span><span>指令快捷列 · Action</span></div>
+        <div class="win-ctrl-dots"><span class="win-ctrl-sq"></span></div>
+      </div>
+      <div class="hud-inner">
+        <div class="hotkey-bar">
+          <button class="hotkey-slot" data-cmd="challenge"><span class="hotkey-key">[F1]</span>點名質詢</button>
+          <button class="hotkey-slot" data-cmd="counter"><span class="hotkey-key">[F2]</span>提出反例</button>
+          <button class="hotkey-slot" data-cmd="action"><span class="hotkey-key">[F3]</span>第一步</button>
+        </div>
+        <textarea
+          class="chat-input"
+          id="followupInput"
+          placeholder="點擊左側 NPC 立繪或按 [F1]–[F3] 帶入追問，複製回對話開啟下一回合..."
+        ></textarea>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <button class="rpg-btn active" id="btnCopyFollowup">📋 複製指令</button>
+          <span class="copy-toast" id="copyToast"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mmorpg-win" id="stageSummaryCard" style="display:none;flex:1;">
+      <div class="win-titlebar">
+        <div class="win-title-left"><span class="gem-dot"></span><span>議會總結 · 共識與分歧</span></div>
+      </div>
+      <div class="hud-inner" id="stageSummaryBody" style="font-size:12px;line-height:1.58;color:var(--ink);"></div>
     </div>
   </aside>
 </main>
@@ -1041,19 +871,17 @@
     checkedVars.add(0);
   }
 
-  // 生成燭火飄動微粒
   const embersEl = document.getElementById("embersLayer");
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 12; i++) {
     const e = document.createElement("div");
     e.className = "ember";
-    e.style.left = `${(i * 6.3 + 4) % 96}%`;
-    e.style.top = `${35 + (i * 17) % 58}%`;
-    e.style.setProperty("--dur", `${7 + (i % 5) * 1.8}s`);
-    e.style.setProperty("--delay", `${(i % 7) * 0.9}s`);
+    e.style.left = `${(i * 5.6 + 4) % 66}%`;
+    e.style.top = `${24 + (i * 19) % 50}%`;
+    e.style.setProperty("--dur", `${7 + (i % 4) * 1.8}s`);
+    e.style.setProperty("--delay", `${(i % 6) * 1.1}s`);
     embersEl.appendChild(e);
   }
 
-  // 零依賴 Web Audio RPG 合成音效
   function playSfx(kind) {
     if (!sfxEnabled) return;
     try {
@@ -1065,27 +893,24 @@
       gain.connect(audioCtx.destination);
       if (kind === "blip") {
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(520 + Math.random() * 90, now);
-        gain.gain.setValueAtTime(0.025, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-        osc.start(now);
-        osc.stop(now + 0.045);
+        osc.frequency.setValueAtTime(560 + Math.random() * 80, now);
+        gain.gain.setValueAtTime(0.02, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+        osc.start(now); osc.stop(now + 0.04);
       } else if (kind === "clash") {
         osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(196, now);
-        osc.frequency.exponentialRampToValueAtTime(98, now + 0.25);
-        gain.gain.setValueAtTime(0.06, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-        osc.start(now);
-        osc.stop(now + 0.3);
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(98, now + 0.24);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+        osc.start(now); osc.stop(now + 0.29);
       } else {
         osc.type = "sine";
-        osc.frequency.setValueAtTime(660, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
-        gain.gain.setValueAtTime(0.04, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-        osc.start(now);
-        osc.stop(now + 0.12);
+        osc.frequency.setValueAtTime(720, now);
+        osc.frequency.exponentialRampToValueAtTime(960, now + 0.08);
+        gain.gain.setValueAtTime(0.032, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.start(now); osc.stop(now + 0.11);
       }
     } catch (_) {}
   }
@@ -1095,7 +920,6 @@
   const advisors = (data.advisors || []).slice(0, 3);
   const scenes = Array.isArray(data.scenes) && data.scenes.length > 0 ? data.scenes : [];
 
-  document.getElementById("topbarTopic").textContent = data.topic || "私人董事會 RPG 圓桌";
   document.getElementById("userPromptText").textContent = data.user_context || "";
   document.getElementById("meetingDate").textContent = data.date || "";
 
@@ -1106,77 +930,84 @@
   }
 
   const arcEl = document.getElementById("advisorsArc");
-  function renderSeats(activeSpeakerId, allActive, isClash) {
-    arcEl.innerHTML = "";
-    advisors.forEach((adv, idx) => {
-      const seat = document.createElement("div");
-      const isCenter = advisors.length === 3 && idx === 1;
-      seat.className = "advisor-seat " + (isCenter ? "pos-center" : "pos-side");
-      if (allActive) seat.classList.add("all-active");
-      if (adv.id === activeSpeakerId) seat.classList.add("speaking");
-      seat.style.setProperty("--accent", adv.color || "#cca052");
+  const plaquesEl = document.getElementById("tableNameplates");
 
+  function renderNPCs(activeSpeakerId, allActive, isClash) {
+    arcEl.innerHTML = "";
+    plaquesEl.innerHTML = "";
+
+    advisors.forEach((adv, idx) => {
+      const isCenter = advisors.length === 3 && idx === 1;
+      const isSpeaking = adv.id === activeSpeakerId;
       const lv = parseDirectnessLevel(adv);
-      const gaugePct = Math.min(100, Math.max(30, lv * 20));
+      const hpPct = Math.min(100, Math.max(30, lv * 20));
+
+      const slot = document.createElement("div");
+      slot.className = "npc-slot " + (isCenter ? "pos-center" : "pos-side");
+      if (allActive) slot.classList.add("all-active");
+      if (isSpeaking) slot.classList.add("speaking");
+
       const portraitHtml = adv.portrait_data_uri
         ? `<img src="${adv.portrait_data_uri}" alt="${escapeHtml(adv.name)}" />`
         : (adv.portrait_svg || "");
 
-      const calloutLabel = isClash ? "⚔ 交鋒！" : "✦ 發言中";
-      seat.innerHTML = `
-        <div class="seat-aura"></div>
-        <div class="speak-callout">${calloutLabel}</div>
-        <div class="portrait-frame">
-          <div class="portrait-inner" data-advisor="${escapeHtml(adv.id)}">
-            ${portraitHtml}
-            <div class="seat-upload-hint">雙擊可替換<br/>手繪半身圖</div>
-          </div>
-        </div>
-        <div class="rpg-namecard">
-          <div class="rpg-namecard-top">
-            <span class="rpg-name">${escapeHtml(adv.name)}</span>
-            <span class="rpg-lv">直率 LV.${lv}</span>
-          </div>
-          <div class="rpg-stat-bar"><div class="rpg-stat-fill" style="width:${gaugePct}%"></div></div>
-        </div>
+      const emoteText = isClash ? "⚔ !!" : "💬";
+      slot.innerHTML = `
+        <div class="ro-emote">${emoteText}</div>
+        <div class="npc-sprite-wrap">${portraitHtml}</div>
+        <div class="npc-hover-tip">點擊質詢 · 雙擊更換手繪立繪</div>
       `;
 
-      const inner = seat.querySelector(".portrait-inner");
-      inner.addEventListener("click", () => {
+      slot.addEventListener("click", () => {
         if (document.body.classList.contains("stage-mode")) return;
         playSfx("select");
         fillFollowup(adv.name, "challenge");
       });
-      inner.addEventListener("dblclick", () => {
+      slot.addEventListener("dblclick", () => {
         if (document.body.classList.contains("stage-mode")) return;
         activeUploadAdvisorId = adv.id;
         document.getElementById("portraitFileInput").click();
       });
+      arcEl.appendChild(slot);
 
-      arcEl.appendChild(seat);
+      const plaque = document.createElement("div");
+      plaque.className = "table-plaque" + (isSpeaking ? " speaking" : "");
+      plaque.style.setProperty("--accent", adv.color || "#c99742");
+      plaque.innerHTML = `
+        <div class="plaque-row">
+          <span>★ ${escapeHtml(adv.name)}</span>
+          <span class="plaque-lv">LV.${lv}</span>
+        </div>
+        <div class="plaque-hp"><div class="plaque-hp-fill" style="width:${hpPct}%"></div></div>
+      `;
+      plaque.addEventListener("click", () => {
+        if (document.body.classList.contains("stage-mode")) return;
+        playSfx("select");
+        fillFollowup(adv.name, "challenge");
+      });
+      plaquesEl.appendChild(plaque);
     });
   }
 
   function fillFollowup(targetName, cmdType) {
     const input = document.getElementById("followupInput");
     const curScene = scenes[currentSceneIdx];
-    const topicHint = curScene && curScene.title ? `針對「${curScene.title}」` : "";
-    const templates = {
-      challenge: `@${targetName} ${topicHint}，如果這個前提不成立、或資源只有預期的一半，你的主張會不會失效？`,
-      counter: `@${targetName} 我提出一個反例：如果照你說的做，團隊最可能在哪個環節反彈？你會怎麼拆解？`,
-      action: `@${targetName} 撇開原則不談，明天早上進辦公室的第一步具體動作，你會先做哪一件事？`,
+    const hint = curScene && curScene.title ? `針對「${curScene.title}」` : "";
+    const map = {
+      challenge: `@${targetName} ${hint}，如果這個前提不成立、或資源只有預期的一半，你的判斷會怎麼改？`,
+      counter: `@${targetName} 我提一個反例：照你的做法，團隊最可能在哪裡反彈？怎麼拆解？`,
+      action: `@${targetName} 撇開原則，明天進辦公室第一步最該立刻執行的動作是什麼？`,
     };
-    input.value = templates[cmdType] || templates.challenge;
+    input.value = map[cmdType] || map.challenge;
     input.focus();
   }
 
-  document.querySelectorAll(".cmd-btn").forEach((btn) => {
+  document.querySelectorAll(".hotkey-slot").forEach((btn) => {
     btn.addEventListener("click", () => {
       playSfx("select");
       const curScene = scenes[currentSceneIdx];
       const adv = (curScene && advisorMap[curScene.speaker_id]) || advisors[0];
-      const name = adv ? adv.name : "全體顧問";
-      fillFollowup(name, btn.getAttribute("data-cmd"));
+      fillFollowup(adv ? adv.name : "全體顧問", btn.getAttribute("data-cmd"));
     });
   });
 
@@ -1195,6 +1026,7 @@
     e.target.value = "";
   });
 
+  const buffIcons = ["⚔", "🛡", "⚖", "✦"];
   function renderVariables() {
     const listEl = document.getElementById("variablesList");
     const recEl = document.getElementById("recommendationBox");
@@ -1203,35 +1035,35 @@
 
     const matched = [];
     vars.forEach((v, idx) => {
-      const checked = checkedVars.has(idx);
-      if (checked) matched.push(v);
+      const active = checkedVars.has(idx);
+      if (active) matched.push(v);
 
-      const chip = document.createElement("div");
-      chip.className = "var-chip" + (checked ? " checked" : "");
-      chip.innerHTML = `
-        <div class="var-rune"></div>
-        <div><strong>${escapeHtml(v.condition)}</strong><br/>→ 偏重陣營：${escapeHtml(v.favor)}</div>
+      const row = document.createElement("div");
+      row.className = "buff-row" + (active ? " active" : "");
+      row.innerHTML = `
+        <div class="buff-slot-icon">${buffIcons[idx % buffIcons.length]}</div>
+        <div><strong>${escapeHtml(v.condition)}</strong><br/>→ 陣營：${escapeHtml(v.favor)}</div>
       `;
-      chip.addEventListener("click", () => {
+      row.addEventListener("click", () => {
         playSfx("select");
         if (checkedVars.has(idx)) checkedVars.delete(idx);
         else checkedVars.add(idx);
         renderVariables();
       });
-      listEl.appendChild(chip);
+      listEl.appendChild(row);
     });
 
     if (matched.length === 0) {
-      recEl.textContent = "請點選上方符合現況的戰場條件，系統將即時高亮推薦的軍師策略。";
+      recEl.textContent = "點擊上方戰場 Buff 條件，即時切換軍師戰術建議。";
     } else {
       const lines = matched.map((m) => `▶ ${m.favor}：${m.action || m.reason || ""}`);
-      recEl.innerHTML = `<strong>🧭 推薦採納戰術：</strong><br/>${lines.map(escapeHtml).join("<br/>")}`;
+      recEl.innerHTML = `<strong>【軍師戰術建議】</strong><br/>${lines.map(escapeHtml).join("<br/>")}`;
     }
   }
 
   function renderTabletopVisual(scene) {
-    document.getElementById("canvasTitle").textContent = scene.visual_title || scene.title || "戰術推演圖";
-    document.getElementById("canvasBadge").textContent = scene.badge || scene.phase || "圓桌推演";
+    document.getElementById("canvasTitle").textContent = scene.visual_title || scene.title || "戰術羊皮卷";
+    document.getElementById("canvasBadge").textContent = scene.badge || scene.phase || "圓桌議事";
     const body = document.getElementById("canvasBody");
     const visual = scene.visual || {};
     const kind = visual.type || "bullets";
@@ -1255,13 +1087,13 @@
     if (kind === "clash" && visual.left && visual.right) {
       body.innerHTML = `
         <div class="clash-grid">
-          <div class="clash-box" style="border-left-color:${escapeHtml(visual.left.color || "#8c5d23")}">
-            <h4>✦ ${escapeHtml(visual.left.speaker || "")}</h4>
+          <div class="clash-box" style="border-left-color:${escapeHtml(visual.left.color || "#c99742")}">
+            <h4>◆ ${escapeHtml(visual.left.speaker || "")}</h4>
             <p>${escapeHtml(visual.left.claim || "")}</p>
           </div>
-          <div class="clash-vs">⚔</div>
-          <div class="clash-box" style="border-left-color:${escapeHtml(visual.right.color || "#7ca8a0")}">
-            <h4>✦ ${escapeHtml(visual.right.speaker || "")}</h4>
+          <div class="clash-vs">VS</div>
+          <div class="clash-box" style="border-left-color:${escapeHtml(visual.right.color || "#5d84ab")}">
+            <h4>◆ ${escapeHtml(visual.right.speaker || "")}</h4>
             <p>${escapeHtml(visual.right.claim || "")}</p>
           </div>
         </div>
@@ -1274,7 +1106,7 @@
         <div class="bar-row">
           <span>${escapeHtml(it.label || "")}</span>
           <div class="bar-track"><div class="bar-fill" style="width:${Math.max(5, Math.min(100, Number(it.score) || 50))}%"></div></div>
-          <span style="text-align:right;color:#8c2e24;">${escapeHtml(String(it.display || it.score || ""))}</span>
+          <span style="text-align:right;color:#a1392d;">${escapeHtml(String(it.display || it.score || ""))}</span>
         </div>
       `).join("")}</div>`;
       return;
@@ -1285,10 +1117,7 @@
   }
 
   function stopTyping() {
-    if (typingTimer) {
-      clearInterval(typingTimer);
-      typingTimer = null;
-    }
+    if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
     isTyping = false;
   }
 
@@ -1311,7 +1140,7 @@
         subEl.textContent = currentFullSubtitle;
         stopTyping();
       }
-    }, 26);
+    }, 24);
   }
 
   function renderScene(idx, instantText = false) {
@@ -1320,47 +1149,28 @@
     const scene = scenes[currentSceneIdx];
     const adv = advisorMap[scene.speaker_id];
     const speakerName = scene.speaker_name || (adv ? adv.name : "議會主持人");
-    const speakerColor = (adv && adv.color) || "#f2cf7e";
     const isClash = (scene.visual && scene.visual.type === "clash") || String(scene.phase || "").includes("交鋒");
 
     document.getElementById("stageRoundLabel").textContent =
-      `CHAPTER ${scene.round || 1} · ${scene.phase || "圓桌議事"}（${currentSceneIdx + 1} / ${scenes.length}）`;
+      `第 ${scene.round || 1} 回合 · ${scene.phase || "圓桌議事"}（${currentSceneIdx + 1}/${scenes.length}）`;
+    document.getElementById("hudExpFill").style.width = `${((currentSceneIdx + 1) / scenes.length) * 100}%`;
     document.getElementById("clashBanner").classList.toggle("visible", isClash);
     if (isClash && !instantText) playSfx("clash");
 
-    renderSeats(scene.speaker_id, Boolean(scene.all_active), isClash);
+    renderNPCs(scene.speaker_id, Boolean(scene.all_active), isClash);
     renderTabletopVisual(scene);
 
-    document.getElementById("nameplateGem").style.setProperty("--speaker-color", speakerColor);
     document.getElementById("nameplateText").textContent =
-      adv && adv.role_tag ? `${speakerName}｜${adv.role_tag}` : speakerName;
+      adv && adv.role_tag ? `${speakerName}（${adv.role_tag}）` : speakerName;
 
     renderSubtitle(scene.subtitle || "", instantText);
-
     document.getElementById("sceneMeta").textContent =
-      scene.footnote || "點擊對話框推進下一幕 · 點顧問頭像帶入追問 · 雙擊頭像換手繪圖";
-
-    const dotsEl = document.getElementById("sceneDots");
-    dotsEl.innerHTML = "";
-    scenes.forEach((_, i) => {
-      const d = document.createElement("div");
-      d.className = "scene-dot" + (i === currentSceneIdx ? " active" : "");
-      d.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        stopAutoPlay();
-        renderScene(i);
-      });
-      dotsEl.appendChild(d);
-    });
+      scene.footnote || "點擊對話視窗進入下一幕 · 點 NPC 立繪質詢 · 雙擊立繪換圖 · 快捷鍵 F1–F3";
   }
 
-  // 點擊 JRPG 對話框：正在打字則秒完，打完則推進下一幕
   document.getElementById("dialogueBox").addEventListener("click", () => {
     if (document.body.classList.contains("stage-mode")) return;
-    if (isTyping) {
-      renderSubtitle(currentFullSubtitle, true);
-      return;
-    }
+    if (isTyping) { renderSubtitle(currentFullSubtitle, true); return; }
     stopAutoPlay();
     if (currentSceneIdx < scenes.length - 1) {
       playSfx("select");
@@ -1369,21 +1179,17 @@
   });
 
   function stopAutoPlay() {
-    if (playTimer) {
-      clearTimeout(playTimer);
-      playTimer = null;
-    }
+    if (playTimer) { clearTimeout(playTimer); playTimer = null; }
     const btn = document.getElementById("btnPlay");
-    btn.textContent = "▶ 自動播映";
-    btn.classList.remove("btn-active");
+    btn.textContent = "▶ 自動";
+    btn.classList.remove("active");
   }
 
   function startAutoPlay() {
     stopAutoPlay();
     const btn = document.getElementById("btnPlay");
-    btn.textContent = "⏸ 暫停播映";
-    btn.classList.add("btn-active");
-
+    btn.textContent = "⏸ 暫停";
+    btn.classList.add("active");
     function step() {
       const scene = scenes[currentSceneIdx];
       const ms = Math.max(2500, ((scene && scene.duration_sec) || 6) * 1000);
@@ -1404,38 +1210,27 @@
     const sumCard = document.getElementById("stageSummaryCard");
     if (enabled && data.summary) {
       sumCard.style.display = "flex";
-      const consensus = (data.summary.consensus || []).map((c) => `✦ ${escapeHtml(c)}`).join("<br/>");
+      const consensus = (data.summary.consensus || []).map((c) => `◆ ${escapeHtml(c)}`).join("<br/>");
       const conflict = (data.summary.conflicts || []).map((c) => `⚔ ${escapeHtml(c)}`).join("<br/>");
       document.getElementById("stageSummaryBody").innerHTML =
         `<div style="margin-bottom:8px;"><strong style="color:var(--emerald);">共識底線</strong><br/>${consensus || "—"}</div>` +
-        `<div><strong style="color:#eb897d;">核心分歧</strong><br/>${conflict || "—"}</div>`;
+        `<div><strong style="color:var(--crimson);">核心分歧</strong><br/>${conflict || "—"}</div>`;
     } else {
       sumCard.style.display = "none";
     }
   }
 
-  document.getElementById("btnPrev").addEventListener("click", () => {
-    stopAutoPlay();
-    playSfx("select");
-    renderScene(currentSceneIdx - 1);
-  });
-  document.getElementById("btnNext").addEventListener("click", () => {
-    stopAutoPlay();
-    playSfx("select");
-    renderScene(currentSceneIdx + 1);
-  });
+  document.getElementById("btnPrev").addEventListener("click", () => { stopAutoPlay(); playSfx("select"); renderScene(currentSceneIdx - 1); });
+  document.getElementById("btnNext").addEventListener("click", () => { stopAutoPlay(); playSfx("select"); renderScene(currentSceneIdx + 1); });
   document.getElementById("btnPlay").addEventListener("click", () => {
     if (playTimer) stopAutoPlay();
-    else {
-      if (currentSceneIdx === scenes.length - 1) renderScene(0);
-      startAutoPlay();
-    }
+    else { if (currentSceneIdx === scenes.length - 1) renderScene(0); startAutoPlay(); }
   });
   document.getElementById("btnSfx").addEventListener("click", () => {
     sfxEnabled = !sfxEnabled;
     const btn = document.getElementById("btnSfx");
-    btn.textContent = sfxEnabled ? "🔊 音效：開" : "🔇 音效：關";
-    btn.classList.toggle("btn-active", sfxEnabled);
+    btn.textContent = sfxEnabled ? "🔊 音效" : "🔇 音效";
+    btn.classList.toggle("active", sfxEnabled);
     if (sfxEnabled) playSfx("select");
   });
   document.getElementById("btnStage").addEventListener("click", () => {
@@ -1460,9 +1255,7 @@
         const blob = new Blob(chunks, { type: "video/webm" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
-        a.download = "rpg-council-roundtable-16x9.webm";
-        a.click();
+        a.href = url; a.download = "mmorpg-council-16x9.webm"; a.click();
         URL.revokeObjectURL(url);
         setStageMode(false);
       };
@@ -1483,15 +1276,12 @@
   document.getElementById("btnCopyFollowup").addEventListener("click", async () => {
     const val = document.getElementById("followupInput").value.trim();
     const toast = document.getElementById("copyToast");
-    if (!val) {
-      toast.textContent = "請先選指令或輸入內容。";
-      return;
-    }
+    if (!val) { toast.textContent = "請先點指令或輸入內容。"; return; }
     try {
       await navigator.clipboard.writeText(val);
       playSfx("select");
-      toast.textContent = "✅ 已複製追問指令！";
-      setTimeout(() => { toast.textContent = ""; }, 3000);
+      toast.textContent = "✅ 已複製！";
+      setTimeout(() => { toast.textContent = ""; }, 2800);
     } catch (_) {
       toast.textContent = "請手動全選複製。";
     }
@@ -1501,12 +1291,15 @@
     if (document.activeElement && document.activeElement.tagName === "TEXTAREA") return;
     if (e.key === "ArrowRight") { stopAutoPlay(); renderScene(currentSceneIdx + 1); }
     else if (e.key === "ArrowLeft") { stopAutoPlay(); renderScene(currentSceneIdx - 1); }
-    else if (e.key === " ") {
+    else if (e.key === " ") { e.preventDefault(); if (playTimer) stopAutoPlay(); else startAutoPlay(); }
+    else if (e.key === "Escape" && document.body.classList.contains("stage-mode")) { setStageMode(false); }
+    else if (["F1", "F2", "F3"].includes(e.key)) {
       e.preventDefault();
-      if (playTimer) stopAutoPlay();
-      else startAutoPlay();
-    } else if (e.key === "Escape" && document.body.classList.contains("stage-mode")) {
-      setStageMode(false);
+      const cmdMap = { F1: "challenge", F2: "counter", F3: "action" };
+      const curScene = scenes[currentSceneIdx];
+      const adv = (curScene && advisorMap[curScene.speaker_id]) || advisors[0];
+      playSfx("select");
+      fillFollowup(adv ? adv.name : "全體顧問", cmdMap[e.key]);
     }
   });
 

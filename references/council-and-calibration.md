@@ -36,25 +36,27 @@
 
 ### Step 3：暖暗書房風 HTML 互動會議室與手繪半身形象（使用者確認後執行）
 
-#### 畫面版面配置（古典戰略 RPG 議會廳 · 16:9 黃金比例）
+#### 畫面版面配置（經典 MMORPG · RO／天堂質感公會議事廳 · 16:9）
+- **實景底圖**：內建手繪 2.5D 公會大廳實景（`assets/guild-hall-bg.webp`：石拱門、彩繪窗月光、紅金掛旗、壁掛火把與燭火餘燼微粒），自動 Base64 內嵌離線不破圖。
 - **左主舞台（70%）**：
-  - 上方：半圓弧雕花胡桃木圓桌，坐著 2–3 位**RPG 雕花紋章框手繪半身顧問**（含直率 `LV.1–5` 氣勢條、發言聚光燈與 `✦ 發言中 / ⚔ 交鋒！` 徽章）。
-  - 中央桌面：**羊皮紙戰術捲軸（發言思路或圖表區）**，附四角黃銅雕花與火漆印章（支援 `flow` 思路流程、`clash` 雙欄正面交鋒、`bars` 權重長條圖、`bullets` 重點條列）。
-  - 下方：**經典 JRPG 浮動名牌對話框（人名：發言字幕）**，支援打字機逐字浮現、跳動金色 `▼` 推進游標、點擊對話框推進下一幕，與可切換 Web Audio 合成 RPG 音效。
-- **右側面板（30%）**：**RPG 委託任務與玩家指令面板（使用者文字區）**——包含「📜 委託任務（使用者現狀）」「⚔ 戰場條件（可切換關鍵決定變數與軍師陣營建議）」「🎮 玩家指令選單（`▶ 點名質詢`／`▶ 提出反例`／`▶ 拆解第一步`）」；進入 16:9 劇院／影片模式自動收斂為乾淨提問現狀與議會總結。
+  - 上方：直接浮現於實景大廳與前景實木圓桌後方的 **2–3 位無框大張手繪半身 NPC 立繪**（非網頁圓形頭像框！發言者亮起往前、頭頂跳出 RO 情緒泡泡 `💬 / ⚔ !!`，非發言席沉入暖暗陰影；桌緣釘上金屬名牌與 `LV.1–5` 氣勢條）。
+  - 中央桌面：鋪在前景弧形實木桌緣上的 **經典硬邊斜角羊皮紙戰術捲軸**（支援 `flow`、`clash`、`bars`、`bullets`）。
+  - 下方：**經典 RO／天堂硬邊斜角 NPC 任務對話視窗（人名：發言字幕）**，支援浮動名牌頁籤、打字機字幕、點擊推進與 `[▼ 繼續]` 按鈕，並內建可切換 Web Audio 合成 RPG 音效。
+- **右側面板（30%）**：停靠於大廳石牆上的 **經典 MMORPG HUD 視窗群（使用者文字區）**——`◆ 委託書（使用者現狀）`、`◆ 戰場狀態（可點擊發光的方形 Buff 技能槽＋軍師陣營建議）`、`◆ 指令快捷列（[F1] 質詢／[F2] 反例／[F3] 第一步 熱鍵與追問輸入框）`；16:9 劇院／影片模式自動收斂為乾淨提問現狀與議會總結。
 
-#### 手繪半身形象雙層策略
-1. **優先層｜客製戰略 RPG 手繪半身圖檔（`<顧問Skill目錄>/references/assets/portrait.png`）**：
-   - 若環境支援影像生成工具（如 Antigravity 影像生成），且使用者同意生成客製立繪，使用以下統一風格 Prompt 確保同桌 2–3 位畫風一致：
+#### 手繪半身形象三層策略
+1. **優先層｜客製 RO／天堂風手繪去背半身立繪（`<顧問Skill目錄>/references/assets/portrait.png` 或 `.webp`）**：
+   - 若環境支援影像生成工具且使用者同意生成客製立繪，使用以下統一風格 Prompt（綠幕去背以呈現無框立繪）：
      ```text
-     Classic tactical JRPG hand-drawn painted character bust portrait, waist-up half-body seated posture facing slightly forward,
-     Octopath Traveler / Fire Emblem editorial watercolor and fine ink linework, warm candlelight brass rim lighting on deep dark mahogany chamber background (#15100C),
-     dignified intellectual expression, refined collar and attire details, clean silhouette, no text, no watermark. Subject: [角色氣質／服飾／標誌特徵描述].
+     Classic Ragnarok Online / Lineage style hand-drawn anime-fantasy RPG NPC half-body bust portrait (waist-up),
+     fine ink outlines, rich cel-watercolor shading, isolated on a completely flat solid pure green (#00FF00) chroma-key background,
+     crisp clean silhouette edges, zero green glow or spill, zero text, zero border or frame, zero background shadow.
+     Subject: [角色氣質／服飾／標誌特徵描述].
      ```
-   - 若對在世真人遇平台肖像生成限制，改以「風格化手繪輪廓插畫」或直接交由下方備援層處理。
-   - `scripts/render_council.py` 會自動將 `portrait_path` 轉為 Base64 內嵌於 HTML，離線分享絕不破圖；使用者亦可在網頁中**雙擊任一顧問頭像**即時更換本機手繪圖檔。
-2. **零依賴備援層｜鋼筆水彩風手繪半身 SVG**：
-   - 未提供 `portrait_path` 時，`render_council.py` 會自動依 `portrait_style`（`glasses`、`hair`、`attire`）與專屬色生成帶筆觸紋理與暖金背光的手繪半身 SVG。
+   - `scripts/render_council.py` 會自動將 `portrait_path` 轉為 Base64 內嵌；使用者亦可在畫面中**雙擊任一 NPC 立繪**即時更換本機手繪去背圖檔。
+2. **內建遊戲資產層｜3 款內建 RO／天堂風去背手繪立繪（零額外生圖即用）**：
+   - 內建 `assets/presets/` 三款高品質手繪去背立繪，可在 JSON 中以 `portrait_preset` 指定（`strategist` 軍師／`patriarch` 宗師長老／`negotiator` 談判使節），未指定時自動依席位分配。
+3. **最終備援層**：若內建資產缺失，自動改以原創手繪 SVG 半身立繪補位。
 
 #### 圓桌 JSON 格式與渲染指令
 
