@@ -1,18 +1,19 @@
 ---
 name: consultant-clone
 description: >-
-  顧問分身（Consultant Clone v2.2）：將真實人物或專業領域方法論蒸餾為可執行的雙層思維顧問 Skill，
+  顧問分身（Consultant Clone v3.0）：將真實人物或專業領域方法論蒸餾為可執行的雙層思維顧問 Skill，
   完整相容 Codex、Claude Code 與 Antigravity。內建智慧雙路線開場：(1) 指定對象路線（明確人名／主題
   → 跨區與 YouTube 深度研究 → 雙層輸出熱區 SKILL.md＋冷區 dossier.md → Holdout 盲測）；
   (2) 現實情境找人路線（描述卡關現狀 → 盤點既有分身 → 四光譜選角卡與開口第一問預告 → 單選或組團蒸餾）；
-  亦支援多顧問圓桌辯論（可按需生成暖暗書房風 16:9 HTML 互動圓桌、手繪半身形象與 16:9 影片輸出）、
-  增量更新與實戰漂移校準（Calibration）。
+  亦支援分階段動態顧問圓桌議事（依問題複雜度動態配置各階段已蒸餾顧問、多輪交鋒與階段交接，
+  產出單檔《解決方案建議書》主文＋《完整討論過程紀錄》附錄）、增量更新與實戰漂移校準（Calibration）。
   當使用者提到「造 skill」「蒸餾 XX」「顧問分身」「啟動顧問分身」「做個 XX 視角」「XX 的思維方式」
-  「更新 XX 的 skill」「校準 XX 分身」「找幾位顧問開圓桌」「視覺化圓桌」「輸出圓桌影片」或描述現實困境、不知道該找誰協助決策時啟用。
+  「更新 XX 的 skill」「校準 XX 分身」「找幾位顧問開圓桌」「分階段顧問討論」「產出解決方案建議書」
+  或描述現實困境、不知道該找誰協助決策時啟用。
   注意：若使用者是要單純向已存在的某單一 `*-perspective` 顧問提問，請直接啟用該顧問 Skill，而非本技能。
 ---
 
-# 顧問分身 · Skill 分身術（v2.2）
+# 顧問分身 · Skill 分身術（v3.0）
 
 > 「你卡住的地方，是你還沒被複製的地方；而你已經完成的部分，其實早就足夠被看見。」
 
@@ -37,7 +38,8 @@ Phase 0 (智慧雙路線開場與入口分流)
   ├── 泛泛啟動（未指明人物亦未述困境）──► 呈現極簡「路線 A 指定對象 ／ 路線 B 情境找人」選單
   ├── 路線 A：明確人名／主題 ──────────► 智慧靜默略過選單 → Phase 0A (需求澄清)
   ├── 路線 B：現實困境／不知找誰 ──────► Phase 0B (現狀對焦 + 四光譜選角卡) ──► scripts/list_clones.py + references/diagnosis-and-scenarios.md
-  ├── 多顧問圓桌辯論 ──────────────────► Council Mode（按需生成暖暗書房 HTML ＋ 16:9 影片）► references/council-and-calibration.md
+  ├── 分階段顧問圓桌議事 ────────────────► Phased Council Mode ───────────────► references/council-and-calibration.md
+  │                                        (缺口守門 + 交鋒交接 + 合併建議書)   + templates/solution-proposal-template.md
   └── 更新／漂移校準 ──────────────────► 增量更新 / 實戰校準 ─────────────────► references/council-and-calibration.md
         ▼
 Phase 0.5 (環境檢測與安裝確認 + 建立雙層目錄 + 可研究性快篩) ──► scripts/check_env.py
@@ -50,8 +52,8 @@ Phase 2 (三重驗證提煉 + 直率強度 1–5 級校準) ──────�
         ▼
 [Checkpoint 2.5] 展示提煉摘要 ────────────────────────────────► 使用者確認框架方向
         ▼
-Phase 3 (組裝雙層產物：熱區 SKILL.md ≤200行 + 冷區 dossier.md) ► references/skill-template.md
-                                                                (或 topic-skill-template.md)
+Phase 3 (組裝雙層產物：熱區 SKILL.md ≤200行 + 冷區 dossier.md) ► templates/skill-template.md
+                                                                (或 templates/topic-skill-template.md)
         ▼
 Phase 4 (11項靜態＋溯源自檢 + Holdout A/B 盲測與對抗壓力測試) ─► scripts/quality_check.py
         ▼
@@ -87,8 +89,6 @@ Phase 5 (8維度雙視角精煉，標準後置工序) ────────�
 4. **僅從官方或可信渠道安裝**：經同意後僅限使用官方套件管理器或官方發行頁：
    - **Python 3.10+**：[python.org](https://www.python.org/downloads/)、`winget install Python.Python.3.12`、`brew install python`
    - **`yt-dlp`**（可選，YouTube 字幕下載）：[github.com/yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp)、`pip install -U yt-dlp`、`winget install yt-dlp.yt-dlp`、`brew install yt-dlp`
-   - **`ffmpeg`**（可選，影音處理／16:9 MP4 合成）：[ffmpeg.org](https://ffmpeg.org/)、`winget install Gyan.FFmpeg`、`brew install ffmpeg`
-   - **`playwright`**（可選，16:9 MP4 自動無頭擷取）：[github.com/microsoft/playwright-python](https://github.com/microsoft/playwright-python)、`pip install playwright` 後執行 `playwright install chromium`
 5. **安裝後複檢或順暢降級**：安裝完重跑 `check_env.py` 確認；若使用者選擇不安裝，立即切換至替代方案繼續流程。
 
 ---
@@ -102,7 +102,7 @@ Phase 5 (8維度雙視角精煉，標準後置工序) ────────�
 | **泛泛啟動**（沒說人物，也沒說現狀） | **主動呈現雙路線開場選單**（詳見 `diagnosis-and-scenarios.md`）：讓使用者選「路線 A：指定人物／領域」或「路線 B：說出目前遇到的現實狀況，先幫你推薦專家」 | 「顧問分身」「啟動顧問分身」「幫我做個顧問」 |
 | **路線 A：明確人名／主題** | **智慧靜默略過選單**，直接進入 Phase 0A | 「蒸餾芒格」「做一個費曼 skill」「蒸餾產品克制」 |
 | **路線 B：描述現實困境／不知找誰** | **直接承接進入 Phase 0B**（現狀對焦 → 四光譜選角推薦） | 「我剛接主管怕改制讓團隊跑光」「我想談漲價怕客戶翻臉」 |
-| **多顧問圓桌辯論** | 讀取 [council-and-calibration.md](./references/council-and-calibration.md)（先在一般對話問齊議題與前提 → 確認後開桌真實討論至結論 → 結論後支援「追問單人」或「加入新條件全員續議」） | 「讓芒格、貝佐斯、張忠謀針對這案子開圓桌」 |
+| **分階段顧問圓桌議事** | 讀取 [council-and-calibration.md](./references/council-and-calibration.md)（前置盤點與動態編排 1–3 階段顧問 → 缺口暫停推薦新建分身 → 多輪交鋒與階段交接 → 交付單檔《解決方案建議書》主文＋《完整討論過程紀錄》附錄 → 會後雙軌續談） | 「讓芒格、貝佐斯、張忠謀針對這案子開圓桌」「分階段顧問討論」「產出解決方案建議書」 |
 | **更新動態／漂移校準** | 讀取 [council-and-calibration.md](./references/council-and-calibration.md) | 「更新芒格的 skill」「校準 XX 分身：最近太客氣了」 |
 
 ### Phase 0A：需求澄清（路線 A · 指定對象）
@@ -204,8 +204,8 @@ python scripts/merge_research.py "<目標Skill目錄>"
 ## Phase 3：雙層 Skill 組裝與 Agentic Protocol 生成
 
 1. **讀取對應雙層模板**：
-   - 人物 Skill → [skill-template.md](./references/skill-template.md)
-   - 主題 Skill → [topic-skill-template.md](./references/topic-skill-template.md)
+   - 人物 Skill → [skill-template.md](./templates/skill-template.md)
+   - 主題 Skill → [topic-skill-template.md](./templates/topic-skill-template.md)
 2. **寫入熱區 `<目標目錄>/SKILL.md`（嚴控 ≤200 行）**：
    - 包含：Frontmatter、角色規則（含直率強度與反討好約束）、**Agentic Protocol（含 Step 1 問題分類 → Step 1.5 前提審計 → Step 2 專屬查證面向 → Step 3 消化輸出）**、2 組範例對話、精簡身份卡、心智模型精簡卡（每項皆含局限）、決策啟發式、表達 DNA、價值觀與內在張力、誠實邊界、以及指向 `references/dossier.md` 的按需查閱索引。
 3. **寫入冷區 `<目標目錄>/references/dossier.md`**：

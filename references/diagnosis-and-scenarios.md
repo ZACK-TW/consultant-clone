@@ -1,4 +1,4 @@
-# 雙路線開場、現實情境選角與特殊場景指南（v2.1）
+# 雙路線開場、現實情境選角與特殊場景指南（v3.0）
 
 本文件於以下時機載入：
 - 使用者泛泛啟動（呈現雙路線開場選單）或進入 **Phase 0B（路線 B：現實情境找人）**
@@ -115,7 +115,7 @@
 ### Step 3：彈性點將與後續流轉
 - **選 1 位既有 Skill** → 直接啟用該 Skill，任務完成。
 - **選 1 位新建候選** → 轉入 **Phase 0A**（對象與情境已確定，僅快速確認「標準版／快速原型版」與「有無本地一手語料」即可立刻進 Phase 0.5）。
-- **選 2–3 位組團** → 若皆已存在，直接進入 **圓桌辯論模式**（`references/council-and-calibration.md`）；若有未建者，依序或批次完成蒸餾後再召開圓桌。
+- **選 2–3 位組團** → 轉入 **分階段動態顧問圓桌議事**（[council-and-calibration.md](./council-and-calibration.md)）。若所選顧問皆已存在，即可依需求動態編排階段並開議；若有尚未蒸餾者，依缺口守門規則暫停開議並先完成推薦分身蒸餾（標準完整版或快速原型版），建妥後自動續接原排程召開圓桌並產出《解決方案建議書》。
 - **要求換一批** → 依新偏好立刻調整光譜重推，不強迫接受原名單。
 - **自行改指定人選** → 立即切換回路線 A（Phase 0A）。
 
@@ -135,7 +135,7 @@
 | Phase 0.5 | `<person-slug>-perspective/` | `<topic-slug>-framework/`，同採雙層結構（熱區＋冷區） |
 | Phase 1 | 6 個面向圍繞同一人＋留出 2 題 Holdout | 先鎖定 3–5 位代表人物／學派，01–06 對應經典著作與授課、實戰訪談、核心術語、學派爭議、實戰案例、方法論演進史＋留出 2 題經典案例 Holdout |
 | Phase 2 | 個人心智模型＋表達 DNA＋直率強度 1–5 級 | 領域共識核心模型＋學派分歧對照＋專業中立權衡風格 |
-| Phase 3 | `references/skill-template.md` | `references/topic-skill-template.md` |
+| Phase 3 | `templates/skill-template.md` | `templates/topic-skill-template.md` |
 | Phase 4 | `quality_check.py <SKILL.md>` ＋ Holdout／反討好測試 | `quality_check.py <SKILL.md> --mode topic` ＋ 經典案例／流派平衡測試 |
 
 ### 場景 3：跨語系與跨區域人物搜尋策略

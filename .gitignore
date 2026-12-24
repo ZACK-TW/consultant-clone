@@ -14,3 +14,6 @@ desktop.ini
 # Archives & temporary exports
 *.zip
 *.tmp
+
+# Council session outputs
+council-outputs/
